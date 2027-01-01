@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Speak-Easy</title>
+  <meta name="description" content="Learn vocabulary a few words at a time.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Speak-Easy">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/js/main.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <span class="brand">Speak-Easy</span>
+      <nav id="nav" class="nav" aria-label="Main" hidden>
+        <a href="#/home" data-route="home">Home</a>
+        <a href="#/settings" data-route="settings">Settings</a>
+      </nav>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <main id="view">
+      <p>Loading your words…</p>
+      <noscript><p>Speak-Easy needs JavaScript. Turn it on, then reload this page.</p></noscript>
+    </main>
+    <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+  </div>
+</body>
+</html>

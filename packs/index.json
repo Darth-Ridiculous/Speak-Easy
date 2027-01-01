@@ -1,0 +1,6 @@
+{
+  "packs": [
+    { "id": "es", "path": "packs/es/pack.json" },
+    { "id": "fr", "path": "packs/fr/pack.json" }
+  ]
+}
