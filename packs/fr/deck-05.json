@@ -75,7 +75,7 @@
 {"id":"fr-0474","word":"un espoir","translation":"a hope","pos":"noun","gender":"m","sentence":"Il y a encore un espoir.","sentenceTranslation":"There is still hope.","trap":null},
 {"id":"fr-0475","word":"la confiance","translation":"the trust","pos":"noun","gender":"f","sentence":"J'ai confiance en toi.","sentenceTranslation":"I trust you.","trap":null},
 {"id":"fr-0476","word":"le rêve","translation":"the dream","pos":"noun","gender":"m","sentence":"J'ai fait un drôle de rêve.","sentenceTranslation":"I had a strange dream.","trap":null},
-{"id":"fr-0477","word":"une envie","translation":"an urge, a desire","pos":"noun","gender":"f","sentence":"J'ai eu une envie de chocolat.","sentenceTranslation":"I had an urge for chocolate.","trap":"Most often means a desire, not envy."},
+{"id":"fr-0477","word":"une envie","translation":"an urge, a desire","pos":"noun","gender":"f","sentence":"J'ai une envie de chocolat.","sentenceTranslation":"I have an urge for chocolate.","trap":"Most often means a desire, not envy."},
 {"id":"fr-0478","word":"un avis","translation":"an opinion","pos":"noun","gender":"m","sentence":"Je voudrais un autre avis.","sentenceTranslation":"I would like another opinion.","trap":"Means opinion, not advice; advice is \"un conseil\"."},
 {"id":"fr-0479","word":"une idée","translation":"an idea","pos":"noun","gender":"f","sentence":"C'est une très bonne idée !","sentenceTranslation":"That's a very good idea!","trap":null},
 {"id":"fr-0480","word":"le but","translation":"the goal","pos":"noun","gender":"m","sentence":"Mon but est de parler français.","sentenceTranslation":"My goal is to speak French.","trap":null},

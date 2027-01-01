@@ -35,6 +35,7 @@
   --text-lg: 1.25rem;
   --text-xl: 1.5rem;
   --text-xxl: 2.25rem;
+  --text-letter: 4rem;
   --leading-tight: 1.2;
   --leading-body: 1.5;
   --weight-regular: 400;
@@ -48,6 +49,7 @@
   --border-thick: 4px;
   --focus-width: 3px;
   --target: 44px;
+  --letter-cell: 4rem;
   --column: 30rem;
   --hidden-size: 1px;
 
@@ -332,9 +334,90 @@ button.is-wrong {
   border-color: var(--color-bad);
 }
 
-.stats {
+.word-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.letter {
+  font-size: var(--text-letter);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.letters {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--letter-cell), 1fr));
   gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.letters li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.letters strong {
+  font-size: var(--text-lg);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+button.quiet {
+  align-self: flex-start;
+  padding-left: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+summary {
+  min-height: var(--target);
+  align-content: center;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.panel {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+caption {
+  padding-bottom: var(--space-2);
+  font-weight: var(--weight-bold);
+  text-align: left;
+}
+
+th,
+td {
+  padding: var(--space-1) 0;
+  text-align: left;
+}
+
+th {
+  color: var(--color-muted);
+  font-weight: var(--weight-regular);
+}
+
+table.panel td {
+  text-align: right;
 }
 
 progress {

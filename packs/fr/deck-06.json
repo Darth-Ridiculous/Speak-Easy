@@ -48,7 +48,7 @@
 {"id":"fr-0547","word":"ça m'est égal","translation":"it's all the same to me","pos":"phrase","gender":null,"sentence":"Thé ou café, ça m'est égal.","sentenceTranslation":"Tea or coffee, it's all the same to me.","trap":null},
 {"id":"fr-0548","word":"poser une question","translation":"to ask a question","pos":"phrase","gender":null,"sentence":"Je peux vous poser une question ?","sentenceTranslation":"Can I ask you a question?","trap":"Use poser, not demander: \"poser une question\"."},
 {"id":"fr-0549","word":"donner un coup de main","translation":"to lend a hand","pos":"phrase","gender":null,"sentence":"Tu peux me donner un coup de main ?","sentenceTranslation":"Can you lend me a hand?","trap":null},
-{"id":"fr-0550","word":"bon courage","translation":"hang in there","pos":"phrase","gender":null,"sentence":"Bon courage pour ton examen !","sentenceTranslation":"Hang in there with your exam!","trap":null},
+{"id":"fr-0550","word":"bon courage","translation":"hang in there","pos":"phrase","gender":null,"sentence":"Bon courage pour ton examen !","sentenceTranslation":"Good luck getting through your exam!","trap":null},
 {"id":"fr-0551","word":"convaincre","translation":"to convince","pos":"verb","gender":null,"sentence":"Tu ne m'as pas convaincu.","sentenceTranslation":"You didn't convince me.","trap":null},
 {"id":"fr-0552","word":"craindre","translation":"to fear","pos":"verb","gender":null,"sentence":"Il ne craint pas la mort.","sentenceTranslation":"He does not fear death.","trap":null},
 {"id":"fr-0553","word":"atteindre","translation":"to reach","pos":"verb","gender":null,"sentence":"Elle a atteint son but.","sentenceTranslation":"She reached her goal.","trap":null},

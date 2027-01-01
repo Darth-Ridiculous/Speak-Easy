@@ -1,16 +1,39 @@
 import * as store from '../store.js';
-import { todayStr } from '../util.js';
+import { exportProgress } from './backup.js';
 import {
-  el, button, heading, announce,
+  el, target, button, heading, announce,
 } from './dom.js';
 
-function download() {
-  const url = URL.createObjectURL(new Blob([store.exportData()], { type: 'application/json' }));
-  const link = el('a', { href: url, download: `speak-easy-${todayStr()}.json` });
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
+/** Cards the learner marked as wrong, ready to paste into a message. */
+function flaggedSection(packs, rerender) {
+  const flagged = packs.flatMap((pack) => pack.cards
+    .filter((card) => store.isFlagged(card.id))
+    .map((card) => ({ pack, card })));
+  const status = el('p', { role: 'status' });
+  const text = flagged
+    .map(({ card }) => `${card.id}: ${card.word} = ${card.translation} | ${card.sentence}`).join('\n');
+  return el('section', { class: 'panel stack' },
+    el('h2', {}, 'Flagged cards'),
+    flagged.length === 0
+      ? el('p', { class: 'muted' }, 'Nothing flagged. If a card looks wrong, flag it after answering and it is listed here.')
+      : [
+        el('ul', {}, flagged.map(({ pack, card }) => el('li', {},
+          target(pack, 'strong', card.word), ` · ${card.translation}`))),
+        button('Copy list', async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            status.textContent = 'Copied.';
+          } catch {
+            status.textContent = 'Copying is blocked in this browser. Select the list and copy it by hand.';
+          }
+        }),
+        button('Clear flags', () => {
+          if (!window.confirm(`Clear all ${flagged.length} flags?`)) return;
+          store.clearFlags();
+          rerender();
+        }),
+        status,
+      ]);
 }
 
 function languageSettings(pack, rerender) {
@@ -30,7 +53,7 @@ function languageSettings(pack, rerender) {
     el('option', { value: 'off' }, 'Off'),
     el('option', { value: 'familiar' }, 'For familiar words'),
     el('option', { value: 'always' }, 'Always'));
-  typed.value = store.typedModeFor(pack.id);
+  typed.value = store.typedModeFor(pack);
   typed.addEventListener('change', () => {
     store.setTypedMode(pack.id, typed.value);
     announce('Saved');
@@ -40,6 +63,9 @@ function languageSettings(pack, rerender) {
     el('legend', {}, pack.name),
     el('label', {}, 'New words per day (0 to 20)', quota),
     el('label', {}, 'Typed answers', typed),
+    pack.alphabet
+      ? el('p', { class: 'muted' }, `Typing needs a ${pack.name} keyboard. Add one in your phone’s keyboard settings first.`)
+      : null,
     button(`Reset ${pack.name} progress`, () => {
       if (!window.confirm(`Reset all ${pack.name} progress? This cannot be undone.`)) return;
       store.resetLanguage(pack.id);
@@ -86,10 +112,11 @@ export function settingsView(packs, rerender) {
     heading('Settings'),
     el('label', {}, 'Primary language', primary),
     ...packs.map((pack) => languageSettings(pack, rerender)),
+    flaggedSection(packs, rerender),
     el('section', { class: 'panel stack' },
       el('h2', {}, 'Your data'),
       el('p', { class: 'muted' }, 'Progress is stored only on this device. Export it now and then to keep a backup.'),
-      button('Export progress', download),
+      button('Export progress', exportProgress),
       el('label', {}, 'Import progress from a file', file),
       status),
   ];

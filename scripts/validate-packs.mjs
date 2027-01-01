@@ -1,0 +1,109 @@
+// Checks every language pack. Run from the repository root: node scripts/validate-packs.mjs
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+
+const POS = new Set(['noun', 'verb', 'adj', 'adv', 'pron', 'prep', 'conj', 'det', 'num', 'interj', 'phrase']);
+const GENDERS = new Set(['m', 'f', 'n', 'pl']);
+const REQUIRED = ['id', 'word', 'translation', 'pos', 'sentence', 'sentenceTranslation'];
+const problems = [];
+const fail = (where, text) => problems.push(`${where}: ${text}`);
+const isText = (v) => typeof v === 'string' && v.trim() !== '';
+
+function read(path) {
+  if (!existsSync(path)) {
+    fail(path, 'file is missing');
+    return null;
+  }
+  try {
+    return JSON.parse(readFileSync(path, 'utf8'));
+  } catch (error) {
+    fail(path, `not valid JSON (${error.message})`);
+    return null;
+  }
+}
+
+function unique(items, key, where) {
+  const seen = new Map();
+  for (const item of items) {
+    const value = key(item);
+    if (seen.has(value)) fail(where, `"${value}" is used by both ${seen.get(value)} and ${item.id}`);
+    seen.set(value, item.id);
+  }
+}
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const wholeWord = (text, word) => [...text.matchAll(
+  new RegExp(`(?<![\\p{L}\\p{M}])${escape(word)}(?![\\p{L}\\p{M}])`, 'gu'),
+)].length;
+
+function checkPack(entry) {
+  const meta = read(entry.path);
+  if (!meta) return;
+  const folder = dirname(entry.path);
+  const load = (name) => (name ? read(join(folder, name)) : null);
+  if (meta.id !== entry.id) fail(entry.path, `id is "${meta.id}", the index says "${entry.id}"`);
+  for (const key of ['name', 'nativeName', 'accent']) if (!isText(meta[key])) fail(entry.path, `${key} is missing`);
+
+  const cards = (meta.decks || []).flatMap((deck) => load(deck)?.cards || []);
+  if (cards.length === 0) fail(entry.path, 'has no cards');
+  const ids = new Set(cards.map((c) => c.id));
+  const cloze = load(meta.cloze);
+
+  for (const card of cards) {
+    for (const key of REQUIRED) if (!isText(card[key])) fail(card.id, `${key} is missing`);
+    if (!POS.has(card.pos)) fail(card.id, `unknown part of speech "${card.pos}"`);
+    if (card.pos === 'noun' ? !GENDERS.has(card.gender) : card.gender !== null) {
+      fail(card.id, `gender ${card.gender} does not fit a ${card.pos}`);
+    }
+    if (card.trap !== null && !isText(card.trap)) fail(card.id, 'trap must be null or text');
+    for (const other of card.avoid || []) if (!ids.has(other)) fail(card.id, `avoid lists unknown card ${other}`);
+    if (card.stressed && card.stressed.replaceAll('\u0301', '') !== card.word) fail(card.id, 'stressed does not match word');
+    if (cloze && !Object.hasOwn(cloze, card.id)) fail(card.id, 'has no entry in the cloze file');
+    const gap = cloze?.[card.id] ?? card.cloze ?? null;
+    if (gap !== null && wholeWord(card.sentence, gap) !== 1) {
+      fail(card.id, `gap "${gap}" does not occur exactly once in "${card.sentence}"`);
+    }
+  }
+  unique(cards, (c) => c.id, `${entry.id} ids`);
+  unique(cards, (c) => c.word, `${entry.id} words`);
+  unique(cards, (c) => c.translation, `${entry.id} translations`);
+
+  const verbs = load(meta.verbs);
+  if (verbs) {
+    for (const [id, forms] of Object.entries(verbs.verbs)) {
+      if (!ids.has(id)) fail(meta.verbs, `unknown card ${id}`);
+      if (forms.length !== verbs.persons.length) fail(id, `${forms.length} verb forms for ${verbs.persons.length} persons`);
+      if (!forms.every((f) => f === null || isText(f))) fail(id, 'verb forms must be null or text');
+    }
+    for (const card of cards) {
+      if (card.pos === 'verb' && !Object.hasOwn(verbs.verbs, card.id)) fail(card.id, 'verb has no forms');
+    }
+  }
+
+  for (const topic of load(meta.topics)?.topics || []) {
+    if (!isText(topic.id) || !isText(topic.name)) fail(entry.id, 'a topic has no id or name');
+    for (const id of topic.cards) if (!ids.has(id)) fail(`${entry.id} topic ${topic.id}`, `unknown card ${id}`);
+    if (new Set(topic.cards).size !== topic.cards.length) fail(`${entry.id} topic ${topic.id}`, 'lists a card twice');
+  }
+
+  const letters = load(meta.script)?.letters;
+  if (letters) {
+    for (const l of letters) {
+      for (const key of ['id', 'upper', 'lower', 'sound']) if (!isText(l[key])) fail(l.id, `${key} is missing`);
+    }
+    unique(letters, (l) => l.id, `${entry.id} letter ids`);
+    unique(letters, (l) => l.sound, `${entry.id} letter sounds`);
+  }
+  console.log(`${entry.id}: ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
+}
+
+// Every file the service worker precaches must exist, or offline support fails to install.
+const shell = readFileSync('sw.js', 'utf8').match(/const SHELL = \[([\s\S]*?)\];/)[1];
+for (const [, path] of shell.matchAll(/'\.\/([^']+)'/g)) if (!existsSync(path)) fail('sw.js', `${path} is missing`);
+
+for (const entry of read('packs/index.json')?.packs || []) checkPack(entry);
+if (problems.length) {
+  console.error(`\n${problems.length} problems\n${problems.map((p) => `- ${p}`).join('\n')}`);
+  process.exit(1);
+}
+console.log('All packs are valid.');

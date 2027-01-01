@@ -2,6 +2,11 @@ import { todayStr, addDays } from './util.js';
 
 const KEY = 'speakeasy.v1';
 const TYPED_MODES = ['off', 'familiar', 'always'];
+const LOG_DAYS = 90;
+const HOOK_LENGTH = 200;
+const BACKUP_DAYS = 30;
+const SNOOZE_DAYS = 7;
+const BACKUP_MIN_WORDS = 20;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -14,11 +19,36 @@ function emptyState() {
     settings: { primary: null, active: null, quotas: {}, typed: {} },
     progress: {},
     streak: { lastDate: null, count: 0 },
+    backup: { since: null, last: null, snoozed: null },
+    flags: {},
   };
 }
 
 function emptyProgress() {
-  return { cards: {}, placementDone: false, start: 0, newToday: { date: null, count: 0 } };
+  return {
+    cards: {},
+    verbs: {},
+    letters: {},
+    log: {},
+    topic: null,
+    placementDone: false,
+    newToday: { date: null, count: 0 },
+  };
+}
+
+function sanitizeEntries(raw) {
+  const out = {};
+  for (const [id, c] of Object.entries(isObject(raw) ? raw : {})) {
+    if (!isObject(c) || !isDate(c.due)) continue;
+    out[id] = {
+      box: Number.isInteger(c.box) ? Math.min(6, Math.max(1, c.box)) : 1,
+      due: c.due,
+      learnedOn: isDate(c.learnedOn) ? c.learnedOn : c.due,
+      lapses: count(c.lapses),
+    };
+    if (typeof c.hook === 'string' && c.hook) out[id].hook = c.hook.slice(0, HOOK_LENGTH);
+  }
+  return out;
 }
 
 /** Rebuilds a state object, dropping anything malformed. */
@@ -40,24 +70,31 @@ function sanitize(raw) {
     if (!isObject(p)) continue;
     const clean = emptyProgress();
     clean.placementDone = p.placementDone === true;
-    clean.start = count(p.start);
+    if (typeof p.topic === 'string') clean.topic = p.topic;
     if (isObject(p.newToday) && isDate(p.newToday.date)) {
       clean.newToday = { date: p.newToday.date, count: count(p.newToday.count) };
     }
-    for (const [cardId, c] of Object.entries(isObject(p.cards) ? p.cards : {})) {
-      if (!isObject(c) || !isDate(c.due)) continue;
-      clean.cards[cardId] = {
-        box: Number.isInteger(c.box) ? Math.min(6, Math.max(1, c.box)) : 1,
-        due: c.due,
-        learnedOn: isDate(c.learnedOn) ? c.learnedOn : c.due,
-        lapses: count(c.lapses),
-      };
+    clean.cards = sanitizeEntries(p.cards);
+    clean.verbs = sanitizeEntries(p.verbs);
+    clean.letters = sanitizeEntries(p.letters);
+    for (const [date, day] of Object.entries(isObject(p.log) ? p.log : {})) {
+      if (isDate(date) && isObject(day)) {
+        clean.log[date] = { right: count(day.right), wrong: count(day.wrong) };
+      }
     }
     out.progress[id] = clean;
   }
 
   if (isObject(raw.streak) && isDate(raw.streak.lastDate)) {
     out.streak = { lastDate: raw.streak.lastDate, count: count(raw.streak.count) };
+  }
+  if (isObject(raw.backup)) {
+    for (const key of Object.keys(out.backup)) {
+      if (isDate(raw.backup[key])) out.backup[key] = raw.backup[key];
+    }
+  }
+  for (const [id, date] of Object.entries(isObject(raw.flags) ? raw.flags : {})) {
+    if (isDate(date)) out.flags[id] = date;
   }
   return out;
 }
@@ -111,8 +148,9 @@ export function setQuota(id, value) {
   save();
 }
 
-export function typedModeFor(id) {
-  return state.settings.typed[id] ?? 'familiar';
+/** Languages in another script start with typing off: it needs an extra phone keyboard. */
+export function typedModeFor(pack) {
+  return state.settings.typed[pack.id] ?? (pack.alphabet ? 'off' : 'familiar');
 }
 
 export function setTypedMode(id, mode) {
@@ -141,6 +179,79 @@ export function recordActivity() {
   if (streak.lastDate === today) return;
   streak.count = streak.lastDate === addDays(today, -1) ? streak.count + 1 : 1;
   streak.lastDate = today;
+}
+
+/** Logs a scheduled review, for the retention figure. Call save() afterwards. */
+export function logReview(id, correct) {
+  const { log } = langProgress(id);
+  const today = todayStr();
+  log[today] ??= { right: 0, wrong: 0 };
+  log[today][correct ? 'right' : 'wrong'] += 1;
+  const oldest = addDays(today, -LOG_DAYS);
+  for (const date of Object.keys(log)) if (date < oldest) delete log[date];
+}
+
+export function reviewTotals(id, days) {
+  const from = addDays(todayStr(), 1 - days);
+  const totals = { right: 0, wrong: 0 };
+  for (const [date, day] of Object.entries(langProgress(id).log)) {
+    if (date < from) continue;
+    totals.right += day.right;
+    totals.wrong += day.wrong;
+  }
+  return totals;
+}
+
+export function setHook(id, cardId, text) {
+  const entry = langProgress(id).cards[cardId];
+  if (!entry) return;
+  const hook = text.trim().slice(0, HOOK_LENGTH);
+  if (hook) entry.hook = hook;
+  else delete entry.hook;
+  save();
+}
+
+export function setTopic(id, topicId) {
+  langProgress(id).topic = topicId;
+  save();
+}
+
+export const isFlagged = (cardId) => Object.hasOwn(state.flags, cardId);
+
+export function toggleFlag(cardId) {
+  if (isFlagged(cardId)) delete state.flags[cardId];
+  else state.flags[cardId] = todayStr();
+  save();
+}
+
+export function clearFlags() {
+  state.flags = {};
+  save();
+}
+
+/** True when there is enough progress to lose and no recent export. */
+export function backupDue() {
+  const today = todayStr();
+  const { backup } = state;
+  const words = Object.values(state.progress)
+    .reduce((sum, p) => sum + Object.keys(p.cards).length, 0);
+  if (words < BACKUP_MIN_WORDS) return false;
+  if (!backup.since) {
+    backup.since = today;
+    save();
+  }
+  if (backup.snoozed && addDays(backup.snoozed, SNOOZE_DAYS) > today) return false;
+  return addDays(backup.last || backup.since, BACKUP_DAYS) <= today;
+}
+
+export function backupDone() {
+  state.backup.last = todayStr();
+  save();
+}
+
+export function snoozeBackup() {
+  state.backup.snoozed = todayStr();
+  save();
 }
 
 export function currentStreak() {

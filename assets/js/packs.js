@@ -12,18 +12,34 @@ function isCard(card) {
     && typeof card.word === 'string' && typeof card.translation === 'string';
 }
 
+/** Supplementary data is optional: a pack without it still works. */
+async function optional(path, packUrl) {
+  if (!path) return null;
+  try {
+    return await fetchJson(new URL(path, packUrl));
+  } catch (error) {
+    console.warn(error);
+    return null;
+  }
+}
+
 async function loadPack(entry) {
   const packUrl = new URL(entry.path, document.baseURI);
   const meta = await fetchJson(packUrl);
-  const decks = await Promise.all(
-    meta.decks.map((path) => fetchJson(new URL(path, packUrl))),
-  );
+  const [decks, cloze, verbs, topics, alphabet] = await Promise.all([
+    Promise.all(meta.decks.map((path) => fetchJson(new URL(path, packUrl)))),
+    optional(meta.cloze, packUrl),
+    optional(meta.verbs, packUrl),
+    optional(meta.topics, packUrl),
+    optional(meta.script, packUrl),
+  ]);
   const cards = decks
     .flatMap((deck) => deck.cards)
     .filter(isCard)
-    .map((card, index) => ({ ...card, index }));
+    .map((card, index) => ({ ...card, cloze: cloze?.[card.id] ?? card.cloze ?? null, index }));
   if (cards.length === 0) throw new Error(`No cards in pack ${entry.id}`);
 
+  const byId = new Map(cards.map((card) => [card.id, card]));
   return {
     id: entry.id,
     name: meta.name || entry.id,
@@ -32,8 +48,17 @@ async function loadPack(entry) {
     dir: meta.dir === 'rtl' ? 'rtl' : 'ltr',
     accent: meta.accent || '',
     bandSize: Number.isInteger(meta.bandSize) && meta.bandSize > 0 ? meta.bandSize : 50,
+    hasArticles: meta.hasArticles !== false,
+    speechLang: meta.speechLang || entry.id,
     cards,
-    byId: new Map(cards.map((card) => [card.id, card])),
+    byId,
+    persons: verbs?.persons || [],
+    verbs: verbs?.verbs || {},
+    verbLabels: verbs?.labels || {},
+    topics: (topics?.topics || [])
+      .map((topic) => ({ ...topic, cards: topic.cards.filter((id) => byId.has(id)) }))
+      .filter((topic) => topic.cards.length > 0),
+    alphabet: alphabet?.letters?.length ? alphabet : null,
   };
 }
 

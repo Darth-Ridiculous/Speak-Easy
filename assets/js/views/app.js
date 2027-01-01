@@ -5,9 +5,14 @@ import * as srs from '../srs.js';
 import * as quiz from '../quiz.js';
 import { todayStr } from '../util.js';
 import {
-  el, target, button, heading, announce, posLabel, sentenceBlock, trapCallout,
+  el, target, button, heading, announce, posLabel, sentenceBlock, trapCallout, wordBlock, verbTable,
 } from './dom.js';
-import { questionView, feedbackView } from './question.js';
+import { questionView, feedbackView, flagButton } from './question.js';
+import { backupReminder } from './backup.js';
+import {
+  leavePractice, practiceLinks, alphabetPanel,
+  verbsView, alphabetView, topicsView, trickyView, progressView,
+} from './practice.js';
 import { settingsView } from './settings.js';
 
 let packs = [];
@@ -18,6 +23,10 @@ let loadError = false;
 let pop = null; // { langId, cardId }
 let review = null; // { langId, queue, position, correct, missed }
 let placement = null; // { langId, band, cards, position, correct }
+
+const PRACTICE_VIEWS = {
+  verbs: verbsView, alphabet: alphabetView, topics: topicsView, tricky: trickyView, progress: progressView,
+};
 
 const packById = (id) => packs.find((p) => p.id === id);
 const activePack = () => packById(store.getState().settings.active);
@@ -73,6 +82,10 @@ function redirect(name) {
   render();
 }
 
+const context = (pack) => ({
+  pack, go, render, startReview: (queue) => startReview(pack, queue),
+});
+
 export function render() {
   const nav = document.getElementById('nav');
   const { settings } = store.getState();
@@ -81,6 +94,7 @@ export function render() {
   if (name !== 'pop') pop = null;
   if (name !== 'review') review = null;
   if (name !== 'placement') placement = null;
+  leavePractice(name);
 
   if (loadError || packs.length === 0) {
     nav.hidden = true;
@@ -129,6 +143,13 @@ export function render() {
     show(reviewView(pack));
   } else if (name === 'pop') {
     const view = popView(pack);
+    if (!view) {
+      redirect('home');
+      return;
+    }
+    show(view);
+  } else if (Object.hasOwn(PRACTICE_VIEWS, name)) {
+    const view = PRACTICE_VIEWS[name](context(pack));
     if (!view) {
       redirect('home');
       return;
@@ -265,8 +286,9 @@ function homeView(pack) {
   const due = srs.dueCards(pack, progress.cards, today).length;
   const learned = srs.learnedCards(pack, progress.cards).length;
   const remaining = store.newRemaining(pack.id);
-  const hasNew = srs.nextNewCard(pack, progress.cards, progress.start) !== null;
+  const hasNew = srs.nextNewCard(pack, progress.cards, progress.topic) !== null;
   const streak = store.currentStreak();
+  const lettersLeft = Boolean(pack.alphabet) && quiz.nextLetters(pack, progress.letters).length > 0;
 
   let newText;
   if (!hasNew) newText = 'You have added every word in this list. Keep reviewing.';
@@ -285,17 +307,20 @@ function homeView(pack) {
     heading(`${pack.name} practice`),
     switcher(),
     el('p', {}, `Streak: ${streak} ${streak === 1 ? 'day' : 'days'}`),
+    backupReminder(render),
+    alphabetPanel(context(pack)),
     el('section', { class: 'panel panel-accent stack' },
       el('p', {}, reviewText),
       due > 0 ? button('Review', () => go('review'), { class: 'primary' }) : null),
     el('section', { class: 'panel stack' },
       el('p', {}, newText),
       hasNew && remaining > 0
-        ? button('Learn new word', () => go('learn'), { class: due > 0 ? '' : 'primary' })
+        ? button('Learn new word', () => go('learn'), { class: due > 0 || lettersLeft ? '' : 'primary' })
         : null),
     el('div', {},
       el('p', { class: 'muted' }, `Learned ${learned} of ${pack.cards.length} words`),
       el('progress', { max: pack.cards.length, value: learned, 'aria-label': 'Words learned' })),
+    practiceLinks(context(pack)),
     failedNotice(),
   ];
 }
@@ -317,7 +342,6 @@ function placementView(pack) {
     button('Start from the beginning', () => {
       const progress = store.langProgress(pack.id);
       progress.placementDone = true;
-      progress.start = 0;
       store.save();
       go('home');
     }),
@@ -368,7 +392,6 @@ function finishPlacement(pack, passedBands) {
   for (const card of pack.cards.slice(0, end)) {
     if (!Object.hasOwn(progress.cards, card.id)) progress.cards[card.id] = srs.placedEntry(today);
   }
-  progress.start = end;
   progress.placementDone = true;
   store.save();
   placement = null;
@@ -386,7 +409,7 @@ function finishPlacement(pack, passedBands) {
 
 function learnView(pack) {
   const progress = store.langProgress(pack.id);
-  const card = srs.nextNewCard(pack, progress.cards, progress.start);
+  const card = srs.nextNewCard(pack, progress.cards, progress.topic);
   const title = heading('New word');
 
   if (!card || store.newRemaining(pack.id) === 0) {
@@ -410,13 +433,15 @@ function learnView(pack) {
   return [
     title,
     el('article', { class: 'panel panel-accent stack' },
-      target(pack, 'p', card.word, { class: 'word' }),
+      wordBlock(pack, card),
       el('p', { class: 'translation' }, card.translation),
       el('p', { class: 'chip' }, posLabel(card)),
       sentenceBlock(pack, card),
-      trapCallout(card)),
+      trapCallout(card),
+      verbTable(pack, card)),
     add,
     el('p', { class: 'muted' }, `New words left today: ${store.newRemaining(pack.id)}`),
+    flagButton(card),
   ];
 }
 
@@ -429,12 +454,14 @@ function learnView(pack) {
 function gradedQuestion(pack, card, nextLabel, onResult, onNext) {
   const progress = store.langProgress(pack.id);
   const entry = progress.cards[card.id];
-  const type = quiz.questionType(entry.box, store.typedModeFor(pack.id));
+  const type = quiz.questionType(card, entry.box, store.typedModeFor(pack));
   const holder = el('div', { class: 'stack' });
 
   holder.append(questionView(pack, quiz.makeQuestion(pack, card, type), (result) => {
     const today = todayStr();
-    if (srs.isDue(entry, today) || !result.correct) srs.grade(entry, result.correct, today);
+    const due = srs.isDue(entry, today);
+    if (due) store.logReview(pack.id, result.correct);
+    if (due || !result.correct) srs.grade(entry, result.correct, today);
     store.recordActivity();
     store.save();
     showNotice();
@@ -473,17 +500,20 @@ function popView(pack) {
 
 /* ---------- Review ---------- */
 
+// The queue is built once, so a missed card is not asked again in this session.
+const newReview = (pack, queue) => ({
+  langId: pack.id, queue, position: 0, correct: 0, missed: [],
+});
+
+function startReview(pack, queue) {
+  review = newReview(pack, queue);
+  go('review');
+}
+
 function reviewView(pack) {
   if (!review || review.langId !== pack.id) {
-    const progress = store.langProgress(pack.id);
-    review = {
-      langId: pack.id,
-      // Built once, so a missed card is not asked again in this session.
-      queue: srs.dueCards(pack, progress.cards, todayStr()),
-      position: 0,
-      correct: 0,
-      missed: [],
-    };
+    const { cards } = store.langProgress(pack.id);
+    review = newReview(pack, srs.dueCards(pack, cards, todayStr()));
   }
   const session = review;
 
@@ -523,7 +553,7 @@ function summaryView(pack, session) {
     el('p', {}, `${session.correct} of ${session.queue.length} correct.`),
     session.missed.length
       ? el('section', { class: 'panel stack' },
-        el('h2', {}, 'To practise again'),
+        el('h2', {}, 'To practice again'),
         el('ul', {}, session.missed.map((card) => el('li', {},
           target(pack, 'strong', card.word), ` · ${card.translation}`))))
       : null,

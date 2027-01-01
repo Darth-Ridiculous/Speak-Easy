@@ -2,6 +2,8 @@
 import { addDays } from './util.js';
 
 const INTERVALS = [0, 1, 3, 7, 14, 30]; // days, for boxes 1 to 6
+const TRICKY_LAPSES = 4;
+const TRICKY_CLEARED_BOX = 4;
 
 export function newEntry(today) {
   return { box: 1, due: today, learnedOn: today, lapses: 0 };
@@ -47,7 +49,28 @@ export function latestLearned(pack, entries) {
   return best;
 }
 
-export function nextNewCard(pack, entries, start) {
+/** Words missed often, until they have been answered well again. */
+export function trickyCards(pack, entries) {
+  return learnedCards(pack, entries).filter((card) => {
+    const entry = entries[card.id];
+    return entry.lapses >= TRICKY_LAPSES && entry.box < TRICKY_CLEARED_BOX;
+  });
+}
+
+/** The next unlearned card: from the chosen topic first, then in teaching order. */
+export function nextNewCard(pack, entries, topicId) {
   const fresh = (card) => !Object.hasOwn(entries, card.id);
-  return pack.cards.slice(start).find(fresh) || pack.cards.find(fresh) || null;
+  const topic = pack.topics.find((t) => t.id === topicId);
+  return topic?.cards.map((id) => pack.byId.get(id)).find(fresh) || pack.cards.find(fresh) || null;
+}
+
+/** Reviews falling due on each of the next days; overdue ones count as today. */
+export function forecast(pack, entries, today, days) {
+  const out = Array.from({ length: days }, (_, i) => ({ date: addDays(today, i), count: 0 }));
+  for (const card of learnedCards(pack, entries)) {
+    const { due } = entries[card.id];
+    const slot = due <= today ? out[0] : out.find((d) => d.date === due);
+    if (slot) slot.count += 1;
+  }
+  return out;
 }
