@@ -1,7 +1,7 @@
 import * as store from '../store.js';
 import { exportProgress } from './backup.js';
 import {
-  el, target, button, heading, announce,
+  el, target, button, statement, announce,
 } from './dom.js';
 
 /** Cards the learner marked as wrong, ready to paste into a message. */
@@ -12,13 +12,13 @@ function flaggedSection(packs, rerender) {
   const status = el('p', { role: 'status' });
   const text = flagged
     .map(({ card }) => `${card.id}: ${card.word} = ${card.translation} | ${card.sentence}`).join('\n');
-  return el('section', { class: 'panel stack' },
+  return el('section', { class: 'section stack' },
     el('h2', {}, 'Flagged cards'),
     flagged.length === 0
       ? el('p', { class: 'muted' }, 'Nothing flagged. If a card looks wrong, flag it after answering and it is listed here.')
       : [
-        el('ul', {}, flagged.map(({ pack, card }) => el('li', {},
-          target(pack, 'strong', card.word), ` · ${card.translation}`))),
+        el('ul', { class: 'words' }, flagged.map(({ pack, card }) => el('li', {},
+          target(pack, 'strong', card.word), el('span', {}, card.translation)))),
         button('Copy list', async () => {
           try {
             await navigator.clipboard.writeText(text);
@@ -59,7 +59,7 @@ function languageSettings(pack, rerender) {
     announce('Saved');
   });
 
-  return el('fieldset', { class: 'panel' },
+  return el('fieldset', { class: 'section' },
     el('legend', {}, pack.name),
     el('label', {}, 'New words per day (0 to 20)', quota),
     el('label', {}, 'Typed answers', typed),
@@ -109,11 +109,11 @@ export function settingsView(packs, rerender) {
   });
 
   return [
-    heading('Settings'),
+    statement('Settings'),
     el('label', {}, 'Primary language', primary),
     ...packs.map((pack) => languageSettings(pack, rerender)),
     flaggedSection(packs, rerender),
-    el('section', { class: 'panel stack' },
+    el('section', { class: 'section stack' },
       el('h2', {}, 'Your data'),
       el('p', { class: 'muted' }, 'Progress is stored only on this device. Export it now and then to keep a backup.'),
       button('Export progress', exportProgress),

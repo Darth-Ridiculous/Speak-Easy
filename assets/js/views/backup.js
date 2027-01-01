@@ -36,9 +36,9 @@ export async function exportProgress() {
 
 export function backupReminder(rerender) {
   if (!store.backupDue()) return null;
-  return el('section', { class: 'callout stack' },
+  return el('section', { class: 'note stack' },
     el('p', {}, 'Your progress is only on this device. Export a copy so a lost phone does not lose it.'),
-    el('div', { class: 'row' },
+    el('div', { class: 'pair' },
       button('Export progress', async () => { if (await exportProgress()) rerender(); }),
       button('Remind me in a week', () => { store.snoozeBackup(); rerender(); })));
 }

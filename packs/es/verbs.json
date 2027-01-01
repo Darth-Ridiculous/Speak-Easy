@@ -61,6 +61,21 @@
     "es-0245": ["viajo", "viajas", "viaja", "viajamos", "viajan"],
     "es-0297": ["recuerdo", "recuerdas", "recuerda", "recordamos", "recuerdan"],
     "es-0298": ["olvido", "olvidas", "olvida", "olvidamos", "olvidan"],
-    "es-0299": ["juego", "juegas", "juega", "jugamos", "juegan"]
+    "es-0299": ["juego", "juegas", "juega", "jugamos", "juegan"],
+    "es-0301": [null, null, "hay", null, null],
+    "es-0310": ["debo", "debes", "debe", "debemos", "deben"],
+    "es-0311": ["paso", "pasas", "pasa", "pasamos", "pasan"],
+    "es-0322": ["vuelvo", "vuelves", "vuelve", "volvemos", "vuelven"],
+    "es-0323": ["dejo", "dejas", "deja", "dejamos", "dejan"],
+    "es-0324": ["sigo", "sigues", "sigue", "seguimos", "siguen"],
+    "es-0325": ["parezco", "pareces", "parece", "parecemos", "parecen"],
+    "es-0326": ["llamo", "llamas", "llama", "llamamos", "llaman"],
+    "es-0327": ["traigo", "traes", "trae", "traemos", "traen"],
+    "es-0328": ["entro", "entras", "entra", "entramos", "entran"],
+    "es-0329": ["oigo", "oyes", "oye", "oímos", "oyen"],
+    "es-0330": ["quedo", "quedas", "queda", "quedamos", "quedan"],
+    "es-0331": ["intento", "intentas", "intenta", "intentamos", "intentan"],
+    "es-0332": ["cambio", "cambias", "cambia", "cambiamos", "cambian"],
+    "es-0333": ["gano", "ganas", "gana", "ganamos", "ganan"]
   }
 }

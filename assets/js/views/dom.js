@@ -21,12 +21,14 @@ export function playButton(pack, text, label) {
   return canSpeak(pack) ? button(label, () => speak(pack, text), { class: 'quiet' }) : null;
 }
 
-/** The word, how to read it where the script is new, and its sound. */
-export function wordBlock(pack, card, attrs = {}) {
-  return el('div', { class: 'word-block' },
-    target(pack, 'p', card.stressed || card.word, { class: 'word', ...attrs }),
-    card.romanization ? el('p', { class: 'muted' }, card.romanization) : null,
-    playButton(pack, card.word, 'Play word'));
+/** The word as the hero of a screen, with how to read and hear it. */
+export function wordHero(pack, card, title) {
+  return hero(
+    heading(title),
+    display(pack, card.stressed || card.word),
+    card.romanization ? el('p', { class: 'reading' }, card.romanization) : null,
+    playButton(pack, card.word, 'Play word'),
+  );
 }
 
 /** The forms of a verb, closed until asked for. */
@@ -43,7 +45,47 @@ export function button(label, onclick, attrs = {}) {
   return el('button', { type: 'button', ...attrs, onclick }, label);
 }
 
-export const heading = (text) => el('h1', { tabindex: '-1' }, text);
+export const heading = (text, attrs = {}) => el('h1', { tabindex: '-1', ...attrs }, text);
+
+/** The flood of colour at the top of every screen. It must be the first node of a view. */
+export function hero(...children) {
+  return el('header', { class: 'hero' }, children);
+}
+
+/** A hero led by a large statement. */
+export const statement = (text, ...rest) => hero(heading(text, { class: sizeClass(text) }), rest);
+
+/** Large type steps down for long words and phrases, so nothing breaks mid-word. */
+export function sizeClass(text) {
+  const longest = Math.max(...text.split(/[\s-]+/).map((w) => w.length));
+  if (text.length > 26 || longest > 15) return 'display display-s';
+  if (text.length > 13 || longest > 10) return 'display display-m';
+  return 'display';
+}
+
+/** Target-language text, or English when pack is null, set as the subject of the screen. */
+export function display(pack, text, attrs = {}) {
+  const props = { class: attrs.class || sizeClass(text), ...attrs };
+  return pack ? target(pack, 'p', text, props) : el('p', props, text);
+}
+
+/** A blank in large type. fill(text) drops the answer into it. */
+export function gapSlot() {
+  const node = el('span', { class: 'gap' }, el('span', { class: 'sr-only', lang: 'en' }, ' blank '));
+  const fill = (text) => {
+    node.replaceChildren(el('span', { class: 'gap-word' }, text));
+    node.classList.add('is-filled');
+  };
+  return { node, fill };
+}
+
+/** The main action, kept within thumb reach at the bottom of the screen. */
+export const actions = (...children) => el('div', { class: 'actions' }, children);
+
+/** A list row that opens something: label on the left, current value on the right. */
+export function row(label, value, onclick) {
+  return el('li', {}, button([el('span', {}, label), el('span', { class: 'value' }, value)], onclick, { class: 'row' }));
+}
 
 export function announce(text) {
   const region = document.getElementById('announce');
@@ -60,17 +102,17 @@ const POS = {
 const GENDER = { m: 'masculine', f: 'feminine', n: 'neuter', pl: 'plural only' };
 
 export function posLabel(card) {
-  return [POS[card.pos] || card.pos, GENDER[card.gender]].filter(Boolean).join(' · ');
+  return [POS[card.pos] || card.pos, GENDER[card.gender]].filter(Boolean).join(', ');
 }
 
 export function sentenceBlock(pack, card) {
   if (!card.sentence) return null;
-  return el('div', {},
-    target(pack, 'p', card.sentence),
+  return el('div', { class: 'sentence' },
+    target(pack, 'p', card.sentence, { class: 'lead' }),
     el('p', { class: 'muted' }, card.sentenceTranslation || ''),
     playButton(pack, card.sentence, 'Play sentence'));
 }
 
 export function trapCallout(card) {
-  return card.trap ? el('p', { class: 'callout' }, el('strong', {}, 'Watch out: '), card.trap) : null;
+  return card.trap ? el('p', { class: 'note' }, el('strong', {}, 'Watch out: '), card.trap) : null;
 }

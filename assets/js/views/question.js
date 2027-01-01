@@ -1,7 +1,8 @@
 import * as quiz from '../quiz.js';
 import * as store from '../store.js';
 import {
-  el, target, button, announce, posLabel, sentenceBlock, trapCallout, wordBlock, verbTable,
+  el, target, button, announce, posLabel, sentenceBlock, trapCallout, verbTable, display, playButton,
+  actions, gapSlot,
 } from './dom.js';
 
 /** Answer buttons. options: [{ label, correct }]. Calls onAnswer(correct) exactly once. */
@@ -15,10 +16,10 @@ export function optionsView(options, onAnswer) {
         b.disabled = true;
         if (options[i].correct) {
           b.classList.add('is-correct');
-          b.append(' (correct answer)');
+          b.append(el('span', { class: 'mark' }, 'Correct answer'));
         } else if (b === node) {
           b.classList.add('is-wrong');
-          b.append(' (your answer)');
+          b.append(el('span', { class: 'mark' }, 'Your answer'));
         }
       });
       onAnswer(correct);
@@ -63,49 +64,57 @@ export function typedForm(pack, label, check, onAnswer) {
   }, el('label', {}, label, input), hint, submit);
 }
 
-/** Renders a word question; calls onAnswer({ correct, note }) exactly once. */
+/**
+ * A word question as { hero, body }: what is asked goes in the flood at the top, the
+ * answers below it. Calls onAnswer({ correct, note }) exactly once.
+ */
 export function questionView(pack, question, onAnswer) {
   const { type, card, options } = question;
   const chosen = (correct) => onAnswer({ correct, note: '' });
   const word = (text) => target(pack, 'span', text);
 
   if (type === 'typed') {
-    return el('div', { class: 'stack' },
-      el('p', { class: 'word' }, card.translation),
-      el('p', { class: 'chip' }, posLabel(card)),
-      typedForm(pack, `Type it in ${pack.name}`, (text) => quiz.checkTyped(text, card, pack), onAnswer));
+    return {
+      hero: [display(null, card.translation), el('p', {}, posLabel(card))],
+      body: typedForm(pack, `Type it in ${pack.name}`, (text) => quiz.checkTyped(text, card, pack), onAnswer),
+    };
   }
 
   if (type === 'cloze' || type === 'mc-cloze') {
     const [before, after] = quiz.splitCloze(card);
-    return el('div', { class: 'stack' },
-      el('p', { class: 'muted' }, 'Fill the gap.'),
-      target(pack, 'p', [
-        before,
-        el('span', { 'aria-hidden': 'true' }, '_____'),
-        el('span', { class: 'sr-only', lang: 'en' }, ' blank '),
-        after,
-      ], { class: 'translation' }),
-      el('p', { class: 'muted' }, card.sentenceTranslation),
-      el('p', { class: 'chip' }, `${card.translation} · ${posLabel(card)}`),
-      type === 'cloze'
-        ? typedForm(pack, 'Type the missing word', (text) => quiz.checkCloze(text, card, pack), onAnswer)
-        // Lower case, so a capital letter does not give away the start of the sentence.
-        : optionsView(options.map((o) => ({
-          label: word(o.cloze.toLocaleLowerCase(pack.id)), correct: o.id === card.id,
-        })), chosen));
+    const gap = gapSlot();
+    // The right word drops into the sentence once the question is answered.
+    const fill = (result) => {
+      gap.fill(card.cloze);
+      onAnswer(result);
+    };
+    return {
+      hero: [
+        target(pack, 'p', [before, gap.node, after], { class: 'display display-s' }),
+        el('p', {}, card.sentenceTranslation),
+      ],
+      body: [
+        el('p', {}, 'Missing word: ', el('strong', {}, card.translation)),
+        type === 'cloze'
+          ? typedForm(pack, 'Type the missing word', (text) => quiz.checkCloze(text, card, pack), fill)
+          // Lower case, so a capital letter does not give away the start of the sentence.
+          : optionsView(options.map((o) => ({
+            label: word(o.cloze.toLocaleLowerCase(pack.id)), correct: o.id === card.id,
+          })), (correct) => fill({ correct, note: '' })),
+      ],
+    };
   }
 
   const meaning = type === 'mc-meaning';
-  return el('div', { class: 'stack' },
-    el('p', { class: 'muted' }, meaning ? 'What does this mean?' : `How do you say this in ${pack.name}?`),
-    meaning
-      ? target(pack, 'p', card.word, { class: 'word' })
-      : el('p', { class: 'word' }, card.translation),
-    el('p', { class: 'chip' }, posLabel(card)),
-    optionsView(options.map((o) => ({
+  return {
+    hero: [
+      meaning ? display(pack, card.word) : display(null, card.translation),
+      el('p', {}, meaning ? 'What does it mean?' : `Which is the ${pack.name} word?`),
+    ],
+    body: optionsView(options.map((o) => ({
       label: meaning ? o.translation : word(o.word), correct: o.id === card.id,
-    })), chosen));
+    })), chosen),
+  };
 }
 
 /** The result panel and the button that moves on. */
@@ -115,15 +124,14 @@ export function verdictView({
   const verdict = result.correct ? 'Correct' : 'Not quite';
   announce([verdict, result.note, `Answer: ${spoken}`].filter(Boolean).join('. '));
   const next = button(nextLabel, onNext, { class: 'primary' });
-  // Once the panel is in the page, put keyboard users on the next step.
-  requestAnimationFrame(() => next.focus());
-  return el('div', { class: 'stack' },
-    el('div', { class: `panel stack feedback ${result.correct ? 'is-correct' : 'is-wrong'}` },
-      el('h2', {}, verdict),
-      result.note ? el('p', {}, result.note) : null,
-      body),
-    next,
-    extra);
+  // Once the result is in the page, put keyboard users on the next step.
+  requestAnimationFrame(() => next.focus({ preventScroll: true }));
+  return el('div', { class: 'stack verdict' },
+    el('h2', { class: result.correct ? 'is-correct' : 'is-wrong' }, verdict),
+    result.note ? el('p', {}, result.note) : null,
+    body,
+    extra,
+    actions(next));
 }
 
 /** Lets the learner collect cards that look wrong; Settings lists them. */
@@ -143,8 +151,10 @@ export function feedbackView(pack, card, result, nextLabel, onNext) {
     result,
     spoken: `${card.word}, ${card.translation}`,
     body: [
-      wordBlock(pack, card),
-      el('p', {}, card.translation),
+      el('div', {},
+        target(pack, 'p', card.stressed || card.word, { class: 'answer' }),
+        el('p', {}, [card.romanization, card.translation].filter(Boolean).join(', ')),
+        playButton(pack, card.word, 'Play word')),
       sentenceBlock(pack, card),
       hook ? el('p', {}, el('strong', {}, 'Your hook: '), hook) : null,
       trapCallout(card),

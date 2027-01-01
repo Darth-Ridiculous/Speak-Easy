@@ -5,12 +5,13 @@ import * as srs from '../srs.js';
 import * as quiz from '../quiz.js';
 import { todayStr } from '../util.js';
 import {
-  el, target, button, heading, announce, posLabel, sentenceBlock, trapCallout, wordBlock, verbTable,
+  el, target, button, heading, announce, posLabel, sentenceBlock, trapCallout, verbTable,
+  hero, statement, actions, row, wordHero,
 } from './dom.js';
 import { questionView, feedbackView, flagButton } from './question.js';
 import { backupReminder } from './backup.js';
 import {
-  leavePractice, practiceLinks, alphabetPanel,
+  leavePractice, practiceRows,
   verbsView, alphabetView, topicsView, trickyView, progressView,
 } from './practice.js';
 import { settingsView } from './settings.js';
@@ -48,6 +49,10 @@ function whiteReadableOn(hex) {
 
 function applyAccent(pack) {
   const root = document.documentElement;
+  setTimeout(() => {
+    // The phone's status bar continues the colour of the page.
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--flood').trim();
+  });
   if (pack?.accent && CSS.supports('color', pack.accent)) {
     root.style.setProperty('--accent', pack.accent);
     root.toggleAttribute('data-accent-fill', false);
@@ -188,23 +193,22 @@ async function retry(event) {
 
 function loadErrorView() {
   return [
-    heading('Words did not load'),
+    statement('Words did not load'),
     el('p', {}, 'The word lists could not be downloaded. Check your connection, then try again.'),
-    button('Retry', retry, { class: 'primary' }),
+    actions(button('Retry', retry, { class: 'primary' })),
   ];
 }
 
 function failedNotice() {
   if (failed.length === 0) return null;
-  return el('div', { class: 'panel stack' },
+  return el('div', { class: 'note stack' },
     el('p', {}, `Some word lists did not load (${failed.join(', ')}). Check your connection, then try again.`),
     button('Retry', retry));
 }
 
 function missingPackView() {
   return [
-    heading('Words did not load'),
-    switcher(),
+    hero(switcher(), heading('Words did not load', { class: 'display display-m' })),
     failedNotice(),
   ];
 }
@@ -236,31 +240,22 @@ export async function start() {
 /* ---------- Onboarding and language switching ---------- */
 
 function onboardingView() {
-  const choices = packs.map((pack, i) => {
-    const radio = el('input', { type: 'radio', name: 'primary', value: pack.id, checked: i === 0 });
-    return el('label', { class: 'choice' }, radio,
-      el('span', {}, `${pack.name} (`, target(pack, 'span', pack.nativeName), ')',
-        pack.variant ? ` · ${pack.variant}` : ''));
-  });
-
-  const form = el('form', {
-    onsubmit: (event) => {
-      event.preventDefault();
-      const id = new FormData(form).get('primary');
-      const { settings } = store.getState();
-      settings.primary = id;
-      settings.active = id;
-      store.save();
-      go('home');
-    },
-  },
-  el('fieldset', { class: 'panel' }, el('legend', {}, 'Primary language'), choices),
-  el('button', { type: 'submit', class: 'primary' }, 'Start learning'));
-
+  const start = (pack) => {
+    const { settings } = store.getState();
+    settings.primary = pack.id;
+    settings.active = pack.id;
+    store.save();
+    go('home');
+  };
   return [
-    heading('Choose your main language'),
-    el('p', {}, 'Your main language gets 5 new words a day and the others get 2. You can change this in Settings.'),
-    form,
+    hero(
+      heading('What do you want to speak?', { class: 'display display-m' }),
+      el('p', {}, 'Your main language gets 5 new words a day, the others 2. You can change both later.'),
+    ),
+    el('div', { class: 'bands' }, packs.map((pack) => button([
+      target(pack, 'span', pack.nativeName, { class: 'display' }),
+      el('span', {}, pack.variant && pack.variant !== 'Standard' ? `${pack.name}, ${pack.variant}` : pack.name),
+    ], () => start(pack), { class: 'band', style: `--band: ${pack.accent}` }))),
     failedNotice(),
   ];
 }
@@ -268,59 +263,71 @@ function onboardingView() {
 function switcher() {
   const { active } = store.getState().settings;
   return el('div', { class: 'switcher', role: 'group', 'aria-label': 'Language' },
-    packs.map((pack) => button(pack.name, () => {
+    packs.map((pack) => button(target(pack, 'span', pack.nativeName), () => {
       if (pack.id === store.getState().settings.active) return;
       store.getState().settings.active = pack.id;
       store.save();
       placement = null;
       go('home');
       announce(`${pack.name} selected`);
-    }, { 'aria-pressed': String(pack.id === active) })));
+    }, { 'aria-pressed': String(pack.id === active), 'aria-label': pack.name })));
 }
 
 /* ---------- Home ---------- */
 
+/** The one thing worth doing next: { title, text, label, route }. */
+function nextStep(pack, { due, remaining, hasNew, lettersLeft }) {
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  if (due > 0) {
+    return { title: `${plural(due, 'word')} to review`, label: 'Start review', route: 'review' };
+  }
+  if (lettersLeft > 0) {
+    const all = pack.alphabet.letters.length;
+    return {
+      title: lettersLeft === all ? 'Read the alphabet first' : `${plural(lettersLeft, 'letter')} to go`,
+      text: lettersLeft === all
+        ? `${all} letters, four at a time. The words are much easier once you can read them.`
+        : 'Four more take about two minutes.',
+      label: 'Learn letters',
+      route: 'alphabet',
+    };
+  }
+  if (hasNew && remaining > 0) {
+    return { title: `${plural(remaining, 'new word')} today`, label: 'Learn new word', route: 'learn' };
+  }
+  if (!hasNew) return { title: 'Every word learned', text: 'Keep reviewing. Words come back when they are due.' };
+  return { title: 'Done for today', text: 'Nothing is due. Practice below, or come back tomorrow.' };
+}
+
 function homeView(pack) {
   const progress = store.langProgress(pack.id);
-  const today = todayStr();
-  const due = srs.dueCards(pack, progress.cards, today).length;
+  const due = srs.dueCards(pack, progress.cards, todayStr()).length;
   const learned = srs.learnedCards(pack, progress.cards).length;
   const remaining = store.newRemaining(pack.id);
   const hasNew = srs.nextNewCard(pack, progress.cards, progress.topic) !== null;
   const streak = store.currentStreak();
-  const lettersLeft = Boolean(pack.alphabet) && quiz.nextLetters(pack, progress.letters).length > 0;
+  const lettersLeft = pack.alphabet
+    ? pack.alphabet.letters.filter((l) => !Object.hasOwn(progress.letters, l.id)).length : 0;
+  const step = nextStep(pack, { due, remaining, hasNew, lettersLeft });
 
-  let newText;
-  if (!hasNew) newText = 'You have added every word in this list. Keep reviewing.';
-  else if (remaining > 0) newText = `New words left today: ${remaining}`;
-  else if (store.quotaFor(pack.id) === 0) newText = 'New words are turned off. Raise the daily number in Settings.';
-  else newText = 'Today’s new words are done. Come back tomorrow.';
-
-  let reviewText = `Reviews due: ${due}`;
-  if (due === 0) {
-    reviewText = hasNew && remaining > 0
-      ? 'Nothing to review. Learn a new word or come back tomorrow.'
-      : 'Nothing to review. Come back tomorrow.';
-  }
+  let newValue = `${remaining} left today`;
+  if (!hasNew) newValue = 'All learned';
+  else if (store.quotaFor(pack.id) === 0) newValue = 'Off';
+  else if (remaining === 0) newValue = 'Done today';
 
   return [
-    heading(`${pack.name} practice`),
-    switcher(),
-    el('p', {}, `Streak: ${streak} ${streak === 1 ? 'day' : 'days'}`),
+    hero(
+      switcher(),
+      heading(step.title, { class: 'display' }),
+      step.text ? el('p', {}, step.text) : null,
+      step.route ? button(step.label, () => go(step.route), { class: 'primary' }) : null,
+      streak > 0 ? el('p', {}, streak === 1 ? 'Day 1 of a new streak' : `${streak} days in a row`) : null,
+    ),
     backupReminder(render),
-    alphabetPanel(context(pack)),
-    el('section', { class: 'panel panel-accent stack' },
-      el('p', {}, reviewText),
-      due > 0 ? button('Review', () => go('review'), { class: 'primary' }) : null),
-    el('section', { class: 'panel stack' },
-      el('p', {}, newText),
-      hasNew && remaining > 0
-        ? button('Learn new word', () => go('learn'), { class: due > 0 || lettersLeft ? '' : 'primary' })
-        : null),
-    el('div', {},
-      el('p', { class: 'muted' }, `Learned ${learned} of ${pack.cards.length} words`),
-      el('progress', { max: pack.cards.length, value: learned, 'aria-label': 'Words learned' })),
-    practiceLinks(context(pack)),
+    el('ul', { class: 'rows' },
+      step.route !== 'learn' ? row('New words', newValue, () => go('learn')) : null,
+      practiceRows(context(pack)),
+      row('Your progress', `${learned} of ${pack.cards.length}`, () => go('progress'))),
     failedNotice(),
   ];
 }
@@ -330,9 +337,11 @@ function homeView(pack) {
 function placementView(pack) {
   if (placement && placement.langId === pack.id) return placementQuestion(pack);
   return [
-    heading(`Starting ${pack.name}`),
-    switcher(),
-    el('p', {}, 'Already know some words? A short quiz finds where to begin.'),
+    hero(
+      switcher(),
+      heading(`Know some ${pack.name} already?`, { class: 'display display-m' }),
+      el('p', {}, 'A short quiz finds where to begin, so you skip the words you know.'),
+    ),
     button('Find my level', () => {
       placement = {
         langId: pack.id, band: 0, cards: quiz.sampleBand(pack, 0), position: 0, correct: 0,
@@ -376,12 +385,11 @@ function placementQuestion(pack) {
   };
 
   // Placement moves straight on, without showing feedback.
+  const view = questionView(pack, question, (result) => answer(result.correct));
   return [
-    heading('Find your level'),
-    el('p', { class: 'muted' },
-      `Level ${state.band + 1}, question ${state.position + 1} of ${state.cards.length}`),
-    questionView(pack, question, (result) => answer(result.correct)),
-    button('I don’t know', () => answer(false)),
+    hero(heading(`Level ${state.band + 1}, question ${state.position + 1} of ${state.cards.length}`), view.hero),
+    el('div', { class: 'stack' }, view.body),
+    button('I don’t know', () => answer(false), { class: 'quiet' }),
   ];
 }
 
@@ -397,11 +405,10 @@ function finishPlacement(pack, passedBands) {
   placement = null;
 
   show([
-    heading('Your starting point'),
-    el('p', {}, end > 0
-      ? `${end} words are marked as known. They will come back for review now and then.`
-      : 'You will start with the first words.'),
-    button('Go to Home', () => go('home'), { class: 'primary' }),
+    end > 0
+      ? statement(`You know about ${end} words`, el('p', {}, 'They are marked as known and come back for review now and then.'))
+      : statement('Start at the beginning', el('p', {}, 'The first words are the ones you will use most.')),
+    actions(button('Go to Home', () => go('home'), { class: 'primary' })),
   ]);
 }
 
@@ -410,13 +417,15 @@ function finishPlacement(pack, passedBands) {
 function learnView(pack) {
   const progress = store.langProgress(pack.id);
   const card = srs.nextNewCard(pack, progress.cards, progress.topic);
-  const title = heading('New word');
 
   if (!card || store.newRemaining(pack.id) === 0) {
     let text = 'Today’s new words are done. Review what is due or come back tomorrow.';
     if (!card) text = 'You have added every word in this list. Keep reviewing.';
     else if (store.quotaFor(pack.id) === 0) text = 'New words are turned off. Raise the daily number in Settings.';
-    return [title, el('p', {}, text), button('Go to Home', () => go('home'), { class: 'primary' })];
+    return [
+      statement('No new words now', el('p', {}, text)),
+      actions(button('Go to Home', () => go('home'), { class: 'primary' })),
+    ];
   }
 
   const add = button('Add to my words', () => {
@@ -430,18 +439,18 @@ function learnView(pack) {
     announce(`Added ${card.word}`);
   }, { class: 'primary' });
 
+  const remaining = store.newRemaining(pack.id);
   return [
-    title,
-    el('article', { class: 'panel panel-accent stack' },
-      wordBlock(pack, card),
-      el('p', { class: 'translation' }, card.translation),
-      el('p', { class: 'chip' }, posLabel(card)),
+    wordHero(pack, card, remaining === 1 ? 'Last new word today' : `New word, ${remaining} left today`),
+    el('article', { class: 'stack' },
+      el('div', {},
+        el('p', { class: 'answer' }, card.translation),
+        el('p', { class: 'muted' }, posLabel(card))),
       sentenceBlock(pack, card),
       trapCallout(card),
       verbTable(pack, card)),
-    add,
-    el('p', { class: 'muted' }, `New words left today: ${store.newRemaining(pack.id)}`),
     flagButton(card),
+    actions(add),
   ];
 }
 
@@ -451,13 +460,15 @@ function learnView(pack) {
  * A question followed by its feedback. A card quizzed before it is due only
  * moves in the schedule if the answer is wrong.
  */
-function gradedQuestion(pack, card, nextLabel, onResult, onNext) {
+function gradedQuestion(pack, card, {
+  title, nextLabel, onResult, onNext,
+}) {
   const progress = store.langProgress(pack.id);
   const entry = progress.cards[card.id];
   const type = quiz.questionType(card, entry.box, store.typedModeFor(pack));
   const holder = el('div', { class: 'stack' });
 
-  holder.append(questionView(pack, quiz.makeQuestion(pack, card, type), (result) => {
+  const view = questionView(pack, quiz.makeQuestion(pack, card, type), (result) => {
     const today = todayStr();
     const due = srs.isDue(entry, today);
     if (due) store.logReview(pack.id, result.correct);
@@ -467,8 +478,9 @@ function gradedQuestion(pack, card, nextLabel, onResult, onNext) {
     showNotice();
     onResult(result);
     holder.append(feedbackView(pack, card, result, nextLabel, onNext));
-  }));
-  return holder;
+  });
+  holder.append(...[view.body].flat());
+  return [hero(heading(title), view.hero), holder];
 }
 
 /* ---------- Pop quiz ---------- */
@@ -489,11 +501,14 @@ function popView(pack) {
   const card = pop && pop.langId === pack.id ? pack.byId.get(pop.cardId) : null;
   if (!card || !store.langProgress(pack.id).cards[card.id]) return null;
 
-  const skip = button('Skip question', () => go('home'));
+  const skip = button('Skip question', () => go('home'), { class: 'quiet' });
   return [
-    heading('Pop quiz'),
-    el('p', { class: 'muted' }, pack.name),
-    gradedQuestion(pack, card, 'Continue to Home', () => { skip.hidden = true; }, () => go('home')),
+    ...gradedQuestion(pack, card, {
+      title: 'Before you start',
+      nextLabel: 'Continue to Home',
+      onResult: () => { skip.hidden = true; },
+      onNext: () => go('home'),
+    }),
     skip,
   ];
 }
@@ -519,44 +534,36 @@ function reviewView(pack) {
 
   if (session.queue.length === 0) {
     return [
-      heading('Review'),
-      el('p', {}, 'Nothing to review. Learn a new word or come back tomorrow.'),
-      button('Go to Home', () => go('home'), { class: 'primary' }),
+      statement('Nothing to review', el('p', {}, 'Learn a new word or come back tomorrow.')),
+      actions(button('Go to Home', () => go('home'), { class: 'primary' })),
     ];
   }
   if (session.position >= session.queue.length) return summaryView(pack, session);
 
   const card = session.queue[session.position];
   const last = session.position === session.queue.length - 1;
-  return [
-    heading('Review'),
-    el('p', { class: 'muted' }, `${pack.name} · ${session.position + 1} of ${session.queue.length}`),
-    gradedQuestion(
-      pack,
-      card,
-      last ? 'See summary' : 'Next',
-      (result) => {
-        if (result.correct) session.correct += 1;
-        else session.missed.push(card);
-      },
-      () => {
-        session.position += 1;
-        render();
-      },
-    ),
-  ];
+  return gradedQuestion(pack, card, {
+    title: `Review, ${session.position + 1} of ${session.queue.length}`,
+    nextLabel: last ? 'See summary' : 'Next',
+    onResult: (result) => {
+      if (result.correct) session.correct += 1;
+      else session.missed.push(card);
+    },
+    onNext: () => {
+      session.position += 1;
+      render();
+    },
+  });
 }
 
 function summaryView(pack, session) {
   return [
-    heading('Review done'),
-    el('p', {}, `${session.correct} of ${session.queue.length} correct.`),
+    statement(`${session.correct} of ${session.queue.length} right`,
+      el('p', {}, session.missed.length ? 'The ones you missed come back today.' : 'Every one. They come back later and later.')),
     session.missed.length
-      ? el('section', { class: 'panel stack' },
-        el('h2', {}, 'To practice again'),
-        el('ul', {}, session.missed.map((card) => el('li', {},
-          target(pack, 'strong', card.word), ` · ${card.translation}`))))
+      ? el('ul', { class: 'words' }, session.missed.map((card) => el('li', {},
+        target(pack, 'strong', card.word), el('span', {}, card.translation))))
       : null,
-    button('Go to Home', () => go('home'), { class: 'primary' }),
+    actions(button('Go to Home', () => go('home'), { class: 'primary' })),
   ];
 }

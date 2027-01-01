@@ -5,7 +5,7 @@ import * as srs from '../srs.js';
 import * as quiz from '../quiz.js';
 import { todayStr } from '../util.js';
 import {
-  el, target, button, heading, playButton, verbTable,
+  el, target, button, heading, playButton, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
 } from './dom.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
@@ -22,7 +22,7 @@ export function leavePractice(route) {
   if (route !== 'alphabet') letters = null;
 }
 
-const homeButton = (ctx, attrs = {}) => button('Go to Home', () => ctx.go('home'), attrs);
+const homeAction = (ctx) => actions(button('Go to Home', () => ctx.go('home'), { class: 'primary' }));
 
 /** Moves an entry only when it is due, or when the answer was wrong. */
 function gradeEntry(entries, id, correct) {
@@ -41,9 +41,8 @@ export function verbsView(ctx) {
   const available = quiz.practiceVerbs(pack, progress.cards);
   if (available.length === 0) {
     return [
-      heading('Practice verbs'),
-      el('p', {}, 'No verbs to practice yet. Learn a few more words and they will appear here.'),
-      homeButton(ctx, { class: 'primary' }),
+      statement('No verbs yet', el('p', {}, 'Learn a few more words and they appear here.')),
+      homeAction(ctx),
     ];
   }
   if (!verbs || verbs.langId !== pack.id) {
@@ -57,10 +56,9 @@ export function verbsView(ctx) {
   const session = verbs;
   if (session.position >= session.questions.length) {
     return [
-      heading('Verbs done'),
-      el('p', {}, `${session.correct} of ${session.questions.length} correct.`),
-      button('Practice again', () => { verbs = null; ctx.render(); }),
-      homeButton(ctx, { class: 'primary' }),
+      statement(`${session.correct} of ${session.questions.length} right`),
+      button('Practice more verbs', () => { verbs = null; ctx.render(); }),
+      homeAction(ctx),
     ];
   }
 
@@ -72,14 +70,15 @@ export function verbsView(ctx) {
   const typed = mode === 'always' || (mode === 'familiar' && box >= TYPE_VERBS_FROM_BOX);
   const holder = el('div', { class: 'stack' });
 
+  const gap = gapSlot();
   const finish = (result) => {
+    gap.fill(form);
     gradeEntry(progress.verbs, card.id, result.correct);
     if (result.correct) session.correct += 1;
     holder.append(verdictView({
       result,
       spoken: `${pack.persons[person]}, ${form}`,
       body: [
-        el('p', {}, target(pack, 'span', `${pack.persons[person]} · `), target(pack, 'strong', form)),
         verbTable(pack, card),
       ],
       nextLabel: last ? 'See summary' : 'Next',
@@ -87,21 +86,22 @@ export function verbsView(ctx) {
     }));
   };
 
-  holder.append(
-    target(pack, 'p', card.word, { class: 'word' }),
-    el('p', { class: 'muted' }, [card.translation, pack.verbLabels[card.id] || 'present'].join(' · ')),
-    target(pack, 'p', pack.persons[person], { class: 'translation' }),
-    typed
-      ? typedForm(pack, 'Type the verb form', (text) => quiz.checkVerb(text, pack, card, person), finish)
-      : optionsView(
-        quiz.verbOptions(pack, card, person)
-          .map((text) => ({ label: target(pack, 'span', text), correct: text === form })),
-        (correct) => finish({ correct, note: '' }),
-      ),
-  );
+  holder.append(typed
+    ? typedForm(pack, 'Type the verb form', (text) => quiz.checkVerb(text, pack, card, person), finish)
+    : optionsView(
+      quiz.verbOptions(pack, card, person)
+        .map((text) => ({ label: target(pack, 'span', text), correct: text === form })),
+      (correct) => finish({ correct, note: '' }),
+    ));
   return [
-    heading('Practice verbs'),
-    el('p', { class: 'muted' }, `${pack.name} · ${session.position + 1} of ${session.questions.length}`),
+    hero(
+      heading(`Verbs, ${session.position + 1} of ${session.questions.length}`),
+      display(pack, [el('span', { 'data-person': '' }, pack.persons[person]), ' ', gap.node], {
+        class: sizeClass(`${pack.persons[person]} ${form}`),
+      }),
+      el('p', { class: 'reading' }, target(pack, 'strong', card.word, { 'data-verb': '' }), `, ${card.translation}`,
+        pack.verbLabels[card.id] ? ` (${pack.verbLabels[card.id]})` : ''),
+    ),
     holder,
   ];
 }
@@ -118,13 +118,14 @@ const letterQuestions = (list) => [
 function letterDetails(pack, letter) {
   const { example } = letter;
   return [
-    el('p', { class: 'translation' }, letter.sound),
-    letter.note ? el('p', { class: 'callout' }, letter.note) : null,
+    el('p', { class: 'answer' }, letter.sound),
+    letter.note ? el('p', { class: 'note' }, letter.note) : null,
     example
-      ? el('p', {}, target(pack, 'strong', example.stressed || example.word),
-        ` · ${example.romanization} · ${example.translation}`)
+      ? el('div', {},
+        target(pack, 'p', example.stressed || example.word, { class: 'lead' }),
+        el('p', { class: 'muted' }, `${example.romanization}, ${example.translation}`),
+        playButton(pack, example.word, 'Play word'))
       : null,
-    example ? playButton(pack, example.word, 'Play word') : null,
   ];
 }
 
@@ -148,8 +149,7 @@ function alphabetOverview(ctx) {
   const chart = [...all].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
   return [
-    heading(`${pack.alphabet.name} alphabet`),
-    el('p', {}, `Learned ${met} of ${all.length} letters`),
+    statement(`${met} of ${all.length} letters`, el('p', {}, `The ${pack.alphabet.name} alphabet`)),
     next.length
       ? button(`Learn ${next.length} new letters`,
         begin([...next.map((letter) => ({ kind: 'learn', letter })), ...letterQuestions(next)]),
@@ -159,12 +159,10 @@ function alphabetOverview(ctx) {
       ? button(`Review ${due.length} ${due.length === 1 ? 'letter' : 'letters'}`, begin(letterQuestions(due)),
         { class: next.length ? '' : 'primary' })
       : null,
-    el('section', { class: 'panel stack' },
-      el('h2', {}, 'All letters'),
-      el('ul', { class: 'letters' }, chart.map((letter) => el('li', {},
-        target(pack, 'strong', both(letter)),
-        el('span', { class: 'muted' }, letter.latin || '–'))))),
-    homeButton(ctx),
+    el('ul', { class: 'letters', 'aria-label': 'All letters' }, chart.map((letter) => el('li',
+      { class: Object.hasOwn(entries, letter.id) ? 'is-met' : '' },
+      target(pack, 'strong', both(letter)),
+      el('span', {}, letter.latin || '–')))),
   ];
 }
 
@@ -175,29 +173,27 @@ function letterStep(ctx) {
   if (session.position >= session.steps.length) {
     const left = pack.alphabet.letters.filter((l) => !Object.hasOwn(entries, l.id)).length;
     return [
-      heading('Letters done'),
-      el('p', {}, `${session.correct} of ${session.asked} correct.`),
-      el('p', {}, left ? `${left} letters still to learn.` : 'You have met every letter.'),
-      button('Back to the alphabet', () => { letters = null; ctx.render(); }, { class: 'primary' }),
-      homeButton(ctx),
+      statement(`${session.correct} of ${session.asked} right`,
+        el('p', {}, left ? `${left} letters still to learn.` : 'You have met every letter.')),
+      button('Back to the alphabet', () => { letters = null; ctx.render(); }),
+      homeAction(ctx),
     ];
   }
 
   const { kind, letter } = session.steps[session.position];
   const advance = () => { session.position += 1; ctx.render(); };
-  const where = el('p', { class: 'muted' },
-    `${pack.name} · ${session.position + 1} of ${session.steps.length}`);
+  const where = `${session.position + 1} of ${session.steps.length}`;
 
   if (kind === 'learn') {
     const group = pack.alphabet.groups?.find((g) => g.id === letter.group);
     return [
-      heading('New letter'),
-      where,
-      el('article', { class: 'panel panel-accent stack' },
-        target(pack, 'p', both(letter), { class: 'letter' }),
-        letterDetails(pack, letter)),
-      group ? el('p', { class: 'muted' }, `${group.title}. ${group.intro || ''}`) : null,
-      button('Next', advance, { class: 'primary' }),
+      hero(
+        heading(`New letter, ${where}`),
+        target(pack, 'p', both(letter), { class: 'display letter' }),
+        group ? el('p', {}, group.intro || group.title) : null,
+      ),
+      el('article', { class: 'stack' }, letterDetails(pack, letter)),
+      actions(button('Next', advance, { class: 'primary' })),
     ];
   }
 
@@ -214,25 +210,28 @@ function letterStep(ctx) {
     holder.append(verdictView({
       result: { correct, note: '' },
       spoken: `${letter.upper}, ${letter.sound}`,
-      body: [target(pack, 'p', both(letter), { class: 'word' }), ...letterDetails(pack, letter)],
+      body: [bySound ? null : target(pack, 'p', both(letter), { class: 'answer' }), ...letterDetails(pack, letter)],
       nextLabel: session.position === session.steps.length - 1 ? 'See summary' : 'Next',
       onNext: advance,
     }));
   };
-  holder.append(
-    el('p', { class: 'muted' }, bySound ? 'Which sound does this letter make?' : 'Which letter makes this sound?'),
-    bySound
-      ? target(pack, 'p', both(letter), { class: 'letter' })
-      : el('p', { class: 'word' }, letter.sound),
-    optionsView(
-      quiz.letterOptions(pack, letter, entries).map((option) => ({
-        label: bySound ? option.sound : target(pack, 'span', both(option)),
-        correct: option.id === letter.id,
-      })),
-      finish,
+  holder.append(optionsView(
+    quiz.letterOptions(pack, letter, entries).map((option) => ({
+      label: bySound ? option.sound : target(pack, 'span', both(option)),
+      correct: option.id === letter.id,
+    })),
+    finish,
+  ));
+  return [
+    hero(
+      heading(`Letters, ${where}`),
+      bySound
+        ? target(pack, 'p', both(letter), { class: 'display letter' })
+        : display(null, letter.sound),
+      el('p', {}, bySound ? 'Which sound does it make?' : 'Which letter makes this sound?'),
     ),
-  );
-  return [heading('Letters'), where, holder];
+    holder,
+  ];
 }
 
 /* ---------- Topics ---------- */
@@ -244,22 +243,21 @@ export function topicsView(ctx) {
     store.setTopic(pack.id, id);
     ctx.go('home');
   };
+  const learnedIn = (topic) => topic.cards.filter((id) => Object.hasOwn(progress.cards, id)).length;
+  const current = pack.topics.find((t) => t.id === progress.topic && learnedIn(t) < t.cards.length);
   return [
-    heading('Topics'),
-    el('p', {}, 'Choose a topic and its words come first. After that, the usual order carries on.'),
-    ...pack.topics.map((topic) => {
-      const learned = topic.cards.filter((id) => Object.hasOwn(progress.cards, id)).length;
+    statement(current ? current.name : 'Pick a topic',
+      el('p', {}, current
+        ? 'These words come first now. Pick another topic, or go back to the usual order.'
+        : 'Its words come first. After that, the usual order carries on.')),
+    current ? button('Return to the usual order', choose(null)) : null,
+    el('ul', { class: 'rows' }, pack.topics.filter((t) => t !== current).map((topic) => {
+      const learned = learnedIn(topic);
       const done = learned === topic.cards.length;
-      const current = progress.topic === topic.id && !done;
-      return el('section', { class: 'panel stack' },
-        el('h2', {}, topic.name),
-        el('p', { class: 'muted' }, `Learned ${learned} of ${topic.cards.length} words`),
-        current ? el('p', {}, 'This topic comes first now.') : null,
-        current
-          ? button('Return to the usual order', choose(null))
-          : !done && button('Learn this topic first', choose(topic.id), { 'aria-label': `Learn ${topic.name} first` }));
-    }),
-    homeButton(ctx),
+      return done
+        ? el('li', { class: 'row' }, el('span', {}, topic.name), el('span', { class: 'value' }, 'All learned'))
+        : row(topic.name, `${learned} of ${topic.cards.length}`, choose(topic.id));
+    })),
   ];
 }
 
@@ -271,34 +269,33 @@ export function trickyView(ctx) {
   const tricky = srs.trickyCards(pack, cards);
   if (tricky.length === 0) {
     return [
-      heading('Tricky words'),
-      el('p', {}, 'No tricky words right now. Words you miss four times are collected here.'),
-      homeButton(ctx, { class: 'primary' }),
+      statement('No tricky words', el('p', {}, 'Words you miss four times are collected here.')),
+      homeAction(ctx),
     ];
   }
   return [
-    heading('Tricky words'),
-    el('p', {}, 'A memory hook of your own works better than another repeat: a picture, a rhyme, a word it sounds like.'),
+    statement(tricky.length === 1 ? '1 tricky word' : `${tricky.length} tricky words`,
+      el('p', {}, 'Give each one a memory hook: a picture, a rhyme, a word it sounds like.')),
     button('Practice these words', () => ctx.startReview(tricky), { class: 'primary' }),
     ...tricky.map((card) => {
       const input = el('input', { type: 'text', maxlength: '200', autocomplete: 'off' });
       input.value = cards[card.id].hook || '';
       const status = el('p', { class: 'muted', role: 'status' });
       return el('form', {
-        class: 'panel',
+        class: 'entry',
         onsubmit: (event) => {
           event.preventDefault();
           store.setHook(pack.id, card.id, input.value);
           status.textContent = 'Saved.';
         },
       },
-      el('p', {}, target(pack, 'strong', card.word), ` · ${card.translation}`),
-      el('p', { class: 'muted' }, `Missed ${cards[card.id].lapses} times`),
+      el('div', {},
+        target(pack, 'p', card.word, { class: 'answer' }),
+        el('p', { class: 'muted' }, `${card.translation}. Missed ${cards[card.id].lapses} times.`)),
       el('label', {}, 'Your memory hook', input),
       el('button', { type: 'submit' }, 'Save hook'),
       status);
     }),
-    homeButton(ctx),
   ];
 }
 
@@ -312,9 +309,9 @@ const dayName = (date, i) => {
 };
 
 function table(caption, rows) {
-  return el('table', { class: 'panel' }, el('caption', {}, caption),
+  return el('div', {}, el('table', {}, el('caption', {}, caption),
     el('tbody', {}, rows.map(([label, value]) => el('tr', {},
-      el('th', { scope: 'row' }, label), el('td', {}, String(value))))));
+      el('th', { scope: 'row' }, label), el('td', {}, String(value)))))));
 }
 
 export function progressView(ctx) {
@@ -327,10 +324,9 @@ export function progressView(ctx) {
     .filter((c) => cards[c.id].box >= from && cards[c.id].box <= to).length;
 
   return [
-    heading('Your progress'),
-    el('p', {}, asked
+    statement(learned.length === 1 ? '1 word so far' : `${learned.length} words so far`, el('p', {}, asked
       ? `You remembered ${Math.round((right / asked) * 100)}% of ${asked} scheduled reviews in the last ${RETENTION_DAYS} days.`
-      : 'Finish a review to see how much you remember.'),
+      : 'Finish a review to see how much you remember.')),
     table('Words', [
       ['New or relearning', inBoxes(1, 2)],
       ['Getting familiar', inBoxes(3, 4)],
@@ -339,40 +335,26 @@ export function progressView(ctx) {
     ]),
     table('Reviews in the next 7 days', srs.forecast(pack, cards, todayStr(), FORECAST_DAYS)
       .map((day, i) => [dayName(day.date, i), day.count])),
-    homeButton(ctx),
   ];
 }
 
-/* ---------- Links on Home ---------- */
+/* ---------- Rows on Home ---------- */
 
-export function practiceLinks(ctx) {
+export function practiceRows(ctx) {
   const { pack } = ctx;
   const progress = store.langProgress(pack.id);
+  const open = (route) => () => ctx.go(route);
   const tricky = srs.trickyCards(pack, progress.cards).length;
-  const links = [
-    quiz.practiceVerbs(pack, progress.cards).length > 0 && ['Practice verbs', 'verbs'],
-    pack.topics.length > 0 && ['Choose a topic', 'topics'],
-    tricky > 0 && [`Work on tricky words (${tricky})`, 'tricky'],
-    ['See your progress', 'progress'],
-  ].filter(Boolean);
-  return el('section', { class: 'panel stack' },
-    el('h2', {}, 'More practice'),
-    links.map(([label, route]) => button(label, () => ctx.go(route))));
+  const verbCount = quiz.practiceVerbs(pack, progress.cards).length;
+  const topic = pack.topics.find((t) => t.id === progress.topic);
+  const rows = [];
+  if (pack.alphabet) {
+    const due = quiz.dueLetters(pack, progress.letters, todayStr()).length;
+    const met = Object.keys(progress.letters).length;
+    rows.push(row('Alphabet', due ? `${due} to review` : `${met} of ${pack.alphabet.letters.length}`, open('alphabet')));
+  }
+  if (verbCount > 0) rows.push(row('Verb forms', `${verbCount} ${verbCount === 1 ? 'verb' : 'verbs'}`, open('verbs')));
+  if (tricky > 0) rows.push(row('Tricky words', String(tricky), open('tricky')));
+  if (pack.topics.length > 0) rows.push(row('Topic', topic ? topic.name : 'Usual order', open('topics')));
+  return rows;
 }
-
-export function alphabetPanel(ctx) {
-  const { pack } = ctx;
-  if (!pack.alphabet) return null;
-  const entries = store.langProgress(pack.id).letters;
-  const total = pack.alphabet.letters.length;
-  const met = pack.alphabet.letters.filter((l) => Object.hasOwn(entries, l.id)).length;
-  const due = quiz.dueLetters(pack, entries, todayStr()).length;
-  return el('section', { class: 'panel panel-accent stack' },
-    el('h2', {}, `${pack.alphabet.name} alphabet`),
-    el('p', {}, met < total
-      ? `Learned ${met} of ${total} letters. Start here: the words are much easier once you can read them.`
-      : `All ${total} letters learned.${due ? ` ${due} due for review.` : ''}`),
-    button(met === 0 ? 'Start the alphabet' : 'Open the alphabet', () => ctx.go('alphabet'),
-      { class: met < total ? 'primary' : '' }));
-}
-
