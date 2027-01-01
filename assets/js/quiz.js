@@ -19,8 +19,11 @@ function distractors(pack, card, wanted = 3) {
   const translations = new Set([fold(card.translation)]);
   const picked = [];
 
+  // "avoid" lists cards too close in meaning to be fair wrong answers; either card may declare it.
+  const clashes = (a, b) => Array.isArray(a.avoid) && a.avoid.includes(b.id);
+
   const nearest = pack.cards
-    .filter((c) => c.id !== card.id)
+    .filter((c) => c.id !== card.id && !clashes(card, c) && !clashes(c, card))
     .sort((a, b) => Math.abs(a.index - card.index) - Math.abs(b.index - card.index));
   const samePos = nearest.filter((c) => c.pos === card.pos);
 

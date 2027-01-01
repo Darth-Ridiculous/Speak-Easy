@@ -49,7 +49,7 @@
 {"id":"fr-0448","word":"la peau","translation":"the skin","pos":"noun","gender":"f","sentence":"Le bébé a la peau douce.","sentenceTranslation":"The baby has soft skin.","trap":"Feminine, unlike most nouns in -eau (le bateau, le gâteau)."},
 {"id":"fr-0449","word":"le ventre","translation":"the belly","pos":"noun","gender":"m","sentence":"J'ai mal au ventre.","sentenceTranslation":"I have a stomachache.","trap":null},
 {"id":"fr-0450","word":"le genou","translation":"the knee","pos":"noun","gender":"m","sentence":"Il a mal au genou droit.","sentenceTranslation":"His right knee hurts.","trap":null},
-{"id":"fr-0451","word":"heureux","translation":"happy","pos":"adj","gender":null,"sentence":"Ils sont très heureux ensemble.","sentenceTranslation":"They are very happy together.","trap":null},
+{"id":"fr-0451","word":"heureux","translation":"happy","pos":"adj","gender":null,"sentence":"Ils sont très heureux ensemble.","sentenceTranslation":"They are very happy together.","trap":null,"avoid":["fr-0185"]},
 {"id":"fr-0452","word":"triste","translation":"sad","pos":"adj","gender":null,"sentence":"Ce film est trop triste.","sentenceTranslation":"This movie is too sad.","trap":null},
 {"id":"fr-0453","word":"en colère","translation":"angry","pos":"phrase","gender":null,"sentence":"Mon père est en colère contre moi.","sentenceTranslation":"My father is angry with me.","trap":null},
 {"id":"fr-0454","word":"fier","translation":"proud","pos":"adj","gender":null,"sentence":"Elle est fière de son fils.","sentenceTranslation":"She is proud of her son.","trap":null},

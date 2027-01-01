@@ -47,6 +47,7 @@ A card
 - Card order across the listed decks is the teaching order; the placement quiz works in bands of `bandSize` cards.
 - Nouns carry their article inside `word`.
 - `trap` is an optional short warning (a false friend, a gender that differs from a related language).
+- `avoid` is an optional list of card ids that must never appear as wrong answers for this card (near-synonyms). Declaring it on one card of a pair is enough.
 - `script` is reserved for alphabet lessons in languages that need them.
 
 To add a language, create its folder and add one line to `packs/index.json`.
