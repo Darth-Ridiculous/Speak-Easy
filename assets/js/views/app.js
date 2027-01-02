@@ -343,6 +343,7 @@ function onboardingView() {
   return [
     hero(
       monogram(),
+      el('p', { class: 'muted' }, 'Speak easy. Meet the world.'),
       heading('What do you want to speak?', { class: 'display display-m' }),
       el('p', {}, 'Pick one to start. You can add the others later.'),
       installed() ? [bringControl(render), importControl('I have an exported file', render, { compact: true })] : null,

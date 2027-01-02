@@ -226,6 +226,6 @@ function indexView({ packs, go, render }) {
       el('div', {},
         el('label', { class: 'check' }, count, 'Include me in the user count'),
         el('p', { class: 'muted' }, 'On each day you open the app, it sends the date and whether this phone is new. No name, words or progress.'))),
-    el('div', { class: 'maker' }, el('p', {}, 'Made by SH'), monogram()),
+    el('div', { class: 'maker' }, el('p', {}, 'Speak easy. Meet the world.'), el('p', {}, 'Made by SH'), monogram()),
   ];
 }
