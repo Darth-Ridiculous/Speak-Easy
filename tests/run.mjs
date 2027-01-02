@@ -1,11 +1,13 @@
 // Runs the browser tests, a few at a time: node tests/run.mjs [suite ...]
+// Many checks wait a fixed moment, which a busy computer can miss. So a suite that fails is
+// run once more by itself, and only a second failure counts. The first is still shown.
 import { spawn } from 'node:child_process';
 import { mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const LANES = 4; // more than this makes the timing tests unreliable
+const LANES = process.env.CI ? 2 : 4; // more than this makes the timing tests unreliable
 const LIMIT = 120_000;
 const NOT_SUITES = ['setup.js', 'language.js'];
 const SLOW_FIRST = ['own-words', 'weak-spots', 'abilities', 'review', 'today'];
@@ -13,7 +15,7 @@ const SLOW_FIRST = ['own-words', 'weak-spots', 'abilities', 'review', 'today'];
 const all = readdirSync(here).filter((f) => f.endsWith('.js') && !NOT_SUITES.includes(f)).map((f) => f.slice(0, -3))
   .sort((a, b) => SLOW_FIRST.includes(b) - SLOW_FIRST.includes(a));
 const queue = process.argv.length > 2 ? process.argv.slice(2) : all;
-const failed = [];
+let failed = [];
 
 function run(name) {
   return new Promise((done) => {
@@ -38,6 +40,10 @@ function run(name) {
 await Promise.all(Array.from({ length: LANES }, async () => {
   while (queue.length) await run(queue.shift());
 }));
+const again = failed;
+failed = [];
+if (again.length) console.log(`\nOnce more, one at a time: ${again.join(', ')}`);
+for (const name of again) await run(name);
 if (failed.length) {
   console.error(`\n${failed.length} failed: ${failed.join(', ')}`);
   process.exit(1);

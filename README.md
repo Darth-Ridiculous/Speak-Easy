@@ -32,7 +32,9 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 
 ## Running it
 
-Serve the folder over HTTP(S) and open `index.html`. It is hosted with GitHub Pages from the `main` branch.
+Serve the folder over HTTP(S) and open `index.html`. It is hosted with GitHub Pages. `.github/workflows/publish.yml` tests every push and publishes `main` only if everything passes, which needs the repository's Pages source set to **GitHub Actions**.
+
+The app opens from the copy saved on the device and fetches newer words meanwhile, so corrected words show at the next opening. Progress lives in the browser under the site's address: moving the site to another address would leave it behind.
 
 ## Adding a language
 
@@ -98,7 +100,7 @@ Stories with a `source` come from the [African Storybook](https://www.africansto
 
 ## Checking changes
 
-`node scripts/validate-packs.mjs` checks every pack; GitHub runs it on each push.
+`node scripts/validate-packs.mjs` checks every pack.
 
 `node tests/run.mjs` runs the browser tests, and `node tests/run.mjs language:es` walks one language through the whole app. They need Playwright: `cd tests && npm install && npx playwright install chromium`. Screenshots land in `tests/output`.
 
@@ -106,7 +108,9 @@ Stories with a `source` come from the [African Storybook](https://www.africansto
 
 `.claude/skills` holds instructions that Claude Code follows for adding a language (`add-language`) and checking one (`check-language`).
 
-After changing any file the service worker precaches, raise `SHELL_VERSION` in `sw.js`.
+After changing any file the service worker precaches, raise `SHELL_VERSION` in `sw.js`. `node scripts/check-version.mjs` fails if that was forgotten.
+
+GitHub runs all of these on each push.
 
 ## License and monogram
 

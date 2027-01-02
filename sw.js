@@ -1,5 +1,5 @@
 // Bump SHELL_VERSION whenever any app shell file changes (they are served cache-first).
-const SHELL_VERSION = 'v31';
+const SHELL_VERSION = 'v32';
 const SHELL_CACHE = `speakeasy-shell-${SHELL_VERSION}`;
 // Kept across shell updates so downloaded words stay available offline.
 const PACK_CACHE = 'speakeasy-packs-v1';
@@ -88,29 +88,50 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-async function networkFirst(request, cacheName, fallbackUrl) {
-  const cache = await caches.open(cacheName);
-  let response;
-  try {
-    response = await fetch(request);
-    if (response.ok) {
-      await cache.put(request, response.clone()).catch(() => {});
-      return response;
-    }
-  } catch {
-    response = undefined;
-  }
-  const cached = (await cache.match(request))
-    || (fallbackUrl ? await cache.match(fallbackUrl) : undefined);
-  return cached || response || Response.error();
+/** The files a language list names: index.json names each pack.json, which names the rest. */
+function namedFiles(url, data) {
+  const paths = url.endsWith('/packs/index.json')
+    ? data.packs.map((entry) => `../${entry.path}`)
+    : Object.values(data).flat().filter((v) => typeof v === 'string' && /^[\w./-]+\.json$/.test(v));
+  return paths.map((path) => new URL(path, url).href);
 }
 
-async function cacheFirst(request) {
+/**
+ * Downloads a word file and keeps it. A list is kept only after every file it names,
+ * so what is saved can always be opened without waiting for the network.
+ */
+async function refresh(url, cache) {
+  const response = await fetch(url, { cache: 'no-cache' });
+  if (!response.ok) return response;
+  if (/\/(index|pack)\.json$/.test(url)) {
+    for (const file of namedFiles(url, await response.clone().json())) {
+      if (!await cache.match(file) && !(await refresh(file, cache)).ok) throw new Error(`Missing: ${file}`);
+    }
+  }
+  await cache.put(url, response.clone());
+  return response;
+}
+
+/** Word files come from the device at once. Newer ones are fetched meanwhile, for the next opening. */
+async function savedFirst(event) {
+  const { url } = event.request;
+  const cache = await caches.open(PACK_CACHE);
+  const cached = await cache.match(url);
+  if (cached) {
+    event.waitUntil(refresh(url, cache).catch(() => {}));
+    return cached;
+  }
+  const response = await fetch(event.request);
+  if (response.ok) await cache.put(url, response.clone()).catch(() => {});
+  return response;
+}
+
+async function cacheFirst(request, key = request) {
   const cache = await caches.open(SHELL_CACHE);
-  const cached = await cache.match(request);
+  const cached = await cache.match(key);
   if (cached) return cached;
   const response = await fetch(request);
-  if (response.ok) await cache.put(request, response.clone()).catch(() => {});
+  if (response.ok) await cache.put(key, response.clone()).catch(() => {});
   return response;
 }
 
@@ -118,12 +139,13 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   if (!request.url.startsWith(self.registration.scope)) return;
-  const path = request.url.slice(self.registration.scope.length);
+  const path = request.url.slice(self.registration.scope.length).split(/[?#]/)[0];
 
   if (path.startsWith('packs/')) {
-    event.respondWith(networkFirst(request, PACK_CACHE));
+    event.respondWith(savedFirst(event));
   } else if (request.mode === 'navigate') {
-    event.respondWith(networkFirst(request, SHELL_CACHE, './index.html'));
+    // The page comes from the same version as its scripts. Other addresses are not the app.
+    if (path === '' || path === 'index.html') event.respondWith(cacheFirst(request, './index.html'));
   } else {
     event.respondWith(cacheFirst(request));
   }

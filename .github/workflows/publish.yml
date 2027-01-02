@@ -1,0 +1,66 @@
+name: Test and publish
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # check-version.mjs reads the history
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/validate-packs.mjs
+      - run: for f in sw.js assets/js/*.js assets/js/views/*.js; do node --check "$f"; done
+      - run: node scripts/check-version.mjs
+      - run: npm install && npx playwright install --with-deps --only-shell chromium
+        working-directory: tests
+      - run: node tests/run.mjs
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: tests/output
+          if-no-files-found: ignore
+
+  # Runs once the repository's Pages source is "GitHub Actions". Until then GitHub publishes
+  # main by itself, without waiting for the tests.
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type)
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+          [ "$type" = workflow ] || echo "::warning::Not published from here: set Settings > Pages > Source to GitHub Actions."
+      - if: steps.source.outputs.type == 'workflow'
+        uses: actions/checkout@v7
+      - if: steps.source.outputs.type == 'workflow'
+        run: mkdir ../site && git archive HEAD ':!tests' ':!scripts' ':!.claude' ':!.github' | tar x -C ../site && mv ../site site
+      - if: steps.source.outputs.type == 'workflow'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - if: steps.source.outputs.type == 'workflow'
+        id: deploy
+        uses: actions/deploy-pages@v5

@@ -2,6 +2,7 @@ import { todayStr, addDays, daysBetween } from './util.js';
 import { QUOTE_KINDS } from './quotes.js';
 
 const KEY = 'speakeasy.v1';
+const SPARE = 'speakeasy.v1.spare'; // the last good save from an earlier opening or day
 const TYPED_MODES = ['off', 'familiar', 'always'];
 const LOG_DAYS = 90;
 const HOOK_LENGTH = 200;
@@ -220,22 +221,77 @@ function sanitize(raw) {
 }
 
 let warning = '';
+let saved = null; // the text last read or written here, to notice what another window saved
+let spareDay = null;
+
+/** A save as a clean state, or null if it is missing or damaged. */
+function parse(text) {
+  try {
+    const raw = JSON.parse(text);
+    return isObject(raw) && isObject(raw.settings) && isObject(raw.progress) ? sanitize(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function keepSpare(text) {
+  spareDay = todayStr();
+  try {
+    localStorage.setItem(SPARE, text);
+  } catch {
+    // No room for a spare; the save itself matters more.
+  }
+}
 
 function read() {
-  let text;
+  let spare;
   try {
-    text = localStorage.getItem(KEY);
+    saved = localStorage.getItem(KEY);
+    spare = localStorage.getItem(SPARE);
   } catch {
     warning = 'This browser is blocking storage, so progress will be lost when you close the app.';
     return emptyState();
   }
-  if (text === null) return emptyState();
-  try {
-    return sanitize(JSON.parse(text));
-  } catch {
+  const good = parse(saved);
+  if (good) {
+    keepSpare(saved);
+    return good;
+  }
+  const restored = parse(spare);
+  if (restored) {
+    spareDay = todayStr();
+    warning = 'The last save was damaged, so your progress came back from a spare copy. Your most recent answers may be missing.';
+    return restored;
+  }
+  if (saved !== null) {
     warning = 'Saved progress could not be read, so this is a fresh start. '
       + 'If you have an exported file, import it in Settings.';
-    return emptyState();
+  }
+  return emptyState();
+}
+
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Both windows changed a list: this one's items, then what the other added. */
+function joinLists(mine, base, theirs) {
+  const idOf = (item) => item?.id && !item.key ? item.id : item?.key || JSON.stringify(item);
+  const known = new Set([...mine, ...(base || [])].map(idOf));
+  return [...mine, ...theirs.filter((item) => !known.has(idOf(item)))];
+}
+
+/**
+ * Brings what another window changed since `base` into `mine`. Edited in place, because
+ * screens hold on to parts of the state. Where both changed the same value, mine stays.
+ */
+function merge(mine, base, theirs) {
+  for (const key of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
+    const [m, b, t] = [mine, base, theirs].map((o) => (Object.hasOwn(o, key) ? o[key] : undefined));
+    if (same(t, b) || same(t, m)) continue;
+    if (isObject(m) && isObject(t)) merge(m, isObject(b) ? b : {}, t);
+    else if (same(m, b)) {
+      if (t === undefined) delete mine[key];
+      else mine[key] = t;
+    } else if (Array.isArray(m) && Array.isArray(t)) mine[key] = joinLists(m, b, t);
   }
 }
 
@@ -244,15 +300,43 @@ let state = read();
 export const getState = () => state;
 export const getStorageWarning = () => warning;
 
-export function save() {
+/** Takes in what another window saved. Returns true if there was anything. */
+export function catchUp() {
+  let text;
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    text = localStorage.getItem(KEY);
+  } catch {
+    return false;
+  }
+  if (text === saved) return false;
+  const theirs = parse(text);
+  if (!theirs) return false;
+  merge(state, parse(saved) || emptyState(), theirs);
+  saved = text;
+  return true;
+}
+
+export function save() {
+  catchUp();
+  if (saved && spareDay !== todayStr()) keepSpare(saved);
+  const text = JSON.stringify(state);
+  try {
+    try {
+      localStorage.setItem(KEY, text);
+    } catch {
+      localStorage.removeItem(SPARE); // it may be what fills the space
+      localStorage.setItem(KEY, text);
+    }
+    saved = text;
     return true;
   } catch {
     warning = 'Progress could not be saved on this device. Export it from Settings to keep a copy.';
     return false;
   }
 }
+
+// So that the next opening finds a good save again.
+if (warning && state.settings.primary) save();
 
 export function langProgress(id) {
   if (!Object.hasOwn(state.progress, id)) state.progress[id] = emptyProgress();
@@ -324,21 +408,11 @@ function activityToday() {
   return state.activity[today];
 }
 
-/**
- * Adds time spent in the app to today's figures. This runs as the app is put away, so it
- * writes only that number: saving everything would undo newer progress made in another tab.
- */
+/** Adds time spent in the app to today's figures. This runs as the app is put away. */
 export function addTime(seconds) {
+  catchUp(); // so that time from two windows adds up
   activityToday().seconds += seconds;
-  try {
-    const stored = JSON.parse(localStorage.getItem(KEY));
-    const day = { seconds: 0, words: 0, done: 0, ...stored.activity?.[todayStr()] };
-    day.seconds += seconds;
-    stored.activity = { ...stored.activity, [todayStr()]: day };
-    localStorage.setItem(KEY, JSON.stringify(stored));
-  } catch {
-    // Nothing saved yet, or storage is unavailable: the next save() carries it.
-  }
+  if (saved !== null) save(); // before the first save there is nothing to keep
 }
 
 /** The last n days, oldest first: { date, active, seconds, words, done }. */
@@ -638,6 +712,7 @@ export function importData(text) {
     return false;
   }
   if (!isObject(raw) || !isObject(raw.settings) || !isObject(raw.progress)) return false;
+  catchUp(); // the file replaces what other windows saved too
   state = sanitize(raw);
   warning = '';
   save();

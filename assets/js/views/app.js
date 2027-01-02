@@ -313,7 +313,12 @@ export async function start() {
 
   // Phones often resume an app instead of relaunching it.
   let hiddenAt = 0;
+  // Another window may have saved progress. Hidden ones wait, so they do not speak.
+  const catchUp = () => { if (!document.hidden && store.catchUp()) render(); };
+  window.addEventListener('storage', catchUp);
+  window.addEventListener('pageshow', catchUp);
   document.addEventListener('visibilitychange', () => {
+    catchUp();
     if (document.hidden) {
       hiddenAt = Date.now();
     } else if (routeName() === 'home') {

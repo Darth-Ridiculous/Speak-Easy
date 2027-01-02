@@ -1,12 +1,19 @@
 import { meanings, readingOf } from './stories.js';
 
 const requested = new Set();
+const TIMEOUT = 30_000; // a connection that stalls must end in a Retry button, not an endless wait
 
 async function fetchJson(url) {
   requested.add(url.href);
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Request failed (${response.status}): ${url.href}`);
-  return response.json();
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), TIMEOUT);
+  try {
+    const response = await fetch(url, { signal: abort.signal });
+    if (!response.ok) throw new Error(`Request failed (${response.status}): ${url.href}`);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function isCard(card) {

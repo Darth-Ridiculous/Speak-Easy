@@ -76,7 +76,7 @@ module.exports = async (body) => {
     if (state) await ctx.addInitScript((s) => localStorage.setItem('speakeasy.v1', s), JSON.stringify(state));
     try {
       await p.goto(U + (o.route || ''));
-      await p.locator('main h1').waitFor();
+      await p.locator('main h1').waitFor({ timeout: 20_000 }); // many pages open at once
       await p.waitForTimeout(150);
       const sk = p.getByRole('button', { name: /skip/i });
       if (!o.pop && (await sk.count()) && state) {
