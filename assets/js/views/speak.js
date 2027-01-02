@@ -52,7 +52,17 @@ export function speakView(ctx) {
       langId: pack.id, items: speakSession(learned, cards), position: 0, right: 0, again: [],
     };
   }
-  return session.position < session.items.length ? stepView(ctx) : summaryView(pack, go, render);
+  if (session.position >= session.items.length) return summaryView(pack, go, render);
+  const item = session.items[session.position];
+  return speakStep(ctx, item, {
+    title: `Speaking, ${session.position + 1} of ${session.items.length}`,
+    onMove: (right) => {
+      if (right) session.right += 1;
+      else session.again.push(item);
+      session.position += 1;
+      render();
+    },
+  });
 }
 
 function summaryView(pack, go, render) {
@@ -73,30 +83,26 @@ function summaryView(pack, go, render) {
   ];
 }
 
-function stepView({ pack, render }) {
-  const item = session.items[session.position];
-  const { card, kind } = item;
-  const sentence = kind === 'sentence';
+/**
+ * One thing to say. Kinds: 'word' and 'sentence' are repeated; 'recall' and 'translate' are
+ * said from the English. In a test the first take that is heard counts. Calls onMove(right).
+ */
+export function speakStep({ pack, render }, { card, kind }, { title, onMove, test = false }) {
+  const sentence = kind === 'sentence' || kind === 'translate';
   const text = sentence ? card.sentence : card.word;
-  const recall = kind === 'recall';
+  const recall = kind === 'recall' || kind === 'translate';
+  let judging = !test; // a test asks for a recording before the learner judges it
   let outcome = null; // 'right', 'close' or 'wrong' from the latest take
   let take = 0; // ignores the result of a take that has been replaced
 
-  const move = (right) => {
-    if (right) session.right += 1;
-    else session.again.push(item);
-    session.position += 1;
-    render();
-  };
-
   const answer = el('div', { hidden: recall },
-    recall ? target(pack, 'p', card.stressed || card.word, { class: 'answer' }) : null,
-    recall && card.romanization ? el('p', { class: 'muted' }, card.romanization) : null,
-    recall ? playButtons(pack, card.word) : null);
+    recall ? target(pack, 'p', sentence ? text : card.stressed || card.word, { class: 'answer' }) : null,
+    recall && !sentence && card.romanization ? el('p', { class: 'muted' }, card.romanization) : null,
+    recall ? playButtons(pack, text, sentence ? 'sentence' : 'word') : null);
   const reveal = button('Show the answer', () => {
     answer.hidden = false;
     reveal.hidden = true;
-  }, { class: 'quiet', hidden: !recall });
+  }, { class: 'quiet', hidden: !recall || test });
   const showAnswer = () => {
     if (!recall) return;
     answer.hidden = false;
@@ -122,13 +128,13 @@ function stepView({ pack, render }) {
     label.textContent = 'Listening. Tap when you are done.';
   };
   const setBar = () => {
-    if (mode === 'record') {
+    if (mode === 'record' && judging) {
       // Nobody else judges a recording, so the learner does.
       bar.replaceChildren(el('div', { class: 'halves' },
-        button('Needs practice', () => move(false)),
-        button('Sounded right', () => move(true), { class: 'primary' })));
+        button('Needs practice', () => onMove(false)),
+        button('Sounded right', () => onMove(true), { class: 'primary' })));
     } else {
-      bar.replaceChildren(button(outcome ? 'Next' : 'Skip', () => move(outcome === 'right'),
+      bar.replaceChildren(button(outcome ? 'Next' : (test ? 'I don’t know' : 'Skip'), () => onMove(outcome === 'right'),
         { class: outcome ? 'primary' : '' }));
     }
   };
@@ -145,7 +151,17 @@ function stepView({ pack, render }) {
       el('p', {}, 'Heard: ', target(pack, 'span', heard[0].trim())),
     );
     announce(`${VERDICTS[outcome]}. Heard: ${heard[0]}`);
-    if (outcome === 'right') showAnswer();
+    if (outcome === 'right' || test) showAnswer();
+    if (test) {
+      micArea.hidden = true;
+      about.hidden = true;
+      if (outcome !== 'right') {
+        result.append(
+          el('p', { class: 'muted' }, 'A sentence can often be said in more than one way.'),
+          button('Mine is right too', () => onMove(true), { class: 'quiet' }),
+        );
+      }
+    }
     setBar();
   };
 
@@ -163,6 +179,8 @@ function stepView({ pack, render }) {
       player.onended = () => speak(pack, text);
     };
     showAnswer();
+    judging = true;
+    setBar();
     result.replaceChildren(el('div', { class: 'pair' },
       button('Hear yourself', mine),
       canSpeak(pack) ? button('You, then the original', compare) : null));
@@ -180,6 +198,7 @@ function stepView({ pack, render }) {
       mode = 'record';
       result.replaceChildren(el('p', {}, BLOCKED_TEXT[reason] || BLOCKED_TEXT['audio-capture']));
       showAnswer();
+      judging = true;
     }
     setBar();
   };
@@ -219,19 +238,21 @@ function stepView({ pack, render }) {
   explain();
   setBar();
   const usable = mode === 'check' || canRecord;
+  const micArea = el('div', { class: 'mic-area' }, mic, label);
+  const about = el('div', {}, note, switcher);
   return [
     hero(
-      heading(`Speaking, ${session.position + 1} of ${session.items.length}`),
-      recall ? display(null, card.translation) : display(pack, sentence ? text : card.stressed || card.word),
+      heading(title),
+      recall ? display(null, sentence ? card.sentenceTranslation : card.translation) : display(pack, sentence ? text : card.stressed || card.word),
       recall ? null : playButtons(pack, text, sentence ? 'sentence' : 'word'),
-      el('p', {}, recall ? `${posLabel(card)}. Say it in ${pack.name}.`
+      el('p', {}, recall ? `${sentence ? '' : `${posLabel(card)}. `}Say it in ${pack.name}.`
         : (canSpeak(pack) ? 'Listen first, then say it.' : 'Say it aloud.')),
     ),
     recall ? null : el('p', { class: 'muted' }, sentence ? card.sentenceTranslation : card.translation),
-    usable ? el('div', { class: 'mic-area' }, mic, label) : el('p', {}, BLOCKED_TEXT['audio-capture']),
+    usable ? micArea : el('p', {}, BLOCKED_TEXT['audio-capture']),
     result,
     recall ? el('div', {}, answer, reveal) : null,
-    usable ? el('div', {}, note, switcher) : null,
+    usable ? about : null,
     bar,
   ];
 }

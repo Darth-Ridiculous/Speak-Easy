@@ -10,7 +10,12 @@ import {
   hero, statement, actions, row, wordHero, autoplay,
 } from './dom.js';
 import { questionView, feedbackView, flagButton } from './question.js';
-import { backupReminder } from './backup.js';
+import {
+  homeNote, importControl, installView, shouldAskInstall,
+} from './backup.js';
+import { reminderView } from './reminder.js';
+import { leaveTest, testView } from './test.js';
+import { installed, protectStorage } from '../platform.js';
 import {
   leavePractice, practiceRows,
   verbsView, alphabetView, topicsView, trickyView, progressView,
@@ -30,7 +35,7 @@ let placement = null; // { langId, band, cards, position, correct }
 
 const PRACTICE_VIEWS = {
   verbs: verbsView, alphabet: alphabetView, topics: topicsView, tricky: trickyView, progress: progressView,
-  stories: storiesView, story: storyView, speak: speakView,
+  stories: storiesView, story: storyView, speak: speakView, test: testView,
 };
 
 const packById = (id) => packs.find((p) => p.id === id);
@@ -108,6 +113,7 @@ export function render() {
   leavePractice(name);
   stopSpeaking();
   leaveSpeaking(name);
+  leaveTest(name);
 
   if (loadError || packs.length === 0) {
     nav.hidden = true;
@@ -120,7 +126,9 @@ export function render() {
   if (!settings.primary) {
     nav.hidden = true;
     applyAccent(null);
-    show(onboardingView());
+    show(shouldAskInstall()
+      ? installView({ skipLabel: 'Continue in the browser', onSkip: () => { store.dismissInstall(); render(); } })
+      : onboardingView());
     showNotice();
     return;
   }
@@ -142,8 +150,12 @@ export function render() {
   if (name === 'settings') {
     // Settings must stay reachable to change the primary language.
     show(settingsView({ packs, go, render, id: routeParts()[1] }));
+  } else if (name === 'install') {
+    show(installView({ skipLabel: 'Go to Home', onSkip: () => go('home') }));
   } else if (!pack) {
     show(missingPackView());
+  } else if (name === 'reminder') {
+    show(reminderView(context(pack)));
   } else if (!store.langProgress(pack.id).placementDone) {
     if (name !== 'placement') {
       redirect('placement');
@@ -224,6 +236,8 @@ function missingPackView() {
 export async function start() {
   await load();
 
+  if (store.wordCount() > 0) protectStorage().then(() => { if (routeName() === 'home') render(); });
+
   // Pop quiz on launch.
   const { settings } = store.getState();
   let initial = routeName() === 'pop' ? 'home' : routeName();
@@ -253,12 +267,14 @@ function onboardingView() {
     settings.primary = pack.id;
     settings.active = pack.id;
     store.save();
+    protectStorage();
     go('home');
   };
   return [
     hero(
       heading('What do you want to speak?', { class: 'display display-m' }),
       el('p', {}, 'Your main language gets 5 new words a day, the others 2. You can change both later.'),
+      installed() ? importControl('I have an exported file', render, { compact: true }) : null,
     ),
     el('div', { class: 'bands' }, packs.map((pack) => button([
       target(pack, 'span', pack.nativeName, { class: 'display' }),
@@ -331,7 +347,7 @@ function homeView(pack) {
       step.route ? button(step.label, () => go(step.route), { class: 'primary' }) : null,
       streak > 0 ? el('p', {}, streak === 1 ? 'Day 1 of a new streak' : `${streak} days in a row`) : null,
     ),
-    backupReminder(render),
+    homeNote(context(pack)),
     el('ul', { class: 'rows' },
       step.route !== 'learn' ? row('New words', newValue, () => go('learn')) : null,
       practiceRows(context(pack)),

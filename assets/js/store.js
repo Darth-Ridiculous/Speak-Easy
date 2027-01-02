@@ -5,6 +5,12 @@ const TYPED_MODES = ['off', 'familiar', 'always'];
 const LOG_DAYS = 90;
 const HOOK_LENGTH = 200;
 const BACKUP_DAYS = 30;
+// Sooner where the browser itself may clear progress.
+const RISKY_FIRST_DAYS = 2;
+const RISKY_DAYS = 14;
+const RISKY_MIN_WORDS = 5;
+const TESTS_KEPT = 20;
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const SNOOZE_DAYS = 7;
 const BACKUP_MIN_WORDS = 20;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -20,6 +26,8 @@ function emptyState() {
     progress: {},
     streak: { lastDate: null, count: 0 },
     backup: { since: null, last: null, snoozed: null },
+    installDismissed: false,
+    reminder: { declined: false, time: null, words: true },
     flags: {},
   };
 }
@@ -33,6 +41,7 @@ function emptyProgress() {
     log: {},
     topic: null,
     placementDone: false,
+    tests: [], // skill tests, oldest first
     newToday: { date: null, count: 0 },
   };
 }
@@ -80,6 +89,14 @@ function sanitize(raw) {
     clean.cards = sanitizeEntries(p.cards);
     clean.verbs = sanitizeEntries(p.verbs);
     clean.letters = sanitizeEntries(p.letters);
+    clean.tests = (Array.isArray(p.tests) ? p.tests : []).filter((t) => isObject(t) && isDate(t.date))
+      .slice(-TESTS_KEPT).map((t) => ({
+        date: t.date,
+        spoken: count(t.spoken),
+        spokenOf: count(t.spokenOf),
+        written: count(t.written),
+        writtenOf: count(t.writtenOf),
+      }));
     for (const [story, date] of Object.entries(isObject(p.stories) ? p.stories : {})) {
       if (isDate(date)) clean.stories[story] = date;
     }
@@ -98,6 +115,15 @@ function sanitize(raw) {
     for (const key of Object.keys(out.backup)) {
       if (isDate(raw.backup[key])) out.backup[key] = raw.backup[key];
     }
+  }
+  out.installDismissed = raw.installDismissed === true;
+  if (isObject(raw.reminder)) {
+    const { declined, time, words } = raw.reminder;
+    out.reminder = {
+      declined: declined === true,
+      time: typeof time === 'string' && TIME.test(time) ? time : null,
+      words: words !== false,
+    };
   }
   for (const [id, date] of Object.entries(isObject(raw.flags) ? raw.flags : {})) {
     if (isDate(date)) out.flags[id] = date;
@@ -252,19 +278,46 @@ export function clearFlags() {
   save();
 }
 
+export const wordCount = () => Object.values(state.progress)
+  .reduce((sum, p) => sum + Object.keys(p.cards).length, 0);
+
 /** True when there is enough progress to lose and no recent export. */
-export function backupDue() {
+export function backupDue(risky = false) {
   const today = todayStr();
   const { backup } = state;
-  const words = Object.values(state.progress)
-    .reduce((sum, p) => sum + Object.keys(p.cards).length, 0);
-  if (words < BACKUP_MIN_WORDS) return false;
+  if (wordCount() < (risky ? RISKY_MIN_WORDS : BACKUP_MIN_WORDS)) return false;
   if (!backup.since) {
     backup.since = today;
     save();
   }
   if (backup.snoozed && addDays(backup.snoozed, SNOOZE_DAYS) > today) return false;
-  return addDays(backup.last || backup.since, BACKUP_DAYS) <= today;
+  if (backup.last) return addDays(backup.last, risky ? RISKY_DAYS : BACKUP_DAYS) <= today;
+  return addDays(backup.since, risky ? RISKY_FIRST_DAYS : BACKUP_DAYS) <= today;
+}
+
+export const installDismissed = () => state.installDismissed;
+export function dismissInstall() {
+  state.installDismissed = true;
+  save();
+}
+
+/** True until the learner has answered whether they want reminders, once they have begun. */
+export const reminderDue = () => !state.reminder.declined && !state.reminder.time && wordCount() > 0;
+export function setReminder(time, words) {
+  state.reminder = { declined: false, time, words };
+  save();
+}
+export function declineReminder() {
+  state.reminder.declined = true;
+  save();
+}
+
+/** Keeps a skill test result: { spoken, spokenOf, written, writtenOf }. */
+export function saveTest(id, result) {
+  const progress = langProgress(id);
+  progress.tests = [...progress.tests, { date: todayStr(), ...result }].slice(-TESTS_KEPT);
+  recordActivity();
+  save();
 }
 
 export function backupDone() {

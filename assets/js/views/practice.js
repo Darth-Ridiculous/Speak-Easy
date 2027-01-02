@@ -8,7 +8,7 @@ import {
   el, target, button, heading, playButtons, autoplay, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
   inlineEdit, announce,
 } from './dom.js';
-import { SPEAK_SESSION } from '../spoken.js';
+import { SPEAK_SESSION, testSession } from '../spoken.js';
 import { storiesValue } from './stories.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
@@ -323,7 +323,7 @@ function table(caption, rows) {
 
 export function progressView(ctx) {
   const { pack } = ctx;
-  const { cards } = store.langProgress(pack.id);
+  const { cards, tests } = store.langProgress(pack.id);
   const learned = srs.learnedCards(pack, cards);
   const { right, wrong } = store.reviewTotals(pack.id, RETENTION_DAYS);
   const asked = right + wrong;
@@ -340,6 +340,10 @@ export function progressView(ctx) {
       ['Well known', inBoxes(5, 6)],
       ['Not started', pack.cards.length - learned.length],
     ]),
+    tests.length ? table('Recent skill tests', tests.slice(-5).reverse().map((t) => [
+      new Date(`${t.date}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      `${t.spoken + t.written} of ${t.spokenOf + t.writtenOf}`,
+    ])) : null,
     table('Reviews in the next 7 days', srs.forecast(pack, cards, todayStr(), FORECAST_DAYS)
       .map((day, i) => [dayName(day.date, i), day.count])),
   ];
@@ -362,6 +366,12 @@ export function practiceRows(ctx) {
   }
   const sayable = Math.min(SPEAK_SESSION, srs.learnedCards(pack, progress.cards).length);
   if (sayable > 0) rows.push(row('Speaking', `${sayable} ${sayable === 1 ? 'word' : 'words'}`, open('speak')));
+  const questions = testSession(pack, progress.cards, false).length;
+  const last = progress.tests.at(-1);
+  if (questions > 0) {
+    rows.push(row('Skill test', last
+      ? `${last.spoken + last.written} of ${last.spokenOf + last.writtenOf} last time` : `${questions} sentences`, open('test')));
+  }
   if (verbCount > 0) rows.push(row('Verb forms', `${verbCount} ${verbCount === 1 ? 'verb' : 'verbs'}`, open('verbs')));
   if (tricky > 0) rows.push(row('Tricky words', String(tricky), open('tricky')));
   if (pack.stories.length > 0) rows.push(row('Stories', storiesValue(pack, progress), open('stories')));

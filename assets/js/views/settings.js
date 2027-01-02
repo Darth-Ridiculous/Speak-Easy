@@ -1,6 +1,6 @@
 import * as store from '../store.js';
 import { canSpeak, speak } from '../speech.js';
-import { exportProgress } from './backup.js';
+import { canOfferInstall, exportProgress, importControl } from './backup.js';
 import {
   el, target, button, statement, announce, actions, row, confirmAction,
 } from './dom.js';
@@ -136,33 +136,6 @@ function indexView({ packs, go, render }) {
     announce('Saved');
   });
 
-  const status = el('p', { role: 'status' });
-  const file = el('input', { type: 'file', accept: '.json,application/json', class: 'file-input' });
-  file.addEventListener('change', async () => {
-    const chosen = file.files[0];
-    if (!chosen) return;
-    status.textContent = '';
-    if (await confirmAction({
-      title: `Replace your progress with “${chosen.name}”?`,
-      text: 'Everything saved on this device is replaced by the file. It cannot be undone.',
-      action: 'Replace progress',
-    })) {
-      let imported = false;
-      try {
-        imported = store.importData(await chosen.text());
-      } catch {
-        imported = false;
-      }
-      if (imported) {
-        announce('Progress imported');
-        render();
-        return;
-      }
-      status.textContent = 'That file could not be read as Speak-Easy progress. Nothing changed. Choose a file you exported from this app.';
-    }
-    file.value = '';
-  });
-
   const quotaText = (pack) => {
     const quota = store.quotaFor(pack.id);
     return quota === 0 ? 'No new words' : `${quota} new a day`;
@@ -171,6 +144,8 @@ function indexView({ packs, go, render }) {
     statement('Settings'),
     el('ul', { class: 'rows' },
       packs.map((pack) => row(pack.name, quotaText(pack), () => go(`settings/${pack.id}`))),
+      row('Daily reminder', store.getState().reminder.time || 'Off', () => go('reminder')),
+      canOfferInstall() ? row('Add to Home Screen', '', () => go('install')) : null,
       row('Flagged cards', String(flaggedCards(packs).length), () => go('settings/flags'))),
     el('label', {}, 'Main language', primary),
     el('label', {}, 'Reading a story in English', english),
@@ -181,7 +156,6 @@ function indexView({ packs, go, render }) {
       el('h2', {}, 'Your data'),
       el('p', { class: 'muted' }, 'Progress is stored only on this device. Export it now and then to keep a backup.'),
       button('Export progress', exportProgress),
-      el('label', {}, 'Import progress from a file', file),
-      status),
+      importControl('Import progress from a file', render)),
   ];
 }
