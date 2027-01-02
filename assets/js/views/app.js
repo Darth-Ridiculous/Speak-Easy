@@ -16,6 +16,7 @@ import {
   verbsView, alphabetView, topicsView, trickyView, progressView,
 } from './practice.js';
 import { storiesView, storyView } from './stories.js';
+import { leaveSpeaking, speakView } from './speak.js';
 import { settingsView } from './settings.js';
 
 let packs = [];
@@ -29,7 +30,7 @@ let placement = null; // { langId, band, cards, position, correct }
 
 const PRACTICE_VIEWS = {
   verbs: verbsView, alphabet: alphabetView, topics: topicsView, tricky: trickyView, progress: progressView,
-  stories: storiesView, story: storyView,
+  stories: storiesView, story: storyView, speak: speakView,
 };
 
 const packById = (id) => packs.find((p) => p.id === id);
@@ -106,6 +107,7 @@ export function render() {
   if (name !== 'placement') placement = null;
   leavePractice(name);
   stopSpeaking();
+  leaveSpeaking(name);
 
   if (loadError || packs.length === 0) {
     nav.hidden = true;

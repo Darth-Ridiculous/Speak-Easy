@@ -7,6 +7,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Spaced-repetition reviews (Leitner boxes), including fill-the-gap sentences
 - Verb form drills
 - Alphabet lessons: letters, accents and letter pairs, with their names and sounds
+- Speaking practice: the browser's speech service says what it heard, or learners record themselves and compare
 - Topics, tricky words with your own memory hooks, and progress figures
 - Short stories that open as the word count grows, with a meaning for every word
 - Pronunciation through the device's own voices, at normal and slow speed

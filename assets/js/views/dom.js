@@ -55,6 +55,23 @@ export function button(label, onclick, attrs = {}) {
   return el('button', { type: 'button', ...attrs, onclick }, label);
 }
 
+/** The microphone drawing; buttons using it need their own label. */
+export function micIcon() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [name, d] of [
+    ['mic-shape', 'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3'],
+    ['stop-shape', 'M7 7h10v10H7z'],
+  ]) {
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('class', name);
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  return svg;
+}
+
 export const heading = (text, attrs = {}) => el('h1', { tabindex: '-1', ...attrs }, text);
 
 /** The flood of colour at the top of every screen. It must be the first node of a view. */

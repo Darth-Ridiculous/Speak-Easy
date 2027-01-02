@@ -8,6 +8,7 @@ import {
   el, target, button, heading, playButtons, autoplay, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
   inlineEdit, announce,
 } from './dom.js';
+import { SPEAK_SESSION } from '../spoken.js';
 import { storiesValue } from './stories.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
@@ -359,6 +360,8 @@ export function practiceRows(ctx) {
     const met = Object.keys(progress.letters).length;
     rows.push(row('Alphabet', due ? `${due} to review` : `${met} of ${pack.alphabet.letters.length}`, open('alphabet')));
   }
+  const sayable = Math.min(SPEAK_SESSION, srs.learnedCards(pack, progress.cards).length);
+  if (sayable > 0) rows.push(row('Speaking', `${sayable} ${sayable === 1 ? 'word' : 'words'}`, open('speak')));
   if (verbCount > 0) rows.push(row('Verb forms', `${verbCount} ${verbCount === 1 ? 'verb' : 'verbs'}`, open('verbs')));
   if (tricky > 0) rows.push(row('Tricky words', String(tricky), open('tricky')));
   if (pack.stories.length > 0) rows.push(row('Stories', storiesValue(pack, progress), open('stories')));

@@ -84,6 +84,7 @@
   --target: 48px;
   --column: 34rem;
   --cell: 4rem;
+  --mic: 6rem;
   --gap-width: 2.2em;
   --hidden-size: 1px;
   --rise: 6px;
@@ -657,6 +658,62 @@ button.row:hover span:first-child {
 
 .edit-show.is-empty {
   color: var(--color-muted);
+}
+
+/* ---------- Speaking ---------- */
+
+.mic-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+button.mic {
+  display: grid;
+  place-items: center;
+  width: var(--mic);
+  height: var(--mic);
+  padding: 0;
+  border-color: var(--flood);
+  border-radius: 50%;
+  background: var(--flood);
+  color: var(--color-on-fill);
+}
+
+.mic svg {
+  width: 45%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mic .stop-shape,
+.mic.is-live .mic-shape {
+  display: none;
+}
+
+.mic.is-live .stop-shape {
+  display: inline;
+  fill: currentcolor;
+}
+
+button.mic.is-live {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-page);
+}
+
+.said:empty {
+  display: none;
+}
+
+.halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
 }
 
 /* ---------- Confirmation ---------- */
