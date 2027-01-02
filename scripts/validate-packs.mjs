@@ -92,6 +92,10 @@ function checkPack(entry) {
     for (const l of letters) {
       for (const key of ['id', 'upper', 'lower', 'sound']) if (!isText(l[key])) fail(l.id, `${key} is missing`);
     }
+    const letterIds = new Set(letters.map((l) => l.id));
+    for (const l of letters) {
+      for (const other of l.avoid || []) if (!letterIds.has(other)) fail(l.id, `avoid lists unknown letter ${other}`);
+    }
     unique(letters, (l) => l.id, `${entry.id} letter ids`);
     unique(letters, (l) => l.sound, `${entry.id} letter sounds`);
   }

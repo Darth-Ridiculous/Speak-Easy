@@ -225,7 +225,10 @@ export function dueLetters(pack, entries, today) {
 
 /** Wrong answers come from letters already met, topped up from the next ones in order. */
 export function letterOptions(pack, letter, entries) {
-  const others = pack.alphabet.letters.filter((l) => l.id !== letter.id);
+  // Letters that share a sound list each other under "avoid"; either may declare it.
+  const clashes = (a, b) => Boolean(a.avoid?.includes(b.id));
+  const others = pack.alphabet.letters
+    .filter((l) => l.id !== letter.id && !clashes(l, letter) && !clashes(letter, l));
   const met = shuffle(others.filter((l) => Object.hasOwn(entries, l.id)));
   const rest = others.filter((l) => !Object.hasOwn(entries, l.id));
   return shuffle([letter, ...[...met, ...rest].slice(0, 3)]);

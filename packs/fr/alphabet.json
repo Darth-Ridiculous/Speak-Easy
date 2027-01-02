@@ -1,0 +1,679 @@
+{
+ "name": "French",
+ "familiar": true,
+ "intro": "The 26 letters, plus the accents and pairs that change a sound. Most final consonants are silent.",
+ "groups": [
+  {
+   "id": "familiar",
+   "title": "Close to English",
+   "intro": "Close to sounds you already make."
+  },
+  {
+   "id": "vowels",
+   "title": "Vowels",
+   "intro": "French vowels are short and do not glide."
+  },
+  {
+   "id": "rules",
+   "title": "Same letter, different rules",
+   "intro": "You know the shape, but the sound follows French rules."
+  },
+  {
+   "id": "accents",
+   "title": "Accents",
+   "intro": "These marks change the sound, so they are part of the spelling."
+  },
+  {
+   "id": "pairs",
+   "title": "Letter pairs",
+   "intro": "Two letters, one sound."
+  },
+  {
+   "id": "nasal",
+   "title": "Nasal vowels",
+   "intro": "Let the air out through your nose, and do not say the n."
+  },
+  {
+   "id": "rare",
+   "title": "Rare letters",
+   "intro": "Found almost only in words from other languages."
+  }
+ ],
+ "letters": [
+  {
+   "id": "fr-l-01",
+   "group": "familiar",
+   "upper": "B",
+   "lower": "b",
+   "name": "bé",
+   "sound": "b as in boy",
+   "note": null,
+   "order": 2,
+   "example": {
+    "word": "bébé",
+    "translation": "baby"
+   }
+  },
+  {
+   "id": "fr-l-02",
+   "group": "familiar",
+   "upper": "F",
+   "lower": "f",
+   "name": "effe",
+   "sound": "f as in fun",
+   "note": null,
+   "order": 11,
+   "example": {
+    "word": "famille",
+    "translation": "family"
+   }
+  },
+  {
+   "id": "fr-l-03",
+   "group": "familiar",
+   "upper": "L",
+   "lower": "l",
+   "name": "elle",
+   "sound": "l as in leaf",
+   "note": null,
+   "order": 17,
+   "example": {
+    "word": "lait",
+    "translation": "milk"
+   }
+  },
+  {
+   "id": "fr-l-04",
+   "group": "familiar",
+   "upper": "M",
+   "lower": "m",
+   "name": "emme",
+   "sound": "m as in map",
+   "note": null,
+   "order": 18,
+   "example": {
+    "word": "maison",
+    "translation": "house"
+   }
+  },
+  {
+   "id": "fr-l-05",
+   "group": "familiar",
+   "upper": "N",
+   "lower": "n",
+   "name": "enne",
+   "sound": "n as in no",
+   "note": null,
+   "order": 19,
+   "example": {
+    "word": "nuit",
+    "translation": "night"
+   }
+  },
+  {
+   "id": "fr-l-06",
+   "group": "familiar",
+   "upper": "P",
+   "lower": "p",
+   "name": "pé",
+   "sound": "p as in spin",
+   "note": "Usually silent at the end of a word, like most final consonants.",
+   "order": 22,
+   "example": {
+    "word": "pain",
+    "translation": "bread"
+   }
+  },
+  {
+   "id": "fr-l-07",
+   "group": "familiar",
+   "upper": "D",
+   "lower": "d",
+   "name": "dé",
+   "sound": "d as in day",
+   "note": null,
+   "order": 5,
+   "example": {
+    "word": "deux",
+    "translation": "two"
+   }
+  },
+  {
+   "id": "fr-l-08",
+   "group": "familiar",
+   "upper": "T",
+   "lower": "t",
+   "name": "té",
+   "sound": "t as in stop",
+   "note": "Usually silent at the end of a word: petit.",
+   "order": 26,
+   "example": {
+    "word": "table",
+    "translation": "table"
+   }
+  },
+  {
+   "id": "fr-l-09",
+   "group": "familiar",
+   "upper": "V",
+   "lower": "v",
+   "name": "vé",
+   "sound": "v as in van",
+   "note": null,
+   "order": 28,
+   "example": {
+    "word": "ville",
+    "translation": "city"
+   }
+  },
+  {
+   "id": "fr-l-10",
+   "group": "familiar",
+   "upper": "Z",
+   "lower": "z",
+   "name": "zède",
+   "sound": "z as in zoo",
+   "note": null,
+   "order": 32,
+   "example": {
+    "word": "zéro",
+    "translation": "zero"
+   }
+  },
+  {
+   "id": "fr-l-11",
+   "group": "vowels",
+   "upper": "A",
+   "lower": "a",
+   "name": "a",
+   "sound": "a, between cat and father",
+   "note": null,
+   "order": 1,
+   "example": {
+    "word": "ami",
+    "translation": "friend"
+   }
+  },
+  {
+   "id": "fr-l-12",
+   "group": "vowels",
+   "upper": "E",
+   "lower": "e",
+   "name": "e",
+   "sound": "uh, as in about",
+   "note": "Usually silent at the end of a word: table.",
+   "order": 6,
+   "example": {
+    "word": "petit",
+    "translation": "small"
+   }
+  },
+  {
+   "id": "fr-l-13",
+   "group": "vowels",
+   "upper": "I",
+   "lower": "i",
+   "name": "i",
+   "sound": "ee as in see",
+   "note": null,
+   "order": 14,
+   "example": {
+    "word": "ici",
+    "translation": "here"
+   },
+   "avoid": [
+    "fr-l-16"
+   ]
+  },
+  {
+   "id": "fr-l-14",
+   "group": "vowels",
+   "upper": "O",
+   "lower": "o",
+   "name": "o",
+   "sound": "o, short and rounded",
+   "note": null,
+   "order": 20,
+   "example": {
+    "word": "moto",
+    "translation": "motorcycle"
+   },
+   "avoid": [
+    "fr-l-35"
+   ]
+  },
+  {
+   "id": "fr-l-15",
+   "group": "vowels",
+   "upper": "U",
+   "lower": "u",
+   "name": "u",
+   "sound": "say ee with your lips rounded",
+   "note": "English has no such sound. Rue (street) and roue (wheel) differ only by this.",
+   "order": 27,
+   "example": {
+    "word": "rue",
+    "translation": "street"
+   }
+  },
+  {
+   "id": "fr-l-16",
+   "group": "vowels",
+   "upper": "Y",
+   "lower": "y",
+   "name": "i grec",
+   "sound": "ee, the same sound as i",
+   "note": "On its own, y means there.",
+   "order": 31,
+   "example": {
+    "word": "stylo",
+    "translation": "pen"
+   },
+   "avoid": [
+    "fr-l-13"
+   ]
+  },
+  {
+   "id": "fr-l-17",
+   "group": "rules",
+   "upper": "C",
+   "lower": "c",
+   "name": "cé",
+   "sound": "k before a, o, u; s before e, i, y",
+   "note": "Ici (here) has the s sound.",
+   "order": 3,
+   "example": {
+    "word": "café",
+    "translation": "coffee"
+   },
+   "avoid": [
+    "fr-l-28",
+    "fr-l-23",
+    "fr-l-40",
+    "fr-l-21"
+   ]
+  },
+  {
+   "id": "fr-l-18",
+   "group": "rules",
+   "upper": "G",
+   "lower": "g",
+   "name": "gé",
+   "sound": "g as in go; soft, like j, before e, i",
+   "note": "This word has both.",
+   "order": 12,
+   "example": {
+    "word": "garage",
+    "translation": "garage"
+   },
+   "avoid": [
+    "fr-l-19"
+   ]
+  },
+  {
+   "id": "fr-l-19",
+   "group": "rules",
+   "upper": "J",
+   "lower": "j",
+   "name": "ji",
+   "sound": "like s in measure",
+   "note": null,
+   "order": 15,
+   "example": {
+    "word": "jour",
+    "translation": "day"
+   },
+   "avoid": [
+    "fr-l-18"
+   ]
+  },
+  {
+   "id": "fr-l-20",
+   "group": "rules",
+   "upper": "H",
+   "lower": "h",
+   "name": "ache",
+   "sound": "silent",
+   "note": null,
+   "order": 13,
+   "example": {
+    "word": "homme",
+    "translation": "man"
+   }
+  },
+  {
+   "id": "fr-l-21",
+   "group": "rules",
+   "upper": "Q",
+   "lower": "q",
+   "name": "ku",
+   "sound": "k, almost always written qu",
+   "note": null,
+   "order": 23,
+   "example": {
+    "word": "quatre",
+    "translation": "four"
+   },
+   "avoid": [
+    "fr-l-17",
+    "fr-l-40"
+   ]
+  },
+  {
+   "id": "fr-l-22",
+   "group": "rules",
+   "upper": "R",
+   "lower": "r",
+   "name": "erre",
+   "sound": "from the throat, like a soft gargle",
+   "note": null,
+   "order": 24,
+   "example": {
+    "word": "rouge",
+    "translation": "red"
+   }
+  },
+  {
+   "id": "fr-l-23",
+   "group": "rules",
+   "upper": "S",
+   "lower": "s",
+   "name": "esse",
+   "sound": "s as in sun; z between two vowels",
+   "note": "Usually silent at the end of a word. In rose it is z.",
+   "order": 25,
+   "example": {
+    "word": "soleil",
+    "translation": "sun"
+   },
+   "avoid": [
+    "fr-l-17",
+    "fr-l-28"
+   ]
+  },
+  {
+   "id": "fr-l-24",
+   "group": "rules",
+   "upper": "X",
+   "lower": "x",
+   "name": "ixe",
+   "sound": "ks as in taxi",
+   "note": "Usually silent at the end of a word: deux.",
+   "order": 30,
+   "example": {
+    "word": "taxi",
+    "translation": "taxi"
+   }
+  },
+  {
+   "id": "fr-l-25",
+   "group": "accents",
+   "upper": "É",
+   "lower": "é",
+   "name": "e accent aigu",
+   "sound": "ay as in day, cut short",
+   "note": null,
+   "order": 7,
+   "example": {
+    "word": "été",
+    "translation": "summer"
+   },
+   "latin": "aigu"
+  },
+  {
+   "id": "fr-l-26",
+   "group": "accents",
+   "upper": "È",
+   "lower": "è",
+   "name": "e accent grave",
+   "sound": "e as in bet",
+   "note": null,
+   "order": 8,
+   "example": {
+    "word": "mère",
+    "translation": "mother"
+   },
+   "avoid": [
+    "fr-l-27"
+   ],
+   "latin": "grave"
+  },
+  {
+   "id": "fr-l-27",
+   "group": "accents",
+   "upper": "Ê",
+   "lower": "ê",
+   "name": "e accent circonflexe",
+   "sound": "the same sound as è",
+   "note": "The hat often marks a lost s: fête is related to feast.",
+   "order": 9,
+   "example": {
+    "word": "fête",
+    "translation": "party"
+   },
+   "avoid": [
+    "fr-l-26"
+   ],
+   "latin": "chapeau"
+  },
+  {
+   "id": "fr-l-28",
+   "group": "accents",
+   "upper": "Ç",
+   "lower": "ç",
+   "name": "c cédille",
+   "sound": "s as in sun, before a, o, u",
+   "note": null,
+   "order": 4,
+   "example": {
+    "word": "garçon",
+    "translation": "boy"
+   },
+   "avoid": [
+    "fr-l-17",
+    "fr-l-23"
+   ],
+   "latin": "cédille"
+  },
+  {
+   "id": "fr-l-29",
+   "group": "accents",
+   "upper": "Ë",
+   "lower": "ë",
+   "name": "e tréma",
+   "sound": "two dots: say this vowel separately",
+   "note": "Also ï, as in maïs (corn).",
+   "order": 10,
+   "example": {
+    "word": "Noël",
+    "translation": "Christmas"
+   },
+   "latin": "tréma"
+  },
+  {
+   "id": "fr-l-30",
+   "group": "accents",
+   "upper": "Œ",
+   "lower": "œ",
+   "name": "e dans l’o",
+   "sound": "like u in burn, with rounded lips",
+   "note": null,
+   "order": 21,
+   "example": {
+    "word": "sœur",
+    "translation": "sister"
+   },
+   "avoid": [
+    "fr-l-36"
+   ],
+   "latin": "o, e"
+  },
+  {
+   "id": "fr-l-31",
+   "group": "pairs",
+   "upper": "Ch",
+   "lower": "ch",
+   "name": null,
+   "sound": "sh as in shoe",
+   "note": null,
+   "order": 33,
+   "example": {
+    "word": "chat",
+    "translation": "cat"
+   }
+  },
+  {
+   "id": "fr-l-32",
+   "group": "pairs",
+   "upper": "Gn",
+   "lower": "gn",
+   "name": null,
+   "sound": "ny as in canyon",
+   "note": null,
+   "order": 34,
+   "example": {
+    "word": "montagne",
+    "translation": "mountain"
+   }
+  },
+  {
+   "id": "fr-l-33",
+   "group": "pairs",
+   "upper": "Ou",
+   "lower": "ou",
+   "name": null,
+   "sound": "oo as in food",
+   "note": null,
+   "order": 35,
+   "example": {
+    "word": "vous",
+    "translation": "you"
+   }
+  },
+  {
+   "id": "fr-l-34",
+   "group": "pairs",
+   "upper": "Oi",
+   "lower": "oi",
+   "name": null,
+   "sound": "wa as in swan",
+   "note": null,
+   "order": 36,
+   "example": {
+    "word": "trois",
+    "translation": "three"
+   }
+  },
+  {
+   "id": "fr-l-35",
+   "group": "pairs",
+   "upper": "Au",
+   "lower": "au",
+   "name": null,
+   "sound": "oh, as in go cut short",
+   "note": "Eau is said the same way, and is also the word for water.",
+   "order": 37,
+   "example": {
+    "word": "gauche",
+    "translation": "left"
+   },
+   "avoid": [
+    "fr-l-14"
+   ]
+  },
+  {
+   "id": "fr-l-36",
+   "group": "pairs",
+   "upper": "Eu",
+   "lower": "eu",
+   "name": null,
+   "sound": "ay with your lips rounded",
+   "note": "In some words the mouth is more open, as in peur (fear).",
+   "order": 38,
+   "example": {
+    "word": "bleu",
+    "translation": "blue"
+   },
+   "avoid": [
+    "fr-l-30"
+   ]
+  },
+  {
+   "id": "fr-l-37",
+   "group": "nasal",
+   "upper": "An",
+   "lower": "an",
+   "name": null,
+   "sound": "ah through the nose",
+   "note": "Also en. Before a vowel or a double n it is not nasal.",
+   "order": 39,
+   "example": {
+    "word": "enfant",
+    "translation": "child"
+   }
+  },
+  {
+   "id": "fr-l-38",
+   "group": "nasal",
+   "upper": "On",
+   "lower": "on",
+   "name": null,
+   "sound": "oh through the nose",
+   "note": null,
+   "order": 40,
+   "example": {
+    "word": "bonjour",
+    "translation": "hello"
+   }
+  },
+  {
+   "id": "fr-l-39",
+   "group": "nasal",
+   "upper": "In",
+   "lower": "in",
+   "name": null,
+   "sound": "a as in cat, through the nose",
+   "note": "Also ain and ein, as in pain (bread).",
+   "order": 41,
+   "example": {
+    "word": "matin",
+    "translation": "morning"
+   }
+  },
+  {
+   "id": "fr-l-40",
+   "group": "rare",
+   "upper": "K",
+   "lower": "k",
+   "name": "ka",
+   "sound": "k, only in borrowed words",
+   "note": null,
+   "order": 16,
+   "example": {
+    "word": "kilo",
+    "translation": "kilo"
+   },
+   "avoid": [
+    "fr-l-17",
+    "fr-l-21"
+   ]
+  },
+  {
+   "id": "fr-l-41",
+   "group": "rare",
+   "upper": "W",
+   "lower": "w",
+   "name": "double vé",
+   "sound": "w or v, only in borrowed words",
+   "note": null,
+   "order": 29,
+   "example": {
+    "word": "week-end",
+    "translation": "weekend"
+   },
+   "avoid": [
+    "fr-l-09"
+   ]
+  }
+ ]
+}

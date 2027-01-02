@@ -412,6 +412,37 @@ button.tap[aria-pressed="true"] {
   line-height: 1.6;
 }
 
+/* Original and English occupy the same cell; only one is visible. */
+.facing > div {
+  display: grid;
+}
+
+.facing > div > p {
+  grid-area: 1 / 1;
+}
+
+.facing .english,
+.facing.is-english .original {
+  visibility: hidden;
+}
+
+.facing.is-english .english {
+  visibility: visible;
+}
+
+button.turn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button.turn.is-on {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-page);
+}
+
 .gloss {
   display: flex;
   align-items: center;
@@ -759,6 +790,10 @@ h2.is-wrong {
   display: flex;
   flex-direction: column;
   color: var(--color-muted);
+}
+
+.letters li {
+  overflow-wrap: anywhere;
 }
 
 .letters strong {

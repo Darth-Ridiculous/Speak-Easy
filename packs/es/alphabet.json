@@ -1,0 +1,543 @@
+{
+ "name": "Spanish",
+ "familiar": true,
+ "intro": "The 27 letters, plus the pairs and accents that change a sound. Spanish is read almost exactly as it is written.",
+ "groups": [
+  {
+   "id": "vowels",
+   "title": "Vowels",
+   "intro": "Five vowels, one short sound each. They never change."
+  },
+  {
+   "id": "familiar",
+   "title": "Close to English",
+   "intro": "Close to sounds you already make."
+  },
+  {
+   "id": "rules",
+   "title": "Same letter, different rules",
+   "intro": "You know the shape, but the sound follows Spanish rules."
+  },
+  {
+   "id": "new",
+   "title": "Sounds to practice",
+   "intro": "These take a little practice."
+  },
+  {
+   "id": "rare",
+   "title": "Accents and rare letters",
+   "intro": "Marks and letters you meet less often."
+  }
+ ],
+ "letters": [
+  {
+   "id": "es-l-01",
+   "group": "vowels",
+   "upper": "A",
+   "lower": "a",
+   "name": "a",
+   "sound": "a as in father",
+   "note": null,
+   "order": 1,
+   "example": {
+    "word": "casa",
+    "translation": "house"
+   }
+  },
+  {
+   "id": "es-l-02",
+   "group": "vowels",
+   "upper": "E",
+   "lower": "e",
+   "name": "e",
+   "sound": "e as in bet",
+   "note": null,
+   "order": 7,
+   "example": {
+    "word": "mesa",
+    "translation": "table"
+   }
+  },
+  {
+   "id": "es-l-03",
+   "group": "vowels",
+   "upper": "I",
+   "lower": "i",
+   "name": "i",
+   "sound": "ee as in see",
+   "note": null,
+   "order": 11,
+   "example": {
+    "word": "isla",
+    "translation": "island"
+   },
+   "avoid": [
+    "es-l-25"
+   ]
+  },
+  {
+   "id": "es-l-04",
+   "group": "vowels",
+   "upper": "O",
+   "lower": "o",
+   "name": "o",
+   "sound": "o as in more, cut short",
+   "note": null,
+   "order": 19,
+   "example": {
+    "word": "ojo",
+    "translation": "eye"
+   }
+  },
+  {
+   "id": "es-l-05",
+   "group": "vowels",
+   "upper": "U",
+   "lower": "u",
+   "name": "u",
+   "sound": "oo as in food",
+   "note": "Silent in que, qui, gue and gui.",
+   "order": 26,
+   "example": {
+    "word": "uno",
+    "translation": "one"
+   },
+   "avoid": [
+    "es-l-29"
+   ]
+  },
+  {
+   "id": "es-l-06",
+   "group": "familiar",
+   "upper": "M",
+   "lower": "m",
+   "name": "eme",
+   "sound": "m as in map",
+   "note": null,
+   "order": 16,
+   "example": {
+    "word": "mano",
+    "translation": "hand"
+   }
+  },
+  {
+   "id": "es-l-07",
+   "group": "familiar",
+   "upper": "N",
+   "lower": "n",
+   "name": "ene",
+   "sound": "n as in no",
+   "note": null,
+   "order": 17,
+   "example": {
+    "word": "noche",
+    "translation": "night"
+   }
+  },
+  {
+   "id": "es-l-08",
+   "group": "familiar",
+   "upper": "L",
+   "lower": "l",
+   "name": "ele",
+   "sound": "l as in leaf",
+   "note": null,
+   "order": 14,
+   "example": {
+    "word": "leche",
+    "translation": "milk"
+   }
+  },
+  {
+   "id": "es-l-09",
+   "group": "familiar",
+   "upper": "F",
+   "lower": "f",
+   "name": "efe",
+   "sound": "f as in fun",
+   "note": null,
+   "order": 8,
+   "example": {
+    "word": "familia",
+    "translation": "family"
+   }
+  },
+  {
+   "id": "es-l-10",
+   "group": "familiar",
+   "upper": "S",
+   "lower": "s",
+   "name": "ese",
+   "sound": "s as in sun",
+   "note": null,
+   "order": 24,
+   "example": {
+    "word": "sol",
+    "translation": "sun"
+   },
+   "avoid": [
+    "es-l-17",
+    "es-l-18"
+   ]
+  },
+  {
+   "id": "es-l-11",
+   "group": "familiar",
+   "upper": "P",
+   "lower": "p",
+   "name": "pe",
+   "sound": "p as in spin",
+   "note": "No puff of air after it.",
+   "order": 20,
+   "example": {
+    "word": "pan",
+    "translation": "bread"
+   }
+  },
+  {
+   "id": "es-l-12",
+   "group": "familiar",
+   "upper": "T",
+   "lower": "t",
+   "name": "te",
+   "sound": "t as in stop",
+   "note": "The tongue touches the back of the teeth.",
+   "order": 25,
+   "example": {
+    "word": "tienda",
+    "translation": "store"
+   }
+  },
+  {
+   "id": "es-l-13",
+   "group": "familiar",
+   "upper": "D",
+   "lower": "d",
+   "name": "de",
+   "sound": "d as in day",
+   "note": "Between vowels it is soft, close to th in this.",
+   "order": 6,
+   "example": {
+    "word": "dedo",
+    "translation": "finger"
+   }
+  },
+  {
+   "id": "es-l-14",
+   "group": "familiar",
+   "upper": "Ch",
+   "lower": "ch",
+   "name": "che",
+   "sound": "ch as in chair",
+   "note": null,
+   "order": 5,
+   "example": {
+    "word": "mucho",
+    "translation": "a lot"
+   }
+  },
+  {
+   "id": "es-l-15",
+   "group": "rules",
+   "upper": "B",
+   "lower": "b",
+   "name": "be",
+   "sound": "b as in boy",
+   "note": "Softer between vowels. The letter v sounds the same.",
+   "order": 3,
+   "example": {
+    "word": "bueno",
+    "translation": "good"
+   },
+   "avoid": [
+    "es-l-16"
+   ]
+  },
+  {
+   "id": "es-l-16",
+   "group": "rules",
+   "upper": "V",
+   "lower": "v",
+   "name": "uve",
+   "sound": "the same sound as b",
+   "note": "Not like English v. Also called ve.",
+   "order": 28,
+   "example": {
+    "word": "vaca",
+    "translation": "cow"
+   },
+   "avoid": [
+    "es-l-15"
+   ]
+  },
+  {
+   "id": "es-l-17",
+   "group": "rules",
+   "upper": "C",
+   "lower": "c",
+   "name": "ce",
+   "sound": "k before a, o, u; s before e, i",
+   "note": "This word has both: first s, then k.",
+   "order": 4,
+   "example": {
+    "word": "cinco",
+    "translation": "five"
+   },
+   "avoid": [
+    "es-l-10",
+    "es-l-18",
+    "es-l-31",
+    "es-l-19"
+   ]
+  },
+  {
+   "id": "es-l-18",
+   "group": "rules",
+   "upper": "Z",
+   "lower": "z",
+   "name": "zeta",
+   "sound": "s as in sun, never an English z",
+   "note": "In most of Spain it is th as in think.",
+   "order": 32,
+   "example": {
+    "word": "zapato",
+    "translation": "shoe"
+   },
+   "avoid": [
+    "es-l-10",
+    "es-l-17"
+   ]
+  },
+  {
+   "id": "es-l-19",
+   "group": "rules",
+   "upper": "Q",
+   "lower": "q",
+   "name": "cu",
+   "sound": "k, always followed by a silent u",
+   "note": null,
+   "order": 21,
+   "example": {
+    "word": "queso",
+    "translation": "cheese"
+   },
+   "avoid": [
+    "es-l-31",
+    "es-l-17"
+   ]
+  },
+  {
+   "id": "es-l-20",
+   "group": "rules",
+   "upper": "G",
+   "lower": "g",
+   "name": "ge",
+   "sound": "g as in go; a strong h before e, i",
+   "note": "Gente (people) starts with the strong h.",
+   "order": 9,
+   "example": {
+    "word": "gato",
+    "translation": "cat"
+   },
+   "avoid": [
+    "es-l-21"
+   ]
+  },
+  {
+   "id": "es-l-21",
+   "group": "rules",
+   "upper": "J",
+   "lower": "j",
+   "name": "jota",
+   "sound": "a strong h, from the throat",
+   "note": null,
+   "order": 12,
+   "example": {
+    "word": "jugo",
+    "translation": "juice"
+   },
+   "avoid": [
+    "es-l-20"
+   ]
+  },
+  {
+   "id": "es-l-22",
+   "group": "rules",
+   "upper": "H",
+   "lower": "h",
+   "name": "hache",
+   "sound": "silent",
+   "note": null,
+   "order": 10,
+   "example": {
+    "word": "hola",
+    "translation": "hello"
+   }
+  },
+  {
+   "id": "es-l-23",
+   "group": "new",
+   "upper": "Ñ",
+   "lower": "ñ",
+   "name": "eñe",
+   "sound": "ny as in canyon",
+   "note": "A letter of its own, listed after n in dictionaries.",
+   "order": 18,
+   "example": {
+    "word": "niño",
+    "translation": "boy"
+   }
+  },
+  {
+   "id": "es-l-24",
+   "group": "new",
+   "upper": "Ll",
+   "lower": "ll",
+   "name": "elle",
+   "sound": "y as in yes, written with two letters",
+   "note": "In Argentina and Uruguay it sounds like sh.",
+   "order": 15,
+   "example": {
+    "word": "lluvia",
+    "translation": "rain"
+   },
+   "avoid": [
+    "es-l-25"
+   ]
+  },
+  {
+   "id": "es-l-25",
+   "group": "new",
+   "upper": "Y",
+   "lower": "y",
+   "name": "ye",
+   "sound": "y as in yes; ee when it ends a word",
+   "note": "Also called i griega. On its own, y means and.",
+   "order": 31,
+   "example": {
+    "word": "ayer",
+    "translation": "yesterday"
+   },
+   "avoid": [
+    "es-l-24",
+    "es-l-03"
+   ]
+  },
+  {
+   "id": "es-l-26",
+   "group": "new",
+   "upper": "R",
+   "lower": "r",
+   "name": "erre",
+   "sound": "a quick tap, like tt in American butter",
+   "note": "At the start of a word it is rolled, like rr.",
+   "order": 22,
+   "example": {
+    "word": "pero",
+    "translation": "but"
+   },
+   "avoid": [
+    "es-l-27"
+   ]
+  },
+  {
+   "id": "es-l-27",
+   "group": "new",
+   "upper": "Rr",
+   "lower": "rr",
+   "name": "doble erre",
+   "sound": "a long, rolled r",
+   "note": "One r or two changes the word: pero is but, perro is dog.",
+   "order": 23,
+   "example": {
+    "word": "perro",
+    "translation": "dog"
+   },
+   "avoid": [
+    "es-l-26"
+   ]
+  },
+  {
+   "id": "es-l-28",
+   "group": "rare",
+   "upper": "Á",
+   "lower": "á",
+   "name": "a con acento",
+   "sound": "the same vowel, said with more force",
+   "note": "Also é, í, ó, ú. It marks the strongest part of the word, and tells sí (yes) from si (if).",
+   "order": 2,
+   "example": {
+    "word": "mamá",
+    "translation": "mom"
+   },
+   "avoid": [
+    "es-l-01"
+   ],
+   "latin": "acento"
+  },
+  {
+   "id": "es-l-29",
+   "group": "rare",
+   "upper": "Ü",
+   "lower": "ü",
+   "name": "u con diéresis",
+   "sound": "an oo you do hear, between g and e or i",
+   "note": "Without the dots, that u would be silent.",
+   "order": 27,
+   "example": {
+    "word": "pingüino",
+    "translation": "penguin"
+   },
+   "avoid": [
+    "es-l-05"
+   ],
+   "latin": "diéresis"
+  },
+  {
+   "id": "es-l-30",
+   "group": "rare",
+   "upper": "X",
+   "lower": "x",
+   "name": "equis",
+   "sound": "ks as in taxi",
+   "note": "In México it sounds like j.",
+   "order": 30,
+   "example": {
+    "word": "taxi",
+    "translation": "taxi"
+   }
+  },
+  {
+   "id": "es-l-31",
+   "group": "rare",
+   "upper": "K",
+   "lower": "k",
+   "name": "ka",
+   "sound": "k, only in borrowed words",
+   "note": null,
+   "order": 13,
+   "example": {
+    "word": "kilo",
+    "translation": "kilo"
+   },
+   "avoid": [
+    "es-l-17",
+    "es-l-19"
+   ]
+  },
+  {
+   "id": "es-l-32",
+   "group": "rare",
+   "upper": "W",
+   "lower": "w",
+   "name": "doble u",
+   "sound": "w as in water, only in borrowed words",
+   "note": "Also called doble ve or uve doble.",
+   "order": 29,
+   "example": {
+    "word": "wifi",
+    "translation": "wifi"
+   }
+  }
+ ]
+}

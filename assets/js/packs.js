@@ -62,6 +62,8 @@ async function loadPack(entry) {
       .map((topic) => ({ ...topic, cards: topic.cards.filter((id) => byId.has(id)) }))
       .filter((topic) => topic.cards.length > 0),
     alphabet: alphabet?.letters?.length ? alphabet : null,
+    // True when learners cannot read the script yet, so letters come before words.
+    newScript: Boolean(alphabet?.letters?.length) && !alphabet.familiar,
     stories: reading?.stories || [],
     meaningOf: meanings({
       cards, verbs: verbs?.verbs || {}, hasArticles: meta.hasArticles !== false, words: reading?.words,

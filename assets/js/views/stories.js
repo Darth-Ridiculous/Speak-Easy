@@ -48,6 +48,51 @@ function credit({ source }) {
     link(source.url, 'African Storybook'), ', ', link(source.licenseUrl, source.license), `. ${source.changes}`);
 }
 
+/** Turns the page to English: while held, or at each press, as chosen in Settings. */
+function englishButton(pack, page) {
+  const hold = store.getState().settings.english === 'hold';
+  const label = (on) => {
+    if (hold) return on ? `Release for ${pack.name}` : 'Hold for English';
+    return on ? `Show ${pack.name}` : 'Show English';
+  };
+  const node = button(label(false), null, { class: 'turn' });
+  let on = false;
+  const turn = (next) => {
+    if (next === on) return;
+    on = next;
+    page.classList.toggle('is-english', on);
+    node.classList.toggle('is-on', on);
+    node.textContent = label(on);
+  };
+  if (!hold) {
+    node.addEventListener('click', () => turn(!on));
+    return node;
+  }
+  const isKey = (event) => event.key === ' ' || event.key === 'Enter';
+  node.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    node.setPointerCapture(event.pointerId);
+    turn(true);
+  });
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) {
+    node.addEventListener(name, () => turn(false));
+  }
+  node.addEventListener('contextmenu', (event) => event.preventDefault());
+  node.addEventListener('keydown', (event) => {
+    if (!isKey(event)) return;
+    event.preventDefault();
+    turn(true);
+  });
+  node.addEventListener('keyup', (event) => {
+    if (!isKey(event)) return;
+    event.preventDefault();
+    turn(false);
+  });
+  // Screen readers activate a button without holding it, so for them each activation switches.
+  node.addEventListener('click', (event) => { if (event.detail === 0) turn(!on); });
+  return node;
+}
+
 export function storyView({ pack, go, id }) {
   const item = shelf(pack).find((s) => s.story.id === id);
   if (!item?.open) return null;
@@ -74,12 +119,10 @@ export function storyView({ pack, go, id }) {
     return node;
   };
 
-  const english = story.lines.map((line) => el('p', { class: 'muted', hidden: true }, line.translation));
-  const toggle = button('Show English', () => {
-    const show = english[0].hidden;
-    for (const node of english) node.hidden = !show;
-    toggle.textContent = show ? 'Hide English' : 'Show English';
-  });
+  // Both versions of a line share one box, so the page does not move when it turns.
+  const page = el('div', { class: 'stack facing' }, story.lines.map((line) => el('div', {},
+    target(pack, 'p', splitLine(line.text).map((part) => wordNode(part, line)), { class: 'lead story-line original' }),
+    el('p', { class: 'lead story-line english' }, line.translation))));
 
   let playing = false;
   const listen = button('Listen to the story', () => {
@@ -103,14 +146,12 @@ export function storyView({ pack, go, id }) {
       el('p', {}, story.titleTranslation),
       sound ? listen : null,
     ),
-    toggle,
-    el('div', { class: 'stack' }, story.lines.map((line, i) => el('div', {},
-      target(pack, 'p', splitLine(line.text).map((part) => wordNode(part, line)), { class: 'lead story-line' }),
-      english[i]))),
+    page,
     credit(story),
-    actions(el('div', { class: 'gloss' }, meaning, lineButton), button(item.read ? 'Back to stories' : 'Finish story', () => {
+    button(item.read ? 'Back to stories' : 'Finish story', () => {
       store.finishStory(pack.id, story.id);
       go('stories');
-    }, { class: 'primary' })),
+    }, { class: 'primary' }),
+    actions(el('div', { class: 'gloss' }, meaning, lineButton), englishButton(pack, page)),
   ];
 }

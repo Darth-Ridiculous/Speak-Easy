@@ -88,7 +88,7 @@ function languageView(pack, { go }) {
     statement(pack.name),
     el('label', {}, 'New words per day (0 to 20)', quota),
     el('label', {}, 'Typed answers', typed),
-    pack.alphabet
+    pack.newScript
       ? el('p', { class: 'muted' }, `Typing needs a ${pack.name} keyboard. Add one in your phone’s keyboard settings first.`)
       : null,
     canSpeak(pack)
@@ -124,6 +124,15 @@ function indexView({ packs, go, render }) {
   auto.checked = settings.autoplay;
   auto.addEventListener('change', () => {
     store.setAutoplay(auto.checked);
+    announce('Saved');
+  });
+
+  const english = el('select', {},
+    el('option', { value: 'hold' }, 'Hold the button'),
+    el('option', { value: 'press' }, 'Press to switch'));
+  english.value = settings.english;
+  english.addEventListener('change', () => {
+    store.setEnglishMode(english.value);
     announce('Saved');
   });
 
@@ -164,6 +173,7 @@ function indexView({ packs, go, render }) {
       packs.map((pack) => row(pack.name, quotaText(pack), () => go(`settings/${pack.id}`))),
       row('Flagged cards', String(flaggedCards(packs).length), () => go('settings/flags'))),
     el('label', {}, 'Main language', primary),
+    el('label', {}, 'Reading a story in English', english),
     el('div', {},
       el('label', { class: 'check' }, auto, 'Say words automatically'),
       el('p', { class: 'muted' }, 'Hear nothing? Turn the volume up and check that an iPhone is not in silent mode.')),

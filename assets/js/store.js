@@ -16,7 +16,7 @@ const clampQuota = (v) => Math.min(20, Math.max(0, Math.round(v)));
 
 function emptyState() {
   return {
-    settings: { primary: null, active: null, quotas: {}, typed: {}, autoplay: true },
+    settings: { primary: null, active: null, quotas: {}, typed: {}, autoplay: true, english: 'hold' },
     progress: {},
     streak: { lastDate: null, count: 0 },
     backup: { since: null, last: null, snoozed: null },
@@ -61,6 +61,7 @@ function sanitize(raw) {
   if (typeof s.primary === 'string') out.settings.primary = s.primary;
   if (typeof s.active === 'string') out.settings.active = s.active;
   out.settings.autoplay = s.autoplay !== false;
+  if (s.english === 'press') out.settings.english = 'press';
   for (const [id, v] of Object.entries(isObject(s.quotas) ? s.quotas : {})) {
     if (Number.isFinite(v)) out.settings.quotas[id] = clampQuota(v);
   }
@@ -155,7 +156,7 @@ export function setQuota(id, value) {
 
 /** Languages in another script start with typing off: it needs an extra phone keyboard. */
 export function typedModeFor(pack) {
-  return state.settings.typed[pack.id] ?? (pack.alphabet ? 'off' : 'familiar');
+  return state.settings.typed[pack.id] ?? (pack.newScript ? 'off' : 'familiar');
 }
 
 export function setTypedMode(id, mode) {
@@ -166,6 +167,12 @@ export function setTypedMode(id, mode) {
 
 export function setAutoplay(on) {
   state.settings.autoplay = on;
+  save();
+}
+
+/** How stories switch to English: 'hold' while pressed, or 'press' to switch each time. */
+export function setEnglishMode(mode) {
+  state.settings.english = mode === 'press' ? 'press' : 'hold';
   save();
 }
 

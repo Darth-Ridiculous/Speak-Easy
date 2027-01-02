@@ -6,7 +6,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - A daily new word with an example sentence
 - Spaced-repetition reviews (Leitner boxes), including fill-the-gap sentences
 - Verb form drills
-- Alphabet lessons for languages in another script
+- Alphabet lessons: letters, accents and letter pairs, with their names and sounds
 - Topics, tricky words with your own memory hooks, and progress figures
 - Short stories that open as the word count grows, with a meaning for every word
 - Pronunciation through the device's own voices, at normal and slow speed
@@ -62,7 +62,7 @@ Optional files, named in `pack.json`:
 | `cloze` | `cloze.json` | `{"<card id>": "form in the sentence"}`, or `null` for no gap. A card may carry `cloze` itself instead. |
 | `verbs` | `verbs.json` | `persons`, `verbs` (`{"<card id>": [forms]}`, `null` for unused forms) and optional `labels` such as `"future"` |
 | `topics` | `topics.json` | `topics`: `id`, `name`, `cards` |
-| `script` | `alphabet.json` | `name`, `groups` and `letters` for the alphabet lessons |
+| `script` | `alphabet.json` | `name`, `groups` and `letters` for the alphabet lessons. `"familiar": true` marks a script learners can already read, so words are not held back. `avoid` lists letters that share a sound. |
 | `stories` | `stories.json` | `stories` (`id`, `after` = words learned before it opens, `title`, `titleTranslation`, `lines`, `words` = meanings, optional `source`) and `words`, meanings shared by all of them. Words missing from both are looked up in the cards; the check fails if any word has no meaning. |
 
 `speechLang` picks the voice (`es-MX`). Set `hasArticles` to `false` for a language without articles.

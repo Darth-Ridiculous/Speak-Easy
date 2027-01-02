@@ -112,7 +112,9 @@ export function verbsView(ctx) {
 
 /* ---------- Alphabet ---------- */
 
-const both = (letter) => (letter.lower === letter.upper ? letter.upper : `${letter.upper} ${letter.lower}`);
+// A letter shows both cases; a pair such as "ch" reads better in one.
+const both = (letter) => ([...letter.upper].length > 1 || letter.lower === letter.upper
+  ? letter.lower : `${letter.upper} ${letter.lower}`);
 
 const letterQuestions = (list) => [
   ...list.map((letter) => ({ kind: 'sound', letter })),
@@ -123,11 +125,16 @@ function letterDetails(pack, letter) {
   const { example } = letter;
   return [
     el('p', { class: 'answer' }, letter.sound),
+    letter.name
+      ? el('div', {},
+        el('p', {}, 'Name of the letter: ', target(pack, 'strong', letter.name)),
+        playButtons(pack, letter.name, 'the letter name'))
+      : null,
     letter.note ? el('p', { class: 'note' }, letter.note) : null,
     example
       ? el('div', {},
         target(pack, 'p', example.stressed || example.word, { class: 'lead' }),
-        el('p', { class: 'muted' }, `${example.romanization}, ${example.translation}`),
+        el('p', { class: 'muted' }, [example.romanization, example.translation].filter(Boolean).join(', ')),
         playButtons(pack, example.word))
       : null,
   ];
@@ -153,7 +160,7 @@ function alphabetOverview(ctx) {
   const chart = [...all].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
   return [
-    statement(`${met} of ${all.length} letters`, el('p', {}, `The ${pack.alphabet.name} alphabet`)),
+    statement(`${met} of ${all.length} letters`, el('p', {}, pack.alphabet.intro || `The ${pack.alphabet.name} alphabet`)),
     next.length
       ? button(`Learn ${next.length} new letters`,
         begin([...next.map((letter) => ({ kind: 'learn', letter })), ...letterQuestions(next)]),
@@ -166,7 +173,7 @@ function alphabetOverview(ctx) {
     el('ul', { class: 'letters', 'aria-label': 'All letters' }, chart.map((letter) => el('li',
       { class: Object.hasOwn(entries, letter.id) ? 'is-met' : '' },
       target(pack, 'strong', both(letter)),
-      el('span', {}, letter.latin || '–')))),
+      el('span', {}, (letter.latin ?? letter.name) || '–')))),
   ];
 }
 

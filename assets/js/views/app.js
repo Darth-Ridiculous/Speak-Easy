@@ -312,7 +312,7 @@ function homeView(pack) {
   const remaining = store.newRemaining(pack.id);
   const hasNew = srs.nextNewCard(pack, progress.cards, progress.topic) !== null;
   const streak = store.currentStreak();
-  const lettersLeft = pack.alphabet
+  const lettersLeft = pack.newScript
     ? pack.alphabet.letters.filter((l) => !Object.hasOwn(progress.letters, l.id)).length : 0;
   const step = nextStep(pack, { due, remaining, hasNew, lettersLeft });
 
