@@ -1,5 +1,6 @@
 // Keeping progress safe: installing the app, exporting and importing, and the notes on Home.
 import * as store from '../store.js';
+import { countUnasked, setCounting } from '../count.js';
 import { todayStr } from '../util.js';
 import {
   atRisk, canPrompt, giveFile, inOtherApp, installed, isIOS, isPhone, onPromptReady, promptInstall,
@@ -168,6 +169,18 @@ export function homeNote({ pack, go, render }) {
   }
   const install = installNote({ go, render });
   if (install) return install;
+  if (countUnasked()) {
+    const answer = (yes) => {
+      setCounting(yes);
+      announce(yes ? 'Thank you, you are counted' : 'Saved');
+      render();
+    };
+    return el('section', { class: 'note stack' },
+      el('p', {}, el('strong', {}, 'Can we count you? '), 'It shows how many people are learning. On days you open the app, it sends the date and whether this phone is new. No name, words or progress.'),
+      el('div', { class: 'pair' },
+        button('Count me in', () => answer(true)),
+        button('No thanks', () => answer(false))));
+  }
   if (!store.langProgress(pack.id).goal) {
     return el('section', { class: 'note stack' },
       el('p', {}, `Why are you learning ${pack.name}? Your answer decides which new words come first.`),

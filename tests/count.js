@@ -42,7 +42,7 @@ function inboxScript(root) {
   return { sheets, post: (body) => context.doPost({ postData: { contents: JSON.stringify(body) } }).success };
 }
 
-suite(async ({ ROOT, day, five, home, main, nav, ok }) => {
+suite(async ({ ROOT, btn, day, five, home, main, nav, ok }) => {
   const script = inboxScript(ROOT);
   const a = { type: 'count', key: 'a', date: day(0), first: true };
   ok(script.post(a) && script.post(a) && script.post({ ...a, key: 'b', first: false }), 'counts accepted');
@@ -68,6 +68,12 @@ suite(async ({ ROOT, day, five, home, main, nav, ok }) => {
     });
     await p.evaluate(() => localStorage.removeItem('speakeasy.count.v1'));
     await fire(p);
+    ok(await counted(p) === null && /Can we count you\?/.test(await main(p)), 'asks first, and keeps nothing until answered');
+    await p.screenshot({ path: 's-ask.png' });
+    await btn(p, 'Count me in').click();
+    await p.waitForTimeout(300);
+    ok(!/Can we count you\?/.test(await main(p)), 'asked once');
+    await fire(p);
     await fire(p);
     let state = await counted(p);
     ok(state.waiting.length === 1 && state.waiting[0].first === true && state.waiting[0].date === day(0), 'one kept while it cannot be sent');
@@ -89,7 +95,7 @@ suite(async ({ ROOT, day, five, home, main, nav, ok }) => {
 
     await nav(p, '#/settings');
     const toggle = p.getByLabel('Include me in the user count');
-    ok(await toggle.isChecked() && /No name, words or progress/.test(await main(p)), 'on by default, and says what is sent');
+    ok(await toggle.isChecked() && /No name, words or progress/.test(await main(p)), 'on after a yes, and says what is sent');
     await p.screenshot({ path: 's-settings.png', fullPage: true });
     await toggle.uncheck();
     await p.evaluate((d) => {
@@ -98,5 +104,24 @@ suite(async ({ ROOT, day, five, home, main, nav, ok }) => {
     }, day(-1));
     await fire(p);
     ok(box.got.length === 2, 'nothing sent when off');
+    await nav(p, '#/home');
+    ok(!/Can we count you\?/.test(await main(p)), 'turning it off is an answer too');
+  });
+
+  await home('no', five('es', 60), async (p) => {
+    let sent = 0;
+    await p.context().route('https://script.google.com/**', (route) => { sent += 1; return route.abort(); });
+    // A phone left waiting by the first version, which did not ask.
+    await p.evaluate((d) => localStorage.setItem('speakeasy.count.v1', JSON.stringify(
+      { off: false, counted: true, last: d, waiting: [{ key: 'k', date: d, first: true }] })), day(-1));
+    await p.reload();
+    await p.locator('main h1').waitFor();
+    await nav(p, '#/home'); // a fresh launch may open on the quote of the day
+    await p.waitForTimeout(300);
+    ok(sent === 0 && /Can we count you\?/.test(await main(p)), 'a waiting day is held until a yes');
+    await btn(p, 'No thanks').click();
+    await fire(p);
+    const state = await counted(p);
+    ok(sent === 0 && state.agreed === false && state.waiting.length === 0, `a no sends and keeps nothing ${JSON.stringify(state)}`);
   });
 });

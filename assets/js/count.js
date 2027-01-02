@@ -1,6 +1,6 @@
-// Counts users without knowing who they are. On each day the app is opened it sends that date,
+// Counts users without knowing who they are, and only those who said yes. On each day they open the app it sends that date,
 // and whether this is the phone's first, to the same script as mistake reports. There is no name
-// or lasting id. A day spent offline waits on the device. Settings can turn it off.
+// or lasting id. A day spent offline waits on the device. Home asks once; Settings can change the answer.
 // Kept apart from progress, so an exported file does not carry "already counted" to a new phone.
 import { REPORT_URL, deliver } from './report.js';
 import { todayStr } from './util.js';
@@ -14,8 +14,11 @@ let running = null;
 function read() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY)) || {};
+    // null until they answer. `off` is how the first version stored a switch turned off.
+    let agreed = raw.off === true ? false : null;
+    if (typeof raw.agreed === 'boolean') agreed = raw.agreed;
     return {
-      off: raw.off === true,
+      agreed,
       counted: raw.counted === true,
       last: typeof raw.last === 'string' ? raw.last : null,
       waiting: Array.isArray(raw.waiting) ? raw.waiting.filter((m) => m?.key && m.date) : [],
@@ -37,7 +40,8 @@ function write(state) {
 // Oldest first. Stops at the first failure and tries again later.
 async function run() {
   for (;;) {
-    const message = read()?.waiting[0];
+    const now = read();
+    const message = now?.agreed && now.waiting[0];
     if (!message || !await deliver({ type: 'count', ...message })) return;
     // Read again: the switch may have been turned off while this was on its way.
     const state = read();
@@ -55,7 +59,7 @@ export function sendCounts() {
 export function countToday() {
   const state = read();
   const date = todayStr();
-  if (!state || state.off) return Promise.resolve();
+  if (!state?.agreed) return Promise.resolve();
   if (state.last !== date) {
     const key = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     const waiting = [...state.waiting, { key, date, first: !state.counted }];
@@ -66,19 +70,21 @@ export function countToday() {
   return sendCounts();
 }
 
-export const counting = () => read()?.off === false;
+export const counting = () => read()?.agreed === true;
+/** True until they have said yes or no. */
+export const countUnasked = () => read()?.agreed === null;
 
 export function setCounting(on) {
   const state = read();
   if (!state) return;
   if (on) {
-    write({ ...state, off: false });
+    write({ ...state, agreed: true });
     countToday();
     return;
   }
   // If the first day never got out, this phone has not been counted yet.
   const unsentFirst = state.waiting.some((m) => m.first);
   write({
-    off: true, counted: state.counted && !unsentFirst, last: unsentFirst ? null : state.last, waiting: [],
+    agreed: false, counted: state.counted && !unsentFirst, last: unsentFirst ? null : state.last, waiting: [],
   });
 }
