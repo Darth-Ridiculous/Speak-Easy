@@ -30,10 +30,12 @@ function inboxScript(root) {
     insertSheet: (n, i) => { const s = sheet(n); sheets.splice(i, 0, s); return s; },
   };
   const cache = new Map();
+  const props = {};
   const context = vm.createContext({
     console,
     SpreadsheetApp: { getActiveSpreadsheet: () => book },
     LockService: { getScriptLock: () => ({ waitLock: () => {}, releaseLock: () => {} }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] ?? null, setProperty: (k, v) => { props[k] = v; } }) },
     CacheService: { getScriptCache: () => ({ get: (k) => cache.get(k) || null, put: (k, v) => cache.set(k, v) }) },
     MailApp: { getRemainingDailyQuota: () => 0 },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (text) => ({ setMimeType: () => JSON.parse(text) }) },

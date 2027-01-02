@@ -348,10 +348,14 @@ function onboardingView() {
       el('p', {}, 'Pick one to start. You can add the others later.'),
       installed() ? [bringControl(render), importControl('I have an exported file', render, { compact: true })] : null,
     ),
-    el('div', { class: 'bands' }, packs.map((pack) => button([
-      target(pack, 'span', pack.nativeName, { class: 'display' }),
-      el('span', {}, pack.variant && pack.variant !== 'Standard' ? `${pack.name}, ${pack.variant}` : pack.name),
-    ], () => start(pack), { class: 'band', style: `--band: ${pack.accent}` }))),
+    el('div', { class: 'bands' }, packs.map((pack) => {
+      const band = button([
+        target(pack, 'span', pack.nativeName, { class: 'display' }),
+        el('span', {}, pack.variant && pack.variant !== 'Standard' ? `${pack.name}, ${pack.variant}` : pack.name),
+      ], () => start(pack), { class: 'band' });
+      band.style.setProperty('--band', pack.accent); // a style attribute is refused by the page's security policy
+      return band;
+    })),
     failedNotice(),
   ];
 }

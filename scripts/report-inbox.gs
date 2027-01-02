@@ -9,6 +9,10 @@
 var COLUMNS = ['key', 'date', 'lang', 'kind', 'id', 'text', 'translation', 'context', 'note'];
 var LIMITS = [40, 10, 10, 20, 60, 300, 300, 1000, 500];
 var MOST_ROWS = 5000; // a stop, in case someone floods the address
+// The address is public, so each day takes only so much. What is refused waits on the phone.
+var REPORTS_A_DAY = 200;
+var EMAILS_A_DAY = 20;
+var COUNTS_A_DAY = 5000;
 var USAGE = 'Usage';
 var OLDEST_DAYS = 90; // a phone that was offline longer than this is not counted for that day
 
@@ -27,6 +31,7 @@ function doPost(e) {
     return typeof report[name] === 'string' ? report[name].slice(0, LIMITS[i]) : '';
   });
 
+  var mail = false;
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -39,12 +44,14 @@ function doPost(e) {
       return answer(true);
     }
     if (rows >= MOST_ROWS) return answer(false);
+    if (!allow('reports', REPORTS_A_DAY)) return answer(false);
     sheet.appendRow(values.map(plain));
+    mail = allow('emails', EMAILS_A_DAY);
   } finally {
     lock.releaseLock();
   }
 
-  email(values);
+  if (mail) email(values);
   return answer(true);
 }
 
@@ -62,6 +69,7 @@ function countDay(message) {
   try {
     var cache = CacheService.getScriptCache();
     if (cache.get(message.key)) return true;
+    if (!allow('counts', COUNTS_A_DAY)) return false;
     var sheet = usageSheet();
     var last = sheet.getLastRow();
     var dates = sheet.getRange(1, 1, last, 1).getDisplayValues().map(function (r) { return r[0]; });
@@ -88,6 +96,17 @@ function usageSheet() {
   sheet.getRange('E1').setValue('Phones so far');
   sheet.getRange('E2').setFormula('=SUM(C2:C)');
   return sheet;
+}
+
+// True while today's number for this is below the limit, and adds one. Call it inside the lock.
+function allow(name, limit) {
+  var store = PropertiesService.getScriptProperties();
+  var today = new Date().toISOString().slice(0, 10);
+  var saved = (store.getProperty(name) || '').split(' '); // date and number
+  var used = saved[0] === today ? Number(saved[1]) : 0;
+  if (used >= limit) return false;
+  store.setProperty(name, today + ' ' + (used + 1));
+  return true;
 }
 
 // A cell that starts like a formula must stay text.

@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Only the app's own files may run. Reports and counts go to Google's script address, which answers from the second one. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Speak-Easy</title>
   <meta name="description" content="Speak easy. Meet the world. Learn vocabulary a few words at a time.">
   <meta property="og:title" content="Speak-Easy">

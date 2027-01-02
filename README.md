@@ -28,7 +28,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - A placement quiz so known words are skipped, and “I already know this” on new words after the basics
 - One language per session; progress is stored on the device
 - An anonymous user count, only for those who say yes when asked: on each day the app is opened it sends the date and whether this phone is new, to the same script as the reports. It holds no name, id or progress, waits when offline, and the answer can be changed in Settings
-- Report a mistake in a word, story, conversation, expression or song, with an optional correction. The report holds the item and the note, no name or account, and waits on the device until it can be sent. Reports go to a Google Apps Script (`scripts/report-inbox.gs`) once its address is set as `REPORT_URL` in `assets/js/report.js`
+- Report a mistake in a word, story, conversation, expression or song, with an optional correction. The report holds the item and the note, no name or account, and waits on the device until it can be sent. Reports go to a Google Apps Script (`scripts/report-inbox.gs`) once its address is set as `REPORT_URL` in `assets/js/report.js`. The script takes a limited number a day, and the page's security policy in `index.html` allows no other outside address
 
 ## Running it
 
