@@ -5,7 +5,7 @@ import * as quiz from '../quiz.js';
 import { coreCards } from '../goals.js';
 import { todayStr } from '../util.js';
 import {
-  el, button, heading, announce, posLabel, sentenceBlock, trapCallout, verbTable, hero, actions, wordHero, autoplay,
+  el, target, button, heading, announce, posLabel, sentenceBlock, trapCallout, verbTable, hero, actions, wordHero, autoplay,
 } from './dom.js';
 import { questionView, feedbackView, flagButton } from './question.js';
 
@@ -20,9 +20,17 @@ const KNOWN_LONGEST = 28; // days before a word the learner says they know is ch
 const DOUBLE_TAP = 500; // ms
 let knownAt = -DOUBLE_TAP;
 
+/** Under the hero of the screen that followed, until the learner answers or moves on. */
+function offerUndo(pack, card, undo) {
+  document.querySelector('#view .hero').after(el('div', { class: 'note undo' },
+    el('p', {}, target(pack, 'strong', card.word), ' comes back in 1 to 4 weeks.'),
+    button('Undo', undo, { class: 'quiet' })));
+}
+
 /**
  * A word seen for the first time. Calls onAdded() once it is in the learner's words, or
  * onKnown() if they knew it already: it is not taught, and leaves room for another today.
+ * onKnown() shows what comes next and returns a function that brings this word back.
  */
 export function newWordStep(pack, card, { title, onAdded, onKnown }) {
   const { cards } = store.langProgress(pack.id);
@@ -46,8 +54,14 @@ export function newWordStep(pack, card, { title, onAdded, onKnown }) {
     cards[card.id] = srs.placedEntry(todayStr(), KNOWN_LONGEST);
     store.recordActivity();
     store.save();
-    onKnown();
-    announce(`${card.word} comes back in 1 to 4 weeks`);
+    const bringBack = onKnown();
+    offerUndo(pack, card, () => {
+      delete cards[card.id];
+      store.save();
+      bringBack();
+      announce(`${card.word} is a new word again`);
+    });
+    announce(`${card.word} comes back in 1 to 4 weeks. You can undo this.`);
   }, { class: 'quiet' });
 
   autoplay(pack, card.word);
@@ -78,6 +92,7 @@ export function gradedQuestion(pack, card, {
   const holder = el('div', { class: 'stack' });
 
   const view = questionView(pack, quiz.makeQuestion(pack, card, type), (result) => {
+    document.querySelector('#view .undo')?.remove(); // it would bring this question back
     const today = todayStr();
     const due = srs.isDue(entry, today);
     if (due) store.logReview(pack.id, result.correct);

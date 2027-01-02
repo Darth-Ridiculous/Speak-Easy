@@ -198,11 +198,13 @@ export function todayView(ctx) {
 
   // A word they know already makes way for the next new one, here and later in the session.
   const swap = () => {
+    const before = session.steps;
     const taken = new Set(session.steps.map((s) => s.card));
     const other = srs.newCards(pack, store.langProgress(pack.id), taken.size + 1).find((c) => !taken.has(c));
     session.steps = session.steps.filter((s) => other || s.card !== step.card)
       .map((s) => (s.card === step.card ? { ...s, card: other } : s));
     render();
+    return () => { session.steps = before; render(); };
   };
 
   if (step.type === 'learn') return newWordStep(pack, step.card, { title: `${title}: new word`, onAdded: next, onKnown: swap });

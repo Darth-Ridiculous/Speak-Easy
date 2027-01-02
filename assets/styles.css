@@ -366,6 +366,19 @@ h2 {
   margin: var(--space-4) var(--gutter) 0;
 }
 
+.undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-1);
+}
+
+.undo button.quiet {
+  flex: none;
+  align-self: center;
+}
+
 .section {
   margin: 0;
   padding: var(--space-6) 0 0;
