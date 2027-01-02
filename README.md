@@ -13,6 +13,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Progress shown as things you can do, such as ordering food
 - A daily session that mixes reviews, new words, listening and speaking
 - Four games with a best score to beat: Chain (spoken), Match, Builder and Sharp ears
+- A quote of the day from proverbs, older authors, Stoics and Zen teachers
 - Everyday expressions and sayings, with where they are used and who you can say them to
 - Skill test: say or write English sentences in the language
 - Your words: learners add their own, with an optional sentence, and every exercise uses them
@@ -81,6 +82,7 @@ Optional files, named in `pack.json`:
 | `stories` | `stories.json` | `stories` (`id`, `after` = words learned before it opens, `title`, `titleTranslation`, `lines`, `words` = meanings, optional `source`) and `words`, meanings shared by all of them. Words missing from both are looked up in the cards; the check fails if any word has no meaning. |
 | `conversations` | `conversations.json` | `again` (what a partner says when they do not understand) and `conversations` (`id`, optional `after`, `title`, `titleTranslation`, `partner`, `setting`, `turns`). Each turn has a line, a `goal` in English and `replies`. A reply is chosen when any of its `keys` is heard; the first match wins, so put "no" before "yes". A reply with `personal` (a name, say) is never saved as a weak spot. With `after` it opens at that many words; without it, once the words of every ability that names it are learned. |
 | `expressions` | `expressions.json` | `expressions`: `id`, `kind` (`everyday` or `culture`), `text`, `meaning`, `who` (`anyone` or `friends`), `where`, `use`, `example`, `exampleTranslation`. Optional: `literal`, `textbook`, `romanization`, and `avoid`, the ids of expressions too close in meaning to share a quiz question. |
+| `quotes` | `quotes.json` | `quotes`, the quote of the day, in the order they are shown: `id`, `kind` (`proverb`, `author`, `stoic` or `zen`), `text`, `translation`. All but proverbs need `by` and `source`. `from` names the original language of a quote translated for the app. Optional: `romanization`. Only encouraging quotes, traced to a source and out of copyright. |
 | `abilities` | `abilities.json` | `abilities`: `id`, `text` (completes "You can"), `cards`, `talk` (the conversation that proves it), and optional `topic`, which ties it to a goal in `assets/js/goals.js`. Reached when four in five of its cards are well remembered and the conversation is finished, which takes at least half its replies (three quarters from 75 words, and full phrases from 150) spoken without hints wherever speech can be checked. |
 | `songs` | `songs.json` | `songs`, public domain only (`id`, `title`, `titleTranslation`, `origin`, `lines` with `text` and `translation`; for a tune also `bpm` and `notes` on every line, such as `C4 F#4:.5`, where the number after the colon is beats) and `modern` (`title`, `artist`, `about`, `words`), which never includes lyrics. |
 

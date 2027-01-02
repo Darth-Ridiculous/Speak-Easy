@@ -35,6 +35,8 @@ import { storiesView, storyView } from './stories.js';
 import { songView, songsView } from './songs.js';
 import { leaveSpeaking, speakView } from './speak.js';
 import { settingsView } from './settings.js';
+import { quoteView } from './quote.js';
+import { quoteOfDay } from '../quotes.js';
 
 let packs = [];
 let failed = [];
@@ -43,6 +45,7 @@ let loadError = false;
 // In-progress activities. Each is dropped when the user leaves its view.
 let pop = null; // { langId, cardId }
 let review = null; // { langId, queue, position, correct, missed }
+let opening = false; // true while the quote is the first screen of the day
 let placement = null; // { langId, band, cards, position, correct }
 
 const PRACTICE_VIEWS = {
@@ -154,6 +157,7 @@ export function render() {
   const name = routeName();
 
   if (name !== 'pop') pop = null;
+  if (name !== 'quote') opening = false;
   if (name !== 'review') review = null;
   if (name !== 'placement') placement = null;
   leavePractice(name);
@@ -217,6 +221,16 @@ export function render() {
     show(reviewView(pack));
   } else if (name === 'pop') {
     const view = popView(pack);
+    if (!view) {
+      redirect('home');
+      return;
+    }
+    show(view);
+  } else if (name === 'quote') {
+    const view = quoteView(context(pack), {
+      label: opening ? 'Continue' : 'Go to Home',
+      onNext: () => go(opening && preparePop() ? 'pop' : 'home'),
+    });
     if (!view) {
       redirect('home');
       return;
@@ -288,10 +302,10 @@ export async function start() {
 
   if (store.wordCount() > 0) protectStorage().then(() => { if (routeName() === 'home') render(); });
 
-  // Pop quiz on launch.
+  // The quote of the day comes first, then a pop quiz.
   const { settings } = store.getState();
   let initial = routeName() === 'pop' ? 'home' : routeName();
-  if (!loadError && settings.primary && preparePop()) initial = 'pop';
+  if (!loadError && settings.primary) initial = launchRoute() || initial;
   history.replaceState(null, '', `#/${initial}`);
 
   window.addEventListener('hashchange', render);
@@ -303,7 +317,8 @@ export async function start() {
     if (document.hidden) {
       hiddenAt = Date.now();
     } else if (routeName() === 'home') {
-      if (hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000 && preparePop()) go('pop');
+      const route = hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000 && launchRoute();
+      if (route) go(route);
       else render();
     }
   });
@@ -446,6 +461,19 @@ function learnView(pack) {
     onAdded: render,
     onKnown: () => { render(); return render; },
   });
+}
+
+/* ---------- Opening the app ---------- */
+
+/** What to show before the learner's own choice: 'quote', 'pop' or null. */
+function launchRoute() {
+  const pack = activePack();
+  if (pack && store.langProgress(pack.id).placementDone && store.quoteDue() && quoteOfDay(pack, store.getState().quotes.off)) {
+    store.quoteShown();
+    opening = true;
+    return 'quote';
+  }
+  return preparePop() ? 'pop' : null;
 }
 
 /* ---------- Pop quiz ---------- */

@@ -7,12 +7,14 @@ import {
   monogram,
 } from './dom.js';
 import { reportMistake, wordReport } from './report.js';
+import { QUOTE_KINDS } from '../quotes.js';
 
 /** Settings is a short index; each language and the mistake reports have their own page. */
 export function settingsView(ctx) {
   const pack = ctx.packs.find((p) => p.id === ctx.id);
   if (pack) return languageView(pack, ctx);
   if (ctx.id === 'reports') return reportsView(ctx);
+  if (ctx.id === 'quotes') return quotesView(ctx);
   return indexView(ctx);
 }
 
@@ -65,6 +67,41 @@ function reportsView({ packs, go, render }) {
       announce('List cleared');
       render();
     }, { class: 'danger-text' }),
+    back(go),
+  ];
+}
+
+function quotesView({ go }) {
+  const { quotes } = store.getState();
+  const daily = el('input', { type: 'checkbox' });
+  daily.checked = quotes.daily;
+  daily.addEventListener('change', () => {
+    store.setDailyQuote(daily.checked);
+    announce('Saved');
+  });
+  const boxes = Object.entries(QUOTE_KINDS).map(([kind, { many }]) => {
+    const box = el('input', { type: 'checkbox' });
+    box.addEventListener('change', () => {
+      store.setQuoteKind(kind, box.checked);
+      refresh();
+      announce('Saved');
+    });
+    return { kind, many, box };
+  });
+  // The last kind stays on, so there is always a quote to show.
+  const refresh = () => boxes.forEach(({ kind, box }) => {
+    const { off } = store.getState().quotes;
+    box.checked = !off.includes(kind);
+    box.disabled = box.checked && off.length === boxes.length - 1;
+  });
+  refresh();
+  return [
+    statement('Quote of the day', el('p', {}, 'It is always on Home too.')),
+    el('label', { class: 'check' }, daily, 'Show it when I first open the app each day'),
+    el('fieldset', { class: 'section' },
+      el('legend', {}, 'Quotes from'),
+      boxes.map(({ many, box }) => el('label', { class: 'check' }, box, many)),
+      el('p', { class: 'muted' }, 'Keep at least one.')),
     back(go),
   ];
 }
@@ -161,6 +198,7 @@ function indexView({ packs, go, render }) {
     el('ul', { class: 'rows' },
       packs.map((pack) => row(pack.name, quotaText(pack), () => go(`settings/${pack.id}`))),
       row('Daily reminder', store.getState().reminder.time || 'Off', () => go('reminder')),
+      row('Quote of the day', store.getState().quotes.daily ? 'Each day' : 'On Home only', () => go('settings/quotes')),
       canOfferInstall() ? row('Add to Home Screen', '', () => go('install')) : null,
       row('Your reports', String(reportCount(packs)), () => go('settings/reports'))),
     el('label', {}, 'Main language', primary),

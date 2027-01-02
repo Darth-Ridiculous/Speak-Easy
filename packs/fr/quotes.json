@@ -1,0 +1,130 @@
+{
+ "quotes": [
+  {
+   "id": "fr-q01",
+   "kind": "proverb",
+   "text": "Petit à petit, l'oiseau fait son nid.",
+   "translation": "Little by little, the bird builds its nest."
+  },
+  {
+   "id": "fr-q02",
+   "kind": "stoic",
+   "text": "Ce n'est pas parce que les choses sont difficiles que nous n'osons pas. C'est parce que nous n'osons pas qu'elles sont difficiles.",
+   "translation": "It is not because things are difficult that we do not dare. They are difficult because we do not dare.",
+   "by": "Seneca",
+   "source": "Letters to Lucilius, 104",
+   "from": "Latin"
+  },
+  {
+   "id": "fr-q03",
+   "kind": "author",
+   "text": "Patience et longueur de temps font plus que force ni que rage.",
+   "translation": "Patience and time do more than strength or anger.",
+   "by": "Jean de La Fontaine",
+   "source": "Fables, Le Lion et le Rat"
+  },
+  {
+   "id": "fr-q04",
+   "kind": "zen",
+   "text": "Chaque jour est un bon jour.",
+   "translation": "Every day is a good day.",
+   "by": "Yunmen",
+   "source": "Blue Cliff Record, case 6",
+   "from": "Chinese"
+  },
+  {
+   "id": "fr-q05",
+   "kind": "proverb",
+   "text": "Vouloir, c'est pouvoir.",
+   "translation": "Where there is a will, there is a way."
+  },
+  {
+   "id": "fr-q06",
+   "kind": "stoic",
+   "text": "J'ai commencé à être un ami pour moi-même.",
+   "translation": "I have begun to be a friend to myself.",
+   "by": "Seneca",
+   "source": "Letters to Lucilius, 6",
+   "from": "Latin"
+  },
+  {
+   "id": "fr-q07",
+   "kind": "proverb",
+   "text": "C'est en forgeant qu'on devient forgeron.",
+   "translation": "You become a blacksmith by working at the forge: practice makes perfect."
+  },
+  {
+   "id": "fr-q08",
+   "kind": "zen",
+   "text": "Mon pouvoir miraculeux : puiser de l'eau et porter du bois.",
+   "translation": "My miraculous power: drawing water and carrying firewood.",
+   "by": "Layman Pang",
+   "source": "The Recorded Sayings of Layman Pang",
+   "from": "Chinese"
+  },
+  {
+   "id": "fr-q09",
+   "kind": "author",
+   "text": "Hâtez-vous lentement, et, sans perdre courage, vingt fois sur le métier remettez votre ouvrage.",
+   "translation": "Hurry slowly and, without losing heart, put your work back on the loom twenty times.",
+   "by": "Nicolas Boileau",
+   "source": "L'Art poétique, canto 1, 1674"
+  },
+  {
+   "id": "fr-q10",
+   "kind": "stoic",
+   "text": "Rien de grand ne naît d'un seul coup, pas même une grappe de raisin ou une figue.",
+   "translation": "Nothing great comes into being all at once, not even a bunch of grapes or a fig.",
+   "by": "Epictetus",
+   "source": "Discourses, book 1, chapter 15",
+   "from": "Greek"
+  },
+  {
+   "id": "fr-q11",
+   "kind": "proverb",
+   "text": "Après la pluie, le beau temps.",
+   "translation": "After the rain, fine weather."
+  },
+  {
+   "id": "fr-q12",
+   "kind": "zen",
+   "text": "La grande Voie n'a pas de porte. Mille chemins y mènent.",
+   "translation": "The great Way has no gate. A thousand roads lead to it.",
+   "by": "Wumen",
+   "source": "The Gateless Barrier, preface, 1228",
+   "from": "Chinese"
+  },
+  {
+   "id": "fr-q13",
+   "kind": "author",
+   "text": "Il faut cultiver notre jardin.",
+   "translation": "We must tend our garden.",
+   "by": "Voltaire",
+   "source": "Candide, chapter 30, 1759"
+  },
+  {
+   "id": "fr-q14",
+   "kind": "stoic",
+   "text": "Regarde en toi. La source du bien est là, et elle jaillira toujours si tu continues à creuser.",
+   "translation": "Look within. The spring of good is there, and it will always flow if you keep digging.",
+   "by": "Marcus Aurelius",
+   "source": "Meditations, book 7",
+   "from": "Greek"
+  },
+  {
+   "id": "fr-q15",
+   "kind": "proverb",
+   "text": "Goutte à goutte, l'eau creuse la pierre.",
+   "translation": "Drop by drop, water hollows out the stone."
+  },
+  {
+   "id": "fr-q16",
+   "kind": "zen",
+   "text": "L'esprit ordinaire est la Voie.",
+   "translation": "Ordinary mind is the Way.",
+   "by": "Nanquan",
+   "source": "The Gateless Barrier, case 19",
+   "from": "Chinese"
+  }
+ ]
+}

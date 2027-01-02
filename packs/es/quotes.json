@@ -1,0 +1,130 @@
+{
+ "quotes": [
+  {
+   "id": "es-q01",
+   "kind": "proverb",
+   "text": "Poco a poco se anda lejos.",
+   "translation": "Little by little, you go a long way."
+  },
+  {
+   "id": "es-q02",
+   "kind": "stoic",
+   "text": "No es que no nos atrevamos porque las cosas son difíciles. Son difíciles porque no nos atrevemos.",
+   "translation": "It is not because things are difficult that we do not dare. They are difficult because we do not dare.",
+   "by": "Seneca",
+   "source": "Letters to Lucilius, 104",
+   "from": "Latin"
+  },
+  {
+   "id": "es-q03",
+   "kind": "author",
+   "text": "Caminante, no hay camino, se hace camino al andar.",
+   "translation": "Traveler, there is no road. The road is made by walking.",
+   "by": "Antonio Machado",
+   "source": "Campos de Castilla, Proverbios y cantares, 29"
+  },
+  {
+   "id": "es-q04",
+   "kind": "zen",
+   "text": "Cada día es un buen día.",
+   "translation": "Every day is a good day.",
+   "by": "Yunmen",
+   "source": "Blue Cliff Record, case 6",
+   "from": "Chinese"
+  },
+  {
+   "id": "es-q05",
+   "kind": "proverb",
+   "text": "Querer es poder.",
+   "translation": "Where there is a will, there is a way."
+  },
+  {
+   "id": "es-q06",
+   "kind": "stoic",
+   "text": "He empezado a ser amigo de mí mismo.",
+   "translation": "I have begun to be a friend to myself.",
+   "by": "Seneca",
+   "source": "Letters to Lucilius, 6",
+   "from": "Latin"
+  },
+  {
+   "id": "es-q07",
+   "kind": "proverb",
+   "text": "Nunca es tarde si la dicha es buena.",
+   "translation": "It is never too late for something good."
+  },
+  {
+   "id": "es-q08",
+   "kind": "zen",
+   "text": "Mi poder milagroso: sacar agua y cargar leña.",
+   "translation": "My miraculous power: drawing water and carrying firewood.",
+   "by": "Layman Pang",
+   "source": "The Recorded Sayings of Layman Pang",
+   "from": "Chinese"
+  },
+  {
+   "id": "es-q09",
+   "kind": "author",
+   "text": "Hacer es la mejor manera de decir.",
+   "translation": "Doing is the best way of saying.",
+   "by": "José Martí",
+   "source": "Revista Venezolana, 1881"
+  },
+  {
+   "id": "es-q10",
+   "kind": "stoic",
+   "text": "Nada grande nace de repente, ni siquiera un racimo de uvas o un higo.",
+   "translation": "Nothing great comes into being all at once, not even a bunch of grapes or a fig.",
+   "by": "Epictetus",
+   "source": "Discourses, book 1, chapter 15",
+   "from": "Greek"
+  },
+  {
+   "id": "es-q11",
+   "kind": "proverb",
+   "text": "No hay mal que por bien no venga.",
+   "translation": "Something good comes out of everything."
+  },
+  {
+   "id": "es-q12",
+   "kind": "zen",
+   "text": "El gran Camino no tiene puerta. Mil senderos llevan a él.",
+   "translation": "The great Way has no gate. A thousand roads lead to it.",
+   "by": "Wumen",
+   "source": "The Gateless Barrier, preface, 1228",
+   "from": "Chinese"
+  },
+  {
+   "id": "es-q13",
+   "kind": "author",
+   "text": "Lo que sólo he deseado es estudiar para ignorar menos.",
+   "translation": "All I have wanted is to study, so as to be less ignorant.",
+   "by": "Sor Juana Inés de la Cruz",
+   "source": "Respuesta a Sor Filotea de la Cruz, 1691"
+  },
+  {
+   "id": "es-q14",
+   "kind": "stoic",
+   "text": "Mira dentro de ti. Ahí está la fuente del bien, y siempre brotará si sigues cavando.",
+   "translation": "Look within. The spring of good is there, and it will always flow if you keep digging.",
+   "by": "Marcus Aurelius",
+   "source": "Meditations, book 7",
+   "from": "Greek"
+  },
+  {
+   "id": "es-q15",
+   "kind": "proverb",
+   "text": "Quien tiene un amigo tiene un tesoro.",
+   "translation": "Whoever has a friend has a treasure."
+  },
+  {
+   "id": "es-q16",
+   "kind": "zen",
+   "text": "La mente de todos los días es el Camino.",
+   "translation": "Ordinary mind is the Way.",
+   "by": "Nanquan",
+   "source": "The Gateless Barrier, case 19",
+   "from": "Chinese"
+  }
+ ]
+}

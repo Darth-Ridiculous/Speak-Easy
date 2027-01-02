@@ -28,7 +28,7 @@ async function optional(path, packUrl) {
 async function loadPack(entry) {
   const packUrl = new URL(entry.path, document.baseURI);
   const meta = await fetchJson(packUrl);
-  const [decks, cloze, verbs, topics, alphabet, reading, talks, spoken, skills, music, sounds] = await Promise.all([
+  const [decks, cloze, verbs, topics, alphabet, reading, talks, spoken, skills, music, sounds, sayings] = await Promise.all([
     Promise.all(meta.decks.map((path) => fetchJson(new URL(path, packUrl)))),
     optional(meta.cloze, packUrl),
     optional(meta.verbs, packUrl),
@@ -40,6 +40,7 @@ async function loadPack(entry) {
     optional(meta.abilities, packUrl),
     optional(meta.songs, packUrl),
     optional(meta.readings, packUrl),
+    optional(meta.quotes, packUrl),
   ]);
   const read = (text) => (sounds && text ? readingOf(sounds.words, text) : null);
   const withReading = (item, text) => (sounds && !item.romanization ? { ...item, romanization: read(text) } : item);
@@ -84,6 +85,7 @@ async function loadPack(entry) {
     stories: reading?.stories || [],
     conversations: talks?.conversations || [],
     expressions: (spoken?.expressions || []).map((x) => withReading(x, x.text)),
+    quotes: (sayings?.quotes || []).map((q) => withReading(q, q.text)),
     abilities: skills?.abilities || [],
     songs: music?.songs || [],
     modernSongs: music?.modern || [],

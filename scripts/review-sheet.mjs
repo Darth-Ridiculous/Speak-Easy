@@ -41,6 +41,8 @@ const body = [
     .map((l) => row(l.id, `${l.upper} ${l.lower}`, l.sound, `${l.example ? `${own(l.example.word)}: ${safe(l.example.translation)}<br>` : ''}${safe(l.hint || l.note || '')}`))),
   section('Expressions', 'Do people really say this? Is the note about who to say it to right?', (load('expressions')?.expressions || [])
     .map((x) => row(x.id, x.text, x.meaning, `${say(x.text)}${safe(x.use)} ${x.who === 'friends' ? 'Only with friends.' : 'With anyone.'} ${safe(x.where)}<br>${own(x.example)}<br>${safe(x.exampleTranslation)}`))),
+  section('Quotes', 'Is this the usual wording, and is the meaning right? Translations are marked.', (load('quotes')?.quotes || [])
+    .map((q) => row(q.id, q.text, q.translation, `${say(q.text)}${safe([q.by, q.source].filter(Boolean).join(', ') || 'Proverb')}${q.from ? `<br>Our translation, first written in ${safe(q.from)}` : ''}`))),
   section('Conversations', 'Would a real person say these lines, and do the replies fit?', (talks?.conversations || [])
     .flatMap((t) => t.turns.map((turn, i) => row(
       `${t.id} line ${i + 1}`, turn.text, turn.translation,

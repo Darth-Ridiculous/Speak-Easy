@@ -1,0 +1,120 @@
+{
+ "quotes": [
+  {
+   "id": "ga-q01",
+   "kind": "proverb",
+   "text": "Tús maith leath na hoibre.",
+   "translation": "A good start is half the work."
+  },
+  {
+   "id": "ga-q02",
+   "kind": "stoic",
+   "text": "Ní toisc go bhfuil rudaí deacair nach mbíonn misneach againn. Is toisc nach mbíonn misneach againn atá siad deacair.",
+   "translation": "It is not because things are difficult that we do not dare. They are difficult because we do not dare.",
+   "by": "Seneca",
+   "source": "Letters to Lucilius, 104",
+   "from": "Latin"
+  },
+  {
+   "id": "ga-q03",
+   "kind": "author",
+   "text": "Anois teacht an earraigh, beidh an lá ag dul chun síneadh.",
+   "translation": "Now that spring is coming, the day will be getting longer.",
+   "by": "Antoine Ó Raifteirí",
+   "source": "Anois teacht an earraigh, passed on by word of mouth"
+  },
+  {
+   "id": "ga-q04",
+   "kind": "zen",
+   "text": "Is lá maith é gach lá.",
+   "translation": "Every day is a good day.",
+   "by": "Yunmen",
+   "source": "Blue Cliff Record, case 6",
+   "from": "Chinese"
+  },
+  {
+   "id": "ga-q05",
+   "kind": "proverb",
+   "text": "De réir a chéile a thógtar na caisleáin.",
+   "translation": "Castles are built little by little."
+  },
+  {
+   "id": "ga-q06",
+   "kind": "stoic",
+   "text": "Tá tús curtha agam le bheith i mo chara dom féin.",
+   "translation": "I have begun to be a friend to myself.",
+   "by": "Seneca",
+   "source": "Letters to Lucilius, 6",
+   "from": "Latin"
+  },
+  {
+   "id": "ga-q07",
+   "kind": "proverb",
+   "text": "Bíonn gach tús lag.",
+   "translation": "Every beginning is weak."
+  },
+  {
+   "id": "ga-q08",
+   "kind": "zen",
+   "text": "Mo chumhacht iontach: uisce a tharraingt agus adhmad a iompar.",
+   "translation": "My miraculous power: drawing water and carrying firewood.",
+   "by": "Layman Pang",
+   "source": "The Recorded Sayings of Layman Pang",
+   "from": "Chinese"
+  },
+  {
+   "id": "ga-q09",
+   "kind": "proverb",
+   "text": "Cleachtadh a dhéanann máistreacht.",
+   "translation": "Practice makes perfect."
+  },
+  {
+   "id": "ga-q10",
+   "kind": "stoic",
+   "text": "Ní thagann aon rud mór go tobann, fiú triopall fíonchaor nó fige.",
+   "translation": "Nothing great comes into being all at once, not even a bunch of grapes or a fig.",
+   "by": "Epictetus",
+   "source": "Discourses, book 1, chapter 15",
+   "from": "Greek"
+  },
+  {
+   "id": "ga-q11",
+   "kind": "proverb",
+   "text": "Ní neart go cur le chéile.",
+   "translation": "There is no strength without working together."
+  },
+  {
+   "id": "ga-q12",
+   "kind": "zen",
+   "text": "Níl geata ar an tSlí Mhór. Tá míle bóthar chuici.",
+   "translation": "The great Way has no gate. A thousand roads lead to it.",
+   "by": "Wumen",
+   "source": "The Gateless Barrier, preface, 1228",
+   "from": "Chinese"
+  },
+  {
+   "id": "ga-q13",
+   "kind": "proverb",
+   "text": "Beatha teanga í a labhairt.",
+   "translation": "The life of a language is to speak it."
+  },
+  {
+   "id": "ga-q14",
+   "kind": "stoic",
+   "text": "Féach istigh ionat féin. Tá tobar na maitheasa ann, agus beidh sé ag rith i gcónaí má leanann tú ag tochailt.",
+   "translation": "Look within. The spring of good is there, and it will always flow if you keep digging.",
+   "by": "Marcus Aurelius",
+   "source": "Meditations, book 7",
+   "from": "Greek"
+  },
+  {
+   "id": "ga-q15",
+   "kind": "zen",
+   "text": "Is í an ghnáthaigne an tSlí.",
+   "translation": "Ordinary mind is the Way.",
+   "by": "Nanquan",
+   "source": "The Gateless Barrier, case 19",
+   "from": "Chinese"
+  }
+ ]
+}
