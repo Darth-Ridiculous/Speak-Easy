@@ -7,6 +7,7 @@ import {
   el, target, button, hero, heading, display, statement, actions, row, playButtons, autoplay, announce,
   pageTitle, soundsLike,
 } from './dom.js';
+import { reportButton } from './report.js';
 
 const QUIZ_MIN = 4;
 const QUIZ_SIZE = 10;
@@ -21,6 +22,10 @@ let quiz = null; // { langId, queue, position, right }
 export function leaveExpressions(route) {
   if (route !== 'expressionquiz') quiz = null;
 }
+
+const report = (pack, x) => reportButton(pack, () => ({
+  kind: 'expression', id: x.id, text: x.text, translation: x.meaning, context: x.example,
+}));
 
 const seen = (pack) => store.langProgress(pack.id).expressions;
 const met = (pack) => pack.expressions.filter((x) => Object.hasOwn(seen(pack), x.id));
@@ -76,6 +81,7 @@ export function expressionStep(pack, x, { title, label, onNext }) {
         soundsLike(pack, x.example),
         el('p', { class: 'muted' }, x.exampleTranslation),
         playButtons(pack, x.example, 'example'))),
+    report(pack, x),
     actions(button(label, onNext, { class: 'primary' })),
   ];
 }
@@ -135,7 +141,7 @@ export function expressionQuizView({ pack, go, render }) {
         quiz.position += 1;
         render();
       }, { class: 'primary' });
-      after.append(el('p', {}, x.use), actions(next));
+      after.append(el('p', {}, x.use), report(pack, x), actions(next));
       next.focus({ preventScroll: true });
     }),
     after,

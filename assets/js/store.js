@@ -19,6 +19,11 @@ const WEAK_KEPT = 50;
 export const OWN_KEPT = 300;
 export const OWN_LENGTH = { word: 60, text: 160 };
 const OWN_ID = /^own-[a-z0-9]+$/;
+export const NOTE_LENGTH = 500;
+const REPORTS_KEPT = 100;
+const REPORT_TEXT = {
+  key: 40, date: 10, lang: 10, kind: 20, id: 60, text: 300, translation: 300, context: 1000, note: NOTE_LENGTH,
+};
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -35,8 +40,18 @@ function emptyState() {
     installDismissed: false,
     away: { date: null, days: 0 }, // the last return after a long break
     reminder: { declined: false, time: null, words: true },
-    flags: {},
+    flags: {}, // cards marked before reports could be sent
+    reports: [], // mistake reports, oldest first, see report.js
   };
+}
+
+const clipReport = (raw) => Object.fromEntries(Object.entries(REPORT_TEXT)
+  .map(([name, max]) => [name, typeof raw[name] === 'string' ? raw[name].slice(0, max) : '']));
+
+// The oldest sent ones make room first, so nothing still waiting is lost early.
+function trimReports(reports) {
+  let extra = reports.length - REPORTS_KEPT;
+  return reports.filter((r) => !(r.sent && extra > 0 && (extra -= 1) >= 0)).slice(-REPORTS_KEPT);
 }
 
 function emptyProgress() {
@@ -179,6 +194,9 @@ function sanitize(raw) {
   for (const [id, date] of Object.entries(isObject(raw.flags) ? raw.flags : {})) {
     if (isDate(date)) out.flags[id] = date;
   }
+  out.reports = trimReports((Array.isArray(raw.reports) ? raw.reports : []).filter(isObject)
+    .map((r) => ({ ...clipReport(r), sent: r.sent === true }))
+    .filter((r) => r.key && r.id));
   return out;
 }
 
@@ -353,14 +371,30 @@ export function setTopic(id, topicId) {
 
 export const isFlagged = (cardId) => Object.hasOwn(state.flags, cardId);
 
-export function toggleFlag(cardId) {
-  if (isFlagged(cardId)) delete state.flags[cardId];
-  else state.flags[cardId] = todayStr();
+export function removeFlag(cardId) {
+  delete state.flags[cardId];
   save();
 }
 
-export function clearFlags() {
+/** Keeps a mistake report until it is sent. Returns its key. */
+export function addReport(details) {
+  const key = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const report = { ...clipReport({ ...details, key, date: todayStr() }), sent: false };
+  state.reports = trimReports([...state.reports, report]);
+  save();
+  return key;
+}
+
+export function markSent(key) {
+  const report = state.reports.find((r) => r.key === key);
+  if (!report) return;
+  report.sent = true;
+  save();
+}
+
+export function clearReports() {
   state.flags = {};
+  state.reports = [];
   save();
 }
 

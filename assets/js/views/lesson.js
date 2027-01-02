@@ -7,7 +7,8 @@ import { todayStr } from '../util.js';
 import {
   el, target, button, heading, announce, posLabel, sentenceBlock, trapCallout, verbTable, hero, actions, wordHero, autoplay,
 } from './dom.js';
-import { questionView, feedbackView, flagButton } from './question.js';
+import { questionView, feedbackView } from './question.js';
+import { reportWord } from './report.js';
 
 /** Shows a storage problem above the page, if there is one. */
 export function showNotice() {
@@ -75,7 +76,7 @@ export function newWordStep(pack, card, { title, onAdded, onKnown }) {
       sentenceBlock(pack, card),
       trapCallout(card),
       verbTable(pack, card)),
-    flagButton(card),
+    reportWord(pack, card),
     actions(el('p', { class: 'muted' }, 'Say it aloud, then go on. It comes back as a question.'), add),
   ];
 }

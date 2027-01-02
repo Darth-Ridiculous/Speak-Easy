@@ -6,12 +6,13 @@ import {
   el, target, button, statement, announce, actions, row, confirmAction,
   monogram,
 } from './dom.js';
+import { reportMistake, wordReport } from './report.js';
 
-/** Settings is a short index; each language and the flagged cards have their own page. */
+/** Settings is a short index; each language and the mistake reports have their own page. */
 export function settingsView(ctx) {
   const pack = ctx.packs.find((p) => p.id === ctx.id);
   if (pack) return languageView(pack, ctx);
-  if (ctx.id === 'flags') return flagsView(ctx);
+  if (ctx.id === 'reports') return reportsView(ctx);
   return indexView(ctx);
 }
 
@@ -21,40 +22,47 @@ const flaggedCards = (packs) => packs.flatMap((pack) => pack.cards
 
 const back = (go) => actions(button('Back to Settings', () => go('settings')));
 
-/** Cards the learner marked as wrong, ready to paste into a message. */
-function flagsView({ packs, go, render }) {
+const reportCount = (packs) => store.getState().reports.length + flaggedCards(packs).length;
+
+/** What the learner has reported, and cards flagged before reports could be sent. */
+function reportsView({ packs, go, render }) {
+  const { reports } = store.getState();
   const flagged = flaggedCards(packs);
-  if (flagged.length === 0) {
+  const total = reportCount(packs);
+  if (total === 0) {
     return [
-      statement('No flagged cards', el('p', {}, 'If a card looks wrong, flag it after answering and it is listed here.')),
+      statement('No reports', el('p', {}, 'If something looks wrong, tap “Report a mistake” beside it.')),
       back(go),
     ];
   }
-  const count = `${flagged.length} flagged ${flagged.length === 1 ? 'card' : 'cards'}`;
-  const status = el('p', { role: 'status' });
-  const text = flagged
-    .map(({ card }) => `${card.id}: ${card.word} = ${card.translation} | ${card.sentence}`).join('\n');
+  const waiting = reports.filter((r) => !r.sent).length;
+  const count = `${total} ${total === 1 ? 'report' : 'reports'}`;
+  const sendFlag = (pack, card) => {
+    const node = button('Send report', async () => {
+      if (!await reportMistake(pack, () => wordReport(card), node)) return;
+      store.removeFlag(card.id);
+      render();
+    }, { class: 'quiet' });
+    return node;
+  };
   return [
-    statement(count, el('p', {}, 'Copy the list and send it to whoever corrects the cards.')),
-    button('Copy list', async () => {
-      try {
-        await navigator.clipboard.writeText(text);
-        status.textContent = 'Copied.';
-      } catch {
-        status.textContent = 'Copying is blocked in this browser. Select the list and copy it by hand.';
-      }
-    }, { class: 'primary' }),
-    status,
-    el('ul', { class: 'words' }, flagged.map(({ pack, card }) => el('li', {},
-      target(pack, 'strong', card.word), el('span', {}, card.translation)))),
-    button('Clear flags', async () => {
+    statement(count, el('p', {}, waiting ? `${waiting} not sent yet. Open the app with internet to send.` : 'Thank you for helping to correct the words.')),
+    el('ul', { class: 'words entries' },
+      [...reports].reverse().map((r) => el('li', {},
+        el('strong', { lang: r.lang }, r.text),
+        r.note ? el('span', {}, r.note) : null,
+        el('span', { class: 'muted' }, r.sent ? 'Sent' : 'Waiting to send'))),
+      flagged.map(({ pack, card }) => el('li', {},
+        target(pack, 'strong', card.word), el('span', {}, card.translation), sendFlag(pack, card)))),
+    button('Clear list', async () => {
       if (!await confirmAction({
         title: `Clear ${count}?`,
-        text: 'The list is emptied. The cards and your progress stay as they are.',
-        action: 'Clear flags',
+        text: waiting ? 'Reports not sent yet will never be sent. Your progress stays as it is.'
+          : 'The list on this device is emptied. Your progress stays as it is.',
+        action: 'Clear list',
       })) return;
-      store.clearFlags();
-      announce('Flags cleared');
+      store.clearReports();
+      announce('List cleared');
       render();
     }, { class: 'danger-text' }),
     back(go),
@@ -154,7 +162,7 @@ function indexView({ packs, go, render }) {
       packs.map((pack) => row(pack.name, quotaText(pack), () => go(`settings/${pack.id}`))),
       row('Daily reminder', store.getState().reminder.time || 'Off', () => go('reminder')),
       canOfferInstall() ? row('Add to Home Screen', '', () => go('install')) : null,
-      row('Flagged cards', String(flaggedCards(packs).length), () => go('settings/flags'))),
+      row('Your reports', String(reportCount(packs)), () => go('settings/reports'))),
     el('label', {}, 'Main language', primary),
     el('label', {}, 'Reading a story in English', english),
     el('div', {},

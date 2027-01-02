@@ -46,6 +46,10 @@ const day = (n) => {
       acceptDownloads: true,
       ...extra,
     });
+    // A test must never send a real mistake report.
+    await ctx.route('https://script.google.com/**', (route) => route.fulfill({
+      contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"success":true}',
+    }));
     const p = await ctx.newPage();
     p.setDefaultTimeout(5000);
     p.on('pageerror', (e) => errs.push('PAGEERROR ' + e.message));
@@ -236,11 +240,14 @@ const day = (n) => {
     .click();
   t = await txt(p);
   ok(/Your hook: hola = oh la/.test(t), 'hook shown in feedback');
-  await click(p, /flag a mistake/i);
-  await p.goto(U + '#/settings/flags');
+  await click(p, /report a mistake/i);
+  await p.locator('dialog textarea').fill('should be hi');
+  await p.locator('dialog button.primary').click();
+  await p.waitForTimeout(250);
+  await p.goto(U + '#/settings/reports');
   await p.waitForTimeout(150);
   t = await txt(p);
-  ok(/1 flagged card/.test(t) && /hola/.test(t), 'flag listed in settings');
+  ok(/1 report/.test(t) && /hola/.test(t) && /should be hi/.test(t), 'report listed in settings');
   await p.goto(U + '#/settings');
   await p.waitForTimeout(150);
   await p.screenshot({ path: 'n-settings.png', fullPage: true });
