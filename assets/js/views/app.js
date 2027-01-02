@@ -7,7 +7,7 @@ import { stopSpeaking } from '../speech.js';
 import { stopTune } from '../tune.js';
 import { todayStr } from '../util.js';
 import {
-  el, target, button, heading, announce, hero, statement, actions,
+  el, target, button, heading, announce, hero, statement, actions, monogram,
 } from './dom.js';
 import { tabIcon } from './art.js';
 import { questionView } from './question.js';
@@ -94,6 +94,10 @@ function applyAccent(pack) {
   });
   if (pack?.accent && CSS.supports('color', pack.accent)) {
     root.style.setProperty('--accent', pack.accent);
+    // The next language's colour is the second one on the page.
+    const pair = packs[(packs.indexOf(pack) + 1) % packs.length].accent;
+    if (pair !== pack.accent && whiteReadableOn(pair)) root.style.setProperty('--pair', pair);
+    else root.style.removeProperty('--pair');
     root.toggleAttribute('data-accent-fill', false);
     if (!whiteReadableOn(pack.accent)) root.setAttribute('data-accent-fill', 'off');
   } else {
@@ -318,6 +322,7 @@ function onboardingView() {
   };
   return [
     hero(
+      monogram(),
       heading('What do you want to speak?', { class: 'display display-m' }),
       el('p', {}, 'Pick one to start. You can add the others later.'),
       installed() ? [bringControl(render), importControl('I have an exported file', render, { compact: true })] : null,

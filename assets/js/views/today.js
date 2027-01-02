@@ -140,13 +140,13 @@ export function homeView(ctx, { switcher, notice }) {
   return [
     hero(
       switcher,
-      heading(step.title, { class: 'display' }),
+      heading(step.title, { class: step.title.length <= 16 ? 'display display-l' : 'display' }),
       step.text ? el('p', {}, step.text) : null,
       step.route ? button(step.label, () => go(step.route), { class: 'primary' }) : null,
     ),
     homeNote(ctx),
     weekStrip(),
-    el('section', {}, el('h2', {}, 'Also for you'), cards(
+    el('section', { class: 'posters' }, el('h2', {}, 'Also for you'), cards(
       extras(pack).filter((x) => x.route !== step.route)
         .map((x) => card(x.art, [x.label, x.sub ? el('span', { class: 'sub' }, x.sub) : null], x.value, () => go(x.route), { wide: true })),
       card('progress', ability || 'See what you have learned', `${count(learned, 'word')} so far`, () => go('progress'), { wide: true }),

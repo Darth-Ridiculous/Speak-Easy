@@ -4,6 +4,7 @@ import { canSpeak, speak } from '../speech.js';
 import { canOfferInstall, exportProgress, importControl } from './backup.js';
 import {
   el, target, button, statement, announce, actions, row, confirmAction,
+  monogram,
 } from './dom.js';
 
 /** Settings is a short index; each language and the flagged cards have their own page. */
@@ -104,7 +105,7 @@ function languageView(pack, { go }) {
     button(`Reset ${pack.name} progress`, async () => {
       if (!await confirmAction({
         title: `Reset ${pack.name} progress?`,
-        text: `This removes ${learned} learned ${learned === 1 ? 'word' : 'words'}, with reviews, memory hooks and finished stories. It cannot be undone.`,
+        text: `This removes ${learned} learned ${learned === 1 ? 'word' : 'words'}, with your own words, reviews, memory hooks and finished stories. It cannot be undone.`,
         action: 'Reset progress',
       })) return;
       store.resetLanguage(pack.id);
@@ -164,5 +165,6 @@ function indexView({ packs, go, render }) {
       el('p', { class: 'muted' }, 'Progress is stored only on this device. Export it now and then to keep a backup.'),
       button('Export progress', exportProgress),
       importControl('Import progress from a file', render)),
+    el('div', { class: 'maker' }, el('p', {}, 'Made by'), monogram()),
   ];
 }

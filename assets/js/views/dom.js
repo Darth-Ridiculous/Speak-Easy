@@ -89,6 +89,7 @@ export const pageTitle = (text, ...rest) => hero(heading(text, { class: 'display
 /** Large type steps down for long words and phrases, so nothing breaks mid-word. */
 export function sizeClass(text) {
   const longest = Math.max(...text.split(/[\s-]+/).map((w) => w.length));
+  if (text.length <= 7 && longest <= 6) return 'display display-xl';
   if (text.length > 26 || longest > 15) return 'display display-s';
   if (text.length > 13 || longest > 10) return 'display display-m';
   return 'display';
@@ -117,6 +118,11 @@ export const actions = (...children) => el('div', { class: 'actions' }, children
 export function row(label, value, onclick) {
   return el('li', {}, button([el('span', {}, label), el('span', { class: 'value' }, value)], onclick, { class: 'row' }));
 }
+
+/** The maker's mark. */
+export const monogram = () => el('img', {
+  src: './assets/monogram.webp', alt: 'The maker’s monogram', width: '192', height: '192', class: 'monogram',
+});
 
 /** A tile that opens something. Wide ones take a whole line, with the drawing at the side. */
 export function card(drawing, label, value, onclick, { wide = false } = {}) {

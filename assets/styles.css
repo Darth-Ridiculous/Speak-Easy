@@ -66,6 +66,8 @@
   --text-lg: 1.375rem;
   --text-answer: 2.25rem;
   --text-display: clamp(4.5rem, 24vw, 7rem);
+  --text-display-xl: clamp(6rem, 37vw, 11rem);
+  --text-display-l: clamp(5rem, 28vw, 8rem);
   --text-display-m: clamp(3.5rem, 17vw, 5rem);
   --text-display-s: clamp(2.5rem, 11.5vw, 3.5rem);
   --text-letter: clamp(8rem, 42vw, 12rem);
@@ -92,6 +94,13 @@
   --day: 2.25rem;
   --text-tab: 0.8125rem;
   --radius-card: 1rem;
+  --tail: 1.75rem;
+  --tail-width: 3.25rem;
+  --mark: 6rem;
+  --mark-big: 9rem;
+  --pair: var(--color-neutral-flood); /* set at runtime */
+  --art-ink: var(--color-text);
+  --art-page: var(--color-page);
   --art-accent: var(--accent-ink);
   --art-soft: color-mix(in srgb, var(--accent-ink) 26%, var(--color-page));
   --gap-width: 2.2em;
@@ -211,11 +220,33 @@ strong {
 }
 
 .hero {
+  position: relative;
+  margin-bottom: var(--tail);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
   padding-block: var(--space-5) var(--space-8);
+}
+
+/* The tail that makes the colour block a speech bubble. */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: calc(var(--gutter) + var(--space-8));
+  width: var(--tail-width);
+  height: var(--tail);
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.hero:has(+ .bands) {
+  margin-bottom: 0;
+}
+
+.hero:has(+ .bands)::after {
+  content: none;
 }
 
 h1 {
@@ -236,6 +267,16 @@ h1:focus {
   line-height: var(--leading-display);
   text-wrap: balance;
   overflow-wrap: break-word;
+}
+
+.display-xl {
+  font-size: var(--text-display-xl);
+  line-height: 0.85;
+}
+
+.display-l {
+  font-size: var(--text-display-l);
+  line-height: 0.86;
 }
 
 .display-m {
@@ -685,7 +726,7 @@ button.card {
   gap: var(--space-4);
   padding: var(--space-4);
   border: var(--line) solid transparent;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-card) var(--radius-card) var(--radius-card) 0;
   background: var(--color-tint);
   line-height: var(--leading-tight);
   text-align: left;
@@ -762,8 +803,8 @@ button.card {
 
 .art .a { fill: var(--art-accent); stroke: var(--art-accent); }
 .art .s { fill: var(--art-soft); stroke: var(--art-soft); }
-.art .i { fill: var(--color-text); }
-.art .p { fill: var(--color-page); }
+.art .i { fill: var(--art-ink); }
+.art .p { fill: var(--art-page); }
 
 .art .la,
 .art .li,
@@ -775,8 +816,56 @@ button.card {
 }
 
 .art .la { stroke: var(--art-accent); }
-.art .li { stroke: var(--color-text); }
-.art .lp { stroke: var(--color-page); }
+.art .li { stroke: var(--art-ink); }
+.art .lp { stroke: var(--art-page); }
+
+/* Suggestions on Home: the first two in solid colour. */
+.posters li:nth-child(1):not(:last-child) .card,
+.posters li:nth-child(2):not(:last-child) .card {
+  --card-fill: var(--pair);
+  --art-accent: var(--color-on-fill);
+  --art-ink: var(--color-on-fill);
+  --art-page: var(--card-fill);
+  --art-soft: color-mix(in srgb, var(--color-on-fill) 30%, var(--card-fill));
+
+  background: var(--card-fill);
+  color: var(--color-on-fill);
+}
+
+.posters li:nth-child(2):not(:last-child) .card {
+  --card-fill: var(--color-neutral-flood);
+}
+
+.posters li:not(:last-child):nth-child(-n + 2) :is(.value, .sub) {
+  color: inherit;
+}
+
+/* ---------- The maker's mark ---------- */
+
+.monogram {
+  display: block;
+  width: var(--mark);
+  height: var(--mark);
+}
+
+.maker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  color: var(--color-muted);
+}
+
+.maker .monogram {
+  box-sizing: content-box;
+  position: relative;
+  width: var(--mark-big);
+  height: var(--mark-big);
+  padding: var(--space-5);
+  border-radius: var(--space-6) var(--space-6) var(--space-6) 0;
+  background: var(--color-neutral-flood);
+}
 
 /* ---------- Your words ---------- */
 
@@ -834,6 +923,10 @@ input[aria-invalid="true"] {
 
 .rows {
   margin-top: calc(-1 * var(--space-6));
+}
+
+.hero + .rows {
+  margin-top: calc(-1 * var(--space-4));
 }
 
 .rows li,
