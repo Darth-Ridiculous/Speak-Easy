@@ -2,6 +2,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { matchReply } from '../assets/js/talk.js';
+import { parseNotes } from '../assets/js/tune.js';
 import { meanings, splitLine } from '../assets/js/stories.js';
 
 const POS = new Set(['noun', 'verb', 'adj', 'adv', 'pron', 'prep', 'conj', 'det', 'num', 'interj', 'phrase']);
@@ -162,7 +163,26 @@ function checkPack(entry) {
     if (t.after === undefined && !abilities.some((a) => a.talk === t.id)) fail(t.id, 'needs after, or an ability that opens it');
   }
   unique(abilities, (a) => a.id, `${entry.id} ability ids`);
-  console.log(`${entry.id}: ${expressions.length} expressions, ${talks?.conversations.length || 0} conversations, ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
+  const music = load(meta.songs);
+  for (const song of music?.songs || []) {
+    for (const key of ['id', 'title', 'titleTranslation', 'origin']) if (!isText(song[key])) fail(song.id, `${key} is missing`);
+    const tuned = song.lines.filter((line) => line.notes).length;
+    if (tuned && (tuned < song.lines.length || !(song.bpm > 0))) fail(song.id, 'a tune needs bpm and notes on every line');
+    for (const line of song.lines) {
+      if (!isText(line.text) || !isText(line.translation)) fail(song.id, 'a line has no text or translation');
+      try {
+        if (line.notes) parseNotes(line.notes);
+      } catch (error) {
+        fail(song.id, error.message);
+      }
+    }
+  }
+  unique(music?.songs || [], (s) => s.id, `${entry.id} song ids`);
+  for (const song of music?.modern || []) {
+    for (const key of ['title', 'artist', 'about']) if (!isText(song[key])) fail(`${entry.id} modern song`, `${key} is missing`);
+    if (!song.words?.length || song.words.some((w) => !isText(w.text) || !isText(w.meaning))) fail(song.title, 'needs words with meanings');
+  }
+  console.log(`${entry.id}: ${music?.songs.length || 0} songs, ${expressions.length} expressions, ${talks?.conversations.length || 0} conversations, ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
 }
 
 // Every file the service worker precaches must exist, or offline support fails to install.

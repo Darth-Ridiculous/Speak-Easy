@@ -139,6 +139,7 @@ export function homeView(ctx, { switcher, notice }) {
         ? row('Games', 'Beat your score', () => go('games'))
         : el('li', { class: 'row' }, el('span', { class: 'muted' }, 'Games'), el('span', { class: 'value' }, `At ${GAME_MIN_WORDS} words`)),
       pack.stories.length ? row('Stories', storiesValue(pack), () => go('stories')) : null,
+      pack.songs.length ? row('Songs', 'Sing along', () => go('songs')) : null,
       row([el('span', {}, 'Your progress'), ability ? el('span', { class: 'sub' }, ability) : null], count(learned, 'word'), () => go('progress'))),
     notice,
   ];

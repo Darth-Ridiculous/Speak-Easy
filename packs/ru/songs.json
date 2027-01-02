@@ -1,0 +1,110 @@
+{
+ "songs": [
+  {
+   "id": "ru-m1",
+   "title": "Во поле берёза стояла",
+   "titleTranslation": "A birch tree stood in the field",
+   "origin": "Traditional. Tchaikovsky used the tune in his Fourth Symphony.",
+   "bpm": 96,
+   "lines": [
+    {
+     "text": "Во поле берёза стояла,",
+     "translation": "A birch tree stood in the field,",
+     "notes": "A4:.5 A4:.5 A4:.5 A4:.5 G4 F4:.5 F4:.5 E4 D4"
+    },
+    {
+     "text": "во поле кудрявая стояла.",
+     "translation": "a curly one stood in the field.",
+     "notes": "A4:.5 A4:.5 C5:.5 A4:.5 G4:.5 G4:.5 F4:.5 F4:.5 E4 D4"
+    }
+   ]
+  },
+  {
+   "id": "ru-m2",
+   "title": "Калинка",
+   "titleTranslation": "Little snowball tree",
+   "origin": "Ivan Larionov, 1860. This is the chorus.",
+   "lines": [
+    {
+     "text": "Калинка, калинка, калинка моя!",
+     "translation": "Little snowball tree, little snowball tree, my little snowball tree!"
+    },
+    {
+     "text": "В саду ягода малинка, малинка моя!",
+     "translation": "In the garden there is a raspberry, my little raspberry!"
+    }
+   ]
+  }
+ ],
+ "modern": [
+  {
+   "title": "Катюша",
+   "artist": "Матвей Блантер, Михаил Исаковский",
+   "about": "1938 song about a girl waiting for a soldier",
+   "words": [
+    {
+     "text": "яблоня",
+     "meaning": "apple tree"
+    },
+    {
+     "text": "груша",
+     "meaning": "pear"
+    },
+    {
+     "text": "туман",
+     "meaning": "fog"
+    },
+    {
+     "text": "река",
+     "meaning": "river"
+    }
+   ]
+  },
+  {
+   "title": "Миллион алых роз",
+   "artist": "Алла Пугачёва",
+   "about": "Pop ballad about an artist in love",
+   "words": [
+    {
+     "text": "миллион",
+     "meaning": "million"
+    },
+    {
+     "text": "роза",
+     "meaning": "rose"
+    },
+    {
+     "text": "художник",
+     "meaning": "artist"
+    },
+    {
+     "text": "окно",
+     "meaning": "window"
+    }
+   ]
+  },
+  {
+   "title": "Трава у дома",
+   "artist": "Земляне",
+   "about": "Rock song about astronauts missing home",
+   "words": [
+    {
+     "text": "земля",
+     "meaning": "earth"
+    },
+    {
+     "text": "трава",
+     "meaning": "grass"
+    },
+    {
+     "text": "дом",
+     "meaning": "home"
+    },
+    {
+     "text": "звезда",
+     "meaning": "star"
+    }
+   ]
+  }
+ ]
+}

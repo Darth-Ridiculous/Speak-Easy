@@ -52,7 +52,7 @@ function credit({ source }) {
 }
 
 /** Turns the page to English: while held, or at each press, as chosen in Settings. */
-function englishButton(pack, page) {
+export function englishButton(pack, page) {
   const hold = store.getState().settings.english === 'hold';
   const label = (on) => {
     if (hold) return on ? `Release for ${pack.name}` : 'Hold for English';

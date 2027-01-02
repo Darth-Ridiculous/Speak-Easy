@@ -4,6 +4,7 @@ import { loadPacks } from '../packs.js';
 import * as srs from '../srs.js';
 import * as quiz from '../quiz.js';
 import { stopSpeaking } from '../speech.js';
+import { stopTune } from '../tune.js';
 import { todayStr } from '../util.js';
 import {
   el, target, button, heading, announce, hero, statement, actions,
@@ -27,6 +28,7 @@ import {
   verbsView, alphabetView, topicsView, trickyView, progressView,
 } from './practice.js';
 import { storiesView, storyView } from './stories.js';
+import { songView, songsView } from './songs.js';
 import { leaveSpeaking, speakView } from './speak.js';
 import { settingsView } from './settings.js';
 
@@ -41,7 +43,7 @@ let placement = null; // { langId, band, cards, position, correct }
 
 const PRACTICE_VIEWS = {
   verbs: verbsView, alphabet: alphabetView, topics: topicsView, tricky: trickyView, progress: progressView,
-  stories: storiesView, story: storyView, speak: speakView, test: testView,
+  stories: storiesView, story: storyView, songs: songsView, song: songView, speak: speakView, test: testView,
   listen: listenView, talks: talksView, talk: talkView,
   goal: goalView, plan: planView,
   today: todayView, practice: practiceView, games: gamesView, game: gameView,
@@ -115,6 +117,7 @@ export function render() {
   if (name !== 'placement') placement = null;
   leavePractice(name);
   stopSpeaking();
+  stopTune();
   leaveSpeaking(name);
   leaveTest(name);
   leaveListen(name);

@@ -1,0 +1,173 @@
+{
+ "songs": [
+  {
+   "id": "es-m1",
+   "title": "Martinillo",
+   "titleTranslation": "Little Martin",
+   "origin": "Traditional. The Spanish version of “Frère Jacques”.",
+   "bpm": 120,
+   "lines": [
+    {
+     "text": "Martinillo, martinillo,",
+     "translation": "Little Martin, little Martin,",
+     "notes": "C4 D4 E4 C4 C4 D4 E4 C4"
+    },
+    {
+     "text": "¿dónde está?, ¿dónde está?",
+     "translation": "where are you, where are you?",
+     "notes": "E4 F4 G4:2 E4 F4 G4:2"
+    },
+    {
+     "text": "Toca la campana, toca la campana,",
+     "translation": "Ring the bell, ring the bell,",
+     "notes": "G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4"
+    },
+    {
+     "text": "din, don, dan, din, don, dan.",
+     "translation": "ding, dong, dang, ding, dong, dang.",
+     "notes": "C4 G3 C4:2 C4 G3 C4:2"
+    }
+   ]
+  },
+  {
+   "id": "es-m2",
+   "title": "La cucaracha",
+   "titleTranslation": "The cockroach",
+   "origin": "Traditional, known across Mexico. It has many versions.",
+   "bpm": 140,
+   "lines": [
+    {
+     "text": "La cucaracha, la cucaracha",
+     "translation": "The cockroach, the cockroach",
+     "notes": "C4:.5 C4:.5 C4:.5 F4:1.5 A4 C4:.5 C4:.5 C4:.5 F4:1.5 A4:2.5"
+    },
+    {
+     "text": "ya no puede caminar,",
+     "translation": "can no longer walk,",
+     "notes": "F4 F4 E4:.5 E4:.5 D4:.5 D4:.5 C4:2.5"
+    },
+    {
+     "text": "porque no tiene, porque le faltan",
+     "translation": "because it does not have, because it is missing",
+     "notes": "C4:.5 C4:.5 C4:.5 E4:1.5 G4 C4:.5 C4:.5 C4:.5 E4:1.5 G4:2.5"
+    },
+    {
+     "text": "las dos patitas de atrás.",
+     "translation": "its two little back legs.",
+     "notes": "C5 D5 C5:.5 Bb4:.5 A4:.5 G4:.5 F4:4"
+    }
+   ]
+  },
+  {
+   "id": "es-m3",
+   "title": "Los pollitos dicen",
+   "titleTranslation": "The little chicks say",
+   "origin": "Traditional children’s song, known across Latin America.",
+   "lines": [
+    {
+     "text": "Los pollitos dicen",
+     "translation": "The little chicks say"
+    },
+    {
+     "text": "pío, pío, pío,",
+     "translation": "cheep, cheep, cheep,"
+    },
+    {
+     "text": "cuando tienen hambre,",
+     "translation": "when they are hungry,"
+    },
+    {
+     "text": "cuando tienen frío.",
+     "translation": "when they are cold."
+    },
+    {
+     "text": "La gallina busca",
+     "translation": "The hen looks for"
+    },
+    {
+     "text": "el maíz y el trigo,",
+     "translation": "corn and wheat,"
+    },
+    {
+     "text": "les da la comida",
+     "translation": "gives them their food"
+    },
+    {
+     "text": "y les presta abrigo.",
+     "translation": "and keeps them warm."
+    }
+   ]
+  }
+ ],
+ "modern": [
+  {
+   "title": "Color esperanza",
+   "artist": "Diego Torres",
+   "about": "Argentine pop about hope",
+   "words": [
+    {
+     "text": "el color",
+     "meaning": "color"
+    },
+    {
+     "text": "la esperanza",
+     "meaning": "hope"
+    },
+    {
+     "text": "saber",
+     "meaning": "to know"
+    },
+    {
+     "text": "poder",
+     "meaning": "to be able to"
+    }
+   ]
+  },
+  {
+   "title": "Vivir mi vida",
+   "artist": "Marc Anthony",
+   "about": "Salsa about enjoying life",
+   "words": [
+    {
+     "text": "vivir",
+     "meaning": "to live"
+    },
+    {
+     "text": "la vida",
+     "meaning": "life"
+    },
+    {
+     "text": "reír",
+     "meaning": "to laugh"
+    },
+    {
+     "text": "bailar",
+     "meaning": "to dance"
+    }
+   ]
+  },
+  {
+   "title": "Limón y sal",
+   "artist": "Julieta Venegas",
+   "about": "Mexican pop love song",
+   "words": [
+    {
+     "text": "el limón",
+     "meaning": "lime, lemon"
+    },
+    {
+     "text": "la sal",
+     "meaning": "salt"
+    },
+    {
+     "text": "querer",
+     "meaning": "to want, to love"
+    },
+    {
+     "text": "cambiar",
+     "meaning": "to change"
+    }
+   ]
+  }
+ ]
+}

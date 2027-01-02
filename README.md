@@ -19,6 +19,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Daily reminder through the phone's calendar, with an optional word of the day
 - Topics, tricky words with your own memory hooks, and progress figures
 - Short stories that open as the word count grows, with a meaning for every word
+- Traditional songs with lyrics, translations and tunes played by the browser, and links to modern songs with words to listen for
 - Pronunciation through the device's own voices, at normal and slow speed
 - A placement quiz so known words are skipped
 - One language per session; progress is stored on the device
@@ -77,6 +78,7 @@ Optional files, named in `pack.json`:
 | `conversations` | `conversations.json` | `again` (what a partner says when they do not understand) and `conversations` (`id`, optional `after`, `title`, `titleTranslation`, `partner`, `setting`, `turns`). Each turn has a line, a `goal` in English and `replies`. A reply is chosen when any of its `keys` is heard; the first match wins, so put "no" before "yes". With `after` it opens at that many words; without it, once the words of every ability that names it are learned. |
 | `expressions` | `expressions.json` | `expressions`: `id`, `kind` (`everyday` or `culture`), `text`, `meaning`, `who` (`anyone` or `friends`), `where`, `use`, `example`, `exampleTranslation`. Optional: `literal`, `textbook`, `romanization`, and `avoid`, the ids of expressions too close in meaning to share a quiz question. |
 | `abilities` | `abilities.json` | `abilities`: `id`, `text` (completes "You can"), `cards`, `talk` (the conversation that proves it), and optional `topic`, which ties it to a goal in `assets/js/goals.js`. Reached when four in five of its cards are well remembered and the conversation is finished. |
+| `songs` | `songs.json` | `songs`, public domain only (`id`, `title`, `titleTranslation`, `origin`, `lines` with `text` and `translation`; for a tune also `bpm` and `notes` on every line, such as `C4 F#4:.5`, where the number after the colon is beats) and `modern` (`title`, `artist`, `about`, `words`), which never includes lyrics. |
 
 `speechLang` picks the voice (`es-MX`). Set `hasArticles` to `false` for a language without articles.
 

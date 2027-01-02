@@ -1,0 +1,182 @@
+{
+ "songs": [
+  {
+   "id": "fr-m1",
+   "title": "Frère Jacques",
+   "titleTranslation": "Brother Jacques",
+   "origin": "Traditional, 18th century.",
+   "bpm": 120,
+   "lines": [
+    {
+     "text": "Frère Jacques, frère Jacques,",
+     "translation": "Brother Jacques, brother Jacques,",
+     "notes": "C4 D4 E4 C4 C4 D4 E4 C4"
+    },
+    {
+     "text": "dormez-vous ? dormez-vous ?",
+     "translation": "are you sleeping? are you sleeping?",
+     "notes": "E4 F4 G4:2 E4 F4 G4:2"
+    },
+    {
+     "text": "Sonnez les matines ! Sonnez les matines !",
+     "translation": "Ring the morning bells! Ring the morning bells!",
+     "notes": "G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4"
+    },
+    {
+     "text": "Ding, dang, dong ! Ding, dang, dong !",
+     "translation": "Ding, dang, dong! Ding, dang, dong!",
+     "notes": "C4 G3 C4:2 C4 G3 C4:2"
+    }
+   ]
+  },
+  {
+   "id": "fr-m2",
+   "title": "Au clair de la lune",
+   "titleTranslation": "By the light of the moon",
+   "origin": "Traditional, 18th century.",
+   "bpm": 120,
+   "lines": [
+    {
+     "text": "Au clair de la lune,",
+     "translation": "By the light of the moon,",
+     "notes": "C4 C4 C4 D4 E4:2 D4:2"
+    },
+    {
+     "text": "mon ami Pierrot,",
+     "translation": "my friend Pierrot,",
+     "notes": "C4 E4 D4 D4 C4:4"
+    },
+    {
+     "text": "prête-moi ta plume",
+     "translation": "lend me your pen",
+     "notes": "C4 C4 C4 D4 E4:2 D4:2"
+    },
+    {
+     "text": "pour écrire un mot.",
+     "translation": "to write a word.",
+     "notes": "C4 E4 D4 D4 C4:4"
+    },
+    {
+     "text": "Ma chandelle est morte,",
+     "translation": "My candle is out,",
+     "notes": "D4 D4 D4 D4 A3:2 A3:2"
+    },
+    {
+     "text": "je n’ai plus de feu ;",
+     "translation": "I have no more fire;",
+     "notes": "D4 C4 B3 A3 G3:4"
+    },
+    {
+     "text": "ouvre-moi ta porte,",
+     "translation": "open your door to me,",
+     "notes": "C4 C4 C4 D4 E4:2 D4:2"
+    },
+    {
+     "text": "pour l’amour de Dieu.",
+     "translation": "for the love of God.",
+     "notes": "C4 E4 D4 D4 C4:4"
+    }
+   ]
+  },
+  {
+   "id": "fr-m3",
+   "title": "Sur le pont d’Avignon",
+   "titleTranslation": "On the bridge of Avignon",
+   "origin": "Traditional. This is the chorus.",
+   "bpm": 160,
+   "lines": [
+    {
+     "text": "Sur le pont d’Avignon,",
+     "translation": "On the bridge of Avignon,",
+     "notes": "G4 G4 G4:2 A4 A4 A4:2"
+    },
+    {
+     "text": "l’on y danse, l’on y danse.",
+     "translation": "people dance there, people dance there.",
+     "notes": "B4 C5 D5 G4 F#4 G4 A4 D4"
+    },
+    {
+     "text": "Sur le pont d’Avignon,",
+     "translation": "On the bridge of Avignon,",
+     "notes": "G4 G4 G4:2 A4 A4 A4:2"
+    },
+    {
+     "text": "l’on y danse tous en rond.",
+     "translation": "everyone dances there in a circle.",
+     "notes": "B4 C5 D5 G4 A4 F#4 G4:2"
+    }
+   ]
+  }
+ ],
+ "modern": [
+  {
+   "title": "Je veux",
+   "artist": "Zaz",
+   "about": "Lively song about what matters more than money",
+   "words": [
+    {
+     "text": "je veux",
+     "meaning": "I want"
+    },
+    {
+     "text": "l’amour",
+     "meaning": "love"
+    },
+    {
+     "text": "la joie",
+     "meaning": "joy"
+    },
+    {
+     "text": "l’argent",
+     "meaning": "money"
+    }
+   ]
+  },
+  {
+   "title": "Les Champs-Élysées",
+   "artist": "Joe Dassin",
+   "about": "A walk down the famous avenue",
+   "words": [
+    {
+     "text": "le soleil",
+     "meaning": "the sun"
+    },
+    {
+     "text": "la pluie",
+     "meaning": "the rain"
+    },
+    {
+     "text": "midi",
+     "meaning": "noon"
+    },
+    {
+     "text": "minuit",
+     "meaning": "midnight"
+    }
+   ]
+  },
+  {
+   "title": "Papaoutai",
+   "artist": "Stromae",
+   "about": "Belgian song about an absent father",
+   "words": [
+    {
+     "text": "papa",
+     "meaning": "dad"
+    },
+    {
+     "text": "où",
+     "meaning": "where"
+    },
+    {
+     "text": "t’es",
+     "meaning": "you are (casual)"
+    },
+    {
+     "text": "dire",
+     "meaning": "to say"
+    }
+   ]
+  }
+ ]
+}
