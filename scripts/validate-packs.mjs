@@ -1,6 +1,7 @@
 // Checks every language pack. Run from the repository root: node scripts/validate-packs.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { meanings, splitLine } from '../assets/js/stories.js';
 
 const POS = new Set(['noun', 'verb', 'adj', 'adv', 'pron', 'prep', 'conj', 'det', 'num', 'interj', 'phrase']);
 const GENDERS = new Set(['m', 'f', 'n', 'pl']);
@@ -94,7 +95,29 @@ function checkPack(entry) {
     unique(letters, (l) => l.id, `${entry.id} letter ids`);
     unique(letters, (l) => l.sound, `${entry.id} letter sounds`);
   }
-  console.log(`${entry.id}: ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
+  const reading = load(meta.stories);
+  if (reading) {
+    const meaningOf = meanings({
+      cards, verbs: verbs?.verbs || {}, hasArticles: meta.hasArticles !== false, words: reading.words,
+    });
+    for (const story of reading.stories) {
+      for (const key of ['id', 'title', 'titleTranslation']) if (!isText(story[key])) fail(story.id, `${key} is missing`);
+      if (!Number.isInteger(story.after) || story.after < 0 || story.after > cards.length) fail(story.id, 'after must be a number of words in this pack');
+      if (story.source) {
+        for (const key of ['author', 'translator', 'url', 'license', 'licenseUrl', 'changes']) {
+          if (!isText(story.source[key])) fail(story.id, `source ${key} is missing`);
+        }
+      }
+      for (const line of story.lines) {
+        if (!isText(line.text) || !isText(line.translation)) fail(story.id, 'a line has no text or translation');
+        for (const part of splitLine(line.text)) {
+          if (part.isWord && !meaningOf(story, part.text)) fail(story.id, `no meaning for "${part.text}"`);
+        }
+      }
+    }
+    unique(reading.stories, (s) => s.id, `${entry.id} story ids`);
+  }
+  console.log(`${entry.id}: ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
 }
 
 // Every file the service worker precaches must exist, or offline support fails to install.

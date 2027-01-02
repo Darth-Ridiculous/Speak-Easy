@@ -8,7 +8,8 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Verb form drills
 - Alphabet lessons for languages in another script
 - Topics, tricky words with your own memory hooks, and progress figures
-- Pronunciation through the device's own voices
+- Short stories that open as the word count grows, with a meaning for every word
+- Pronunciation through the device's own voices, at normal and slow speed
 - A placement quiz so known words are skipped
 - One language per session; progress is stored on the device
 
@@ -62,10 +63,15 @@ Optional files, named in `pack.json`:
 | `verbs` | `verbs.json` | `persons`, `verbs` (`{"<card id>": [forms]}`, `null` for unused forms) and optional `labels` such as `"future"` |
 | `topics` | `topics.json` | `topics`: `id`, `name`, `cards` |
 | `script` | `alphabet.json` | `name`, `groups` and `letters` for the alphabet lessons |
+| `stories` | `stories.json` | `stories` (`id`, `after` = words learned before it opens, `title`, `titleTranslation`, `lines`, `words` = meanings, optional `source`) and `words`, meanings shared by all of them. Words missing from both are looked up in the cards; the check fails if any word has no meaning. |
 
 `speechLang` picks the voice (`es-MX`). Set `hasArticles` to `false` for a language without articles.
 
 To add a language, create its folder and add one line to `packs/index.json`.
+
+## Story credits
+
+Stories with a `source` come from the [African Storybook](https://www.africanstorybook.org) through [global-asp](https://github.com/global-asp/global-asp) and [asp-source](https://github.com/global-asp/asp-source), under a [CC BY licence](https://creativecommons.org/licenses/by/4.0/). Each names its author, translator and changes. The others were written for this app.
 
 ## Checking changes
 

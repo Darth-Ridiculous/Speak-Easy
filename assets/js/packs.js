@@ -1,3 +1,5 @@
+import { meanings } from './stories.js';
+
 const requested = new Set();
 
 async function fetchJson(url) {
@@ -26,12 +28,13 @@ async function optional(path, packUrl) {
 async function loadPack(entry) {
   const packUrl = new URL(entry.path, document.baseURI);
   const meta = await fetchJson(packUrl);
-  const [decks, cloze, verbs, topics, alphabet] = await Promise.all([
+  const [decks, cloze, verbs, topics, alphabet, reading] = await Promise.all([
     Promise.all(meta.decks.map((path) => fetchJson(new URL(path, packUrl)))),
     optional(meta.cloze, packUrl),
     optional(meta.verbs, packUrl),
     optional(meta.topics, packUrl),
     optional(meta.script, packUrl),
+    optional(meta.stories, packUrl),
   ]);
   const cards = decks
     .flatMap((deck) => deck.cards)
@@ -59,6 +62,10 @@ async function loadPack(entry) {
       .map((topic) => ({ ...topic, cards: topic.cards.filter((id) => byId.has(id)) }))
       .filter((topic) => topic.cards.length > 0),
     alphabet: alphabet?.letters?.length ? alphabet : null,
+    stories: reading?.stories || [],
+    meaningOf: meanings({
+      cards, verbs: verbs?.verbs || {}, hasArticles: meta.hasArticles !== false, words: reading?.words,
+    }),
   };
 }
 

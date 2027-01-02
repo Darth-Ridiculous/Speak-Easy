@@ -1,4 +1,5 @@
 import * as store from '../store.js';
+import { canSpeak, speak } from '../speech.js';
 import { exportProgress } from './backup.js';
 import {
   el, target, button, statement, announce,
@@ -74,6 +75,22 @@ function languageSettings(pack, rerender) {
     }));
 }
 
+function soundSection(packs) {
+  const auto = el('input', { type: 'checkbox' });
+  auto.checked = store.getState().settings.autoplay;
+  auto.addEventListener('change', () => {
+    store.setAutoplay(auto.checked);
+    announce('Saved');
+  });
+  return el('section', { class: 'section stack' },
+    el('h2', {}, 'Sound'),
+    el('label', { class: 'check' }, auto, 'Say words automatically'),
+    packs.map((pack) => (canSpeak(pack)
+      ? button(`Test ${pack.name}`, () => speak(pack, pack.cards[0].word))
+      : el('p', {}, `This device has no ${pack.name} voice. Add one in its text-to-speech or spoken content settings.`))),
+    el('p', { class: 'muted' }, 'Hear nothing? Turn the volume up and check that an iPhone is not in silent mode.'));
+}
+
 export function settingsView(packs, rerender) {
   const { settings } = store.getState();
 
@@ -112,6 +129,7 @@ export function settingsView(packs, rerender) {
     statement('Settings'),
     el('label', {}, 'Primary language', primary),
     ...packs.map((pack) => languageSettings(pack, rerender)),
+    soundSection(packs),
     flaggedSection(packs, rerender),
     el('section', { class: 'section stack' },
       el('h2', {}, 'Your data'),

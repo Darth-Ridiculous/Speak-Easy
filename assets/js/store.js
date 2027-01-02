@@ -16,7 +16,7 @@ const clampQuota = (v) => Math.min(20, Math.max(0, Math.round(v)));
 
 function emptyState() {
   return {
-    settings: { primary: null, active: null, quotas: {}, typed: {} },
+    settings: { primary: null, active: null, quotas: {}, typed: {}, autoplay: true },
     progress: {},
     streak: { lastDate: null, count: 0 },
     backup: { since: null, last: null, snoozed: null },
@@ -29,6 +29,7 @@ function emptyProgress() {
     cards: {},
     verbs: {},
     letters: {},
+    stories: {}, // story id: date finished
     log: {},
     topic: null,
     placementDone: false,
@@ -59,6 +60,7 @@ function sanitize(raw) {
   const s = isObject(raw.settings) ? raw.settings : {};
   if (typeof s.primary === 'string') out.settings.primary = s.primary;
   if (typeof s.active === 'string') out.settings.active = s.active;
+  out.settings.autoplay = s.autoplay !== false;
   for (const [id, v] of Object.entries(isObject(s.quotas) ? s.quotas : {})) {
     if (Number.isFinite(v)) out.settings.quotas[id] = clampQuota(v);
   }
@@ -77,6 +79,9 @@ function sanitize(raw) {
     clean.cards = sanitizeEntries(p.cards);
     clean.verbs = sanitizeEntries(p.verbs);
     clean.letters = sanitizeEntries(p.letters);
+    for (const [story, date] of Object.entries(isObject(p.stories) ? p.stories : {})) {
+      if (isDate(date)) clean.stories[story] = date;
+    }
     for (const [date, day] of Object.entries(isObject(p.log) ? p.log : {})) {
       if (isDate(date) && isObject(day)) {
         clean.log[date] = { right: count(day.right), wrong: count(day.wrong) };
@@ -156,6 +161,17 @@ export function typedModeFor(pack) {
 export function setTypedMode(id, mode) {
   if (!TYPED_MODES.includes(mode)) return;
   state.settings.typed[id] = mode;
+  save();
+}
+
+export function setAutoplay(on) {
+  state.settings.autoplay = on;
+  save();
+}
+
+export function finishStory(id, storyId) {
+  langProgress(id).stories[storyId] = todayStr();
+  recordActivity();
   save();
 }
 

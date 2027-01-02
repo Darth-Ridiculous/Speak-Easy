@@ -1,4 +1,5 @@
 import { canSpeak, speak } from '../speech.js';
+import * as store from '../store.js';
 
 // Tiny DOM helpers. Strings are always added as text nodes, never parsed as HTML.
 export function el(tag, attrs = {}, ...children) {
@@ -17,8 +18,17 @@ export function target(pack, tag, text, attrs = {}) {
   return el(tag, { ...attrs, lang: pack.id, dir: pack.dir }, text);
 }
 
-export function playButton(pack, text, label) {
-  return canSpeak(pack) ? button(label, () => speak(pack, text), { class: 'quiet' }) : null;
+/** Buttons that say a text at normal and at slow speed. `what` completes the spoken label. */
+export function playButtons(pack, text, what = 'word') {
+  if (!canSpeak(pack)) return null;
+  return el('div', { class: 'pair' },
+    button('Listen', () => speak(pack, text), { class: 'listen', 'aria-label': `Listen to ${what}` }),
+    button('Slowly', () => speak(pack, text, { slow: true }), { class: 'listen', 'aria-label': `Listen to ${what} slowly` }));
+}
+
+/** Says a word as it appears, unless turned off in Settings. */
+export function autoplay(pack, text) {
+  if (store.getState().settings.autoplay && canSpeak(pack)) speak(pack, text);
 }
 
 /** The word as the hero of a screen, with how to read and hear it. */
@@ -27,7 +37,7 @@ export function wordHero(pack, card, title) {
     heading(title),
     display(pack, card.stressed || card.word),
     card.romanization ? el('p', { class: 'reading' }, card.romanization) : null,
-    playButton(pack, card.word, 'Play word'),
+    playButtons(pack, card.word),
   );
 }
 
@@ -110,7 +120,7 @@ export function sentenceBlock(pack, card) {
   return el('div', { class: 'sentence' },
     target(pack, 'p', card.sentence, { class: 'lead' }),
     el('p', { class: 'muted' }, card.sentenceTranslation || ''),
-    playButton(pack, card.sentence, 'Play sentence'));
+    playButtons(pack, card.sentence, 'sentence'));
 }
 
 export function trapCallout(card) {

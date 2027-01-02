@@ -1,0 +1,312 @@
+{
+ "words": {
+  "la": "the",
+  "el": "the",
+  "los": "the",
+  "las": "the",
+  "un": "a",
+  "una": "a",
+  "del": "of the",
+  "al": "to the",
+  "y": "and"
+ },
+ "stories": [
+  {
+   "id": "es-s1",
+   "after": 100,
+   "title": "La comida de mi padre",
+   "titleTranslation": "My father's cooking",
+   "lines": [
+    {
+     "text": "Hola, yo soy Ana.",
+     "translation": "Hi, I'm Ana."
+    },
+    {
+     "text": "Vivo en una casa pequeña con mi familia.",
+     "translation": "I live in a small house with my family."
+    },
+    {
+     "text": "Mi madre trabaja mucho.",
+     "translation": "My mother works a lot."
+    },
+    {
+     "text": "Hoy mi padre está en casa y hace la comida.",
+     "translation": "Today my father is at home and is making the food."
+    },
+    {
+     "text": "La comida no es muy buena.",
+     "translation": "The food isn't very good."
+    },
+    {
+     "text": "Pero mi madre dice: «Está muy bien, gracias».",
+     "translation": "But my mother says, “It's very nice, thank you.”"
+    },
+    {
+     "text": "Mi padre dice: «¿Quieres más?».",
+     "translation": "My father says, “Do you want more?”"
+    },
+    {
+     "text": "«No, gracias —dice ella—. Mañana hago yo la comida».",
+     "translation": "“No, thank you,” she says. “Tomorrow I'll make the food.”"
+    }
+   ],
+   "words": {
+    "ana": "Ana (a name)",
+    "buena": "good",
+    "pequeña": "small",
+    "está": "is",
+    "es": "is",
+    "hago": "I make",
+    "hace": "makes",
+    "dice": "says",
+    "quieres": "you want",
+    "trabaja": "works",
+    "vivo": "I live",
+    "soy": "I am",
+    "la": "the"
+   }
+  },
+  {
+   "id": "es-s2",
+   "after": 200,
+   "title": "Me gusta leer",
+   "titleTranslation": "I like reading",
+   "source": {
+    "author": "Letta Machoga",
+    "translator": "Espen Stranger-Johannessen",
+    "url": "https://github.com/global-asp/global-asp/blob/master/es/0087_me-gusta-leer.md",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "The English was added. The pictures are not included."
+   },
+   "lines": [
+    {
+     "text": "Me gusta leer.",
+     "translation": "I like reading."
+    },
+    {
+     "text": "¿Para quién puedo leer?",
+     "translation": "Who can I read to?"
+    },
+    {
+     "text": "Mi hermana está durmiendo.",
+     "translation": "My sister is sleeping."
+    },
+    {
+     "text": "¿Para quién puedo leer?",
+     "translation": "Who can I read to?"
+    },
+    {
+     "text": "Mi madre y mi abuela están ocupadas.",
+     "translation": "My mother and my grandmother are busy."
+    },
+    {
+     "text": "¿Para quién puedo leer?",
+     "translation": "Who can I read to?"
+    },
+    {
+     "text": "Mi padre y mi abuelo están ocupados.",
+     "translation": "My father and my grandfather are busy."
+    },
+    {
+     "text": "¿Para quién puedo leer? ¡Puedo leer para mí mismo!",
+     "translation": "Who can I read to? I can read to myself!"
+    }
+   ],
+   "words": {
+    "me": "to me (me gusta = I like)",
+    "gusta": "is pleasing (me gusta = I like)",
+    "durmiendo": "sleeping",
+    "ocupadas": "busy",
+    "ocupados": "busy",
+    "mí": "me",
+    "mismo": "self (para mí mismo = to myself)",
+    "puedo": "I can",
+    "está": "is",
+    "están": "are"
+   }
+  },
+  {
+   "id": "es-s3",
+   "after": 300,
+   "title": "El gato Domingo",
+   "titleTranslation": "Domingo the cat",
+   "lines": [
+    {
+     "text": "Mi abuela vive en un pueblo pequeño con su gato.",
+     "translation": "My grandmother lives in a small town with her cat."
+    },
+    {
+     "text": "El gato se llama Domingo porque siempre duerme.",
+     "translation": "The cat is called Domingo (Sunday) because he is always asleep."
+    },
+    {
+     "text": "Un lunes, mi abuela llega a casa y no ve al gato.",
+     "translation": "One Monday, my grandmother gets home and doesn't see the cat."
+    },
+    {
+     "text": "Busca en la cocina y en el baño. Nada.",
+     "translation": "She looks in the kitchen and in the bathroom. Nothing."
+    },
+    {
+     "text": "Sale a la calle y llama: «¡Domingo! ¡Domingo!».",
+     "translation": "She goes out into the street and calls, “Domingo! Domingo!”"
+    },
+    {
+     "text": "Un señor la mira y dice: «No, señora. Hoy es lunes».",
+     "translation": "A gentleman looks at her and says, “No, ma'am. Today is Monday.”"
+    },
+    {
+     "text": "Mi abuela vuelve a casa muy cansada y quiere dormir.",
+     "translation": "My grandmother goes back home very tired and wants to sleep."
+    },
+    {
+     "text": "Entra en la habitación y oye algo en la cama.",
+     "translation": "She goes into the bedroom and hears something in the bed."
+    },
+    {
+     "text": "Es Domingo. ¡Todavía duerme!",
+     "translation": "It's Domingo. He's still asleep!"
+    }
+   ],
+   "words": {
+    "la": "the, her",
+    "domingo": "Sunday (here, the cat's name)",
+    "se": "himself (se llama = is called)",
+    "llama": "calls (se llama = is called)",
+    "señora": "ma'am, lady",
+    "cansada": "tired",
+    "vive": "lives",
+    "duerme": "sleeps",
+    "llega": "arrives",
+    "ve": "sees",
+    "busca": "looks for",
+    "sale": "goes out",
+    "mira": "looks at",
+    "dice": "says",
+    "vuelve": "goes back",
+    "quiere": "wants",
+    "entra": "goes in",
+    "oye": "hears",
+    "es": "is",
+    "habitación": "the bedroom"
+   }
+  },
+  {
+   "id": "es-s4",
+   "after": 400,
+   "title": "Niños de cera",
+   "titleTranslation": "The wax children",
+   "source": {
+    "author": "Southern African folktale",
+    "translator": "Karina Vásquez",
+    "url": "https://github.com/global-asp/global-asp/blob/master/es/0337_ni%C3%B1os-de-cera.md",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Small corrections to the Spanish. The English was added. The pictures are not included."
+   },
+   "lines": [
+    {
+     "text": "Había una vez una familia que vivía muy feliz.",
+     "translation": "Once upon a time there was a family who lived very happily."
+    },
+    {
+     "text": "Nunca peleaban. Los hijos ayudaban a sus padres en el hogar y en los huertos.",
+     "translation": "They never fought. The children helped their parents at home and in the vegetable gardens."
+    },
+    {
+     "text": "Pero tenían prohibido acercarse al fuego.",
+     "translation": "But they were forbidden to go near the fire."
+    },
+    {
+     "text": "Tenían que hacer todo su trabajo por las noches. ¡Porque eran niños de cera!",
+     "translation": "They had to do all their work at night. Because they were wax children!"
+    },
+    {
+     "text": "Pero uno de los chicos sentía un fuerte deseo de salir a la luz del sol.",
+     "translation": "But one of the boys felt a strong wish to go out into the sunlight."
+    },
+    {
+     "text": "Un día su deseo fue muy fuerte. Sus hermanos le advirtieron que no lo hiciera...",
+     "translation": "One day his wish was very strong. His brothers and sisters warned him not to do it..."
+    },
+    {
+     "text": "¡Pero ya era tarde! Se derritió con el calor del sol.",
+     "translation": "But it was too late! He melted in the heat of the sun."
+    },
+    {
+     "text": "Los niños de cera se entristecieron al ver a su hermano derritiéndose.",
+     "translation": "The wax children grew sad when they saw their brother melting."
+    },
+    {
+     "text": "Pero hicieron un plan. Tomaron los restos de cera derretida y les dieron la forma de un ave.",
+     "translation": "But they made a plan. They took what was left of the melted wax and shaped it into a bird."
+    },
+    {
+     "text": "Llevaron a su hermano ave a lo alto de una montaña.",
+     "translation": "They took their bird brother to the top of a mountain."
+    },
+    {
+     "text": "Y cuando salió el sol, el ave se fue volando y cantando con la luz del amanecer.",
+     "translation": "And when the sun rose, the bird flew away singing in the light of dawn."
+    }
+   ],
+   "words": {
+    "había": "there was",
+    "vez": "time (había una vez = once upon a time)",
+    "vivía": "lived",
+    "peleaban": "they fought",
+    "hijos": "children, sons",
+    "ayudaban": "helped",
+    "sus": "their, his",
+    "padres": "parents",
+    "hogar": "home",
+    "huertos": "vegetable gardens",
+    "tenían": "they had (tenían que = they had to)",
+    "prohibido": "forbidden",
+    "acercarse": "to go near",
+    "fuego": "fire",
+    "que": "that, who",
+    "noches": "nights",
+    "eran": "they were",
+    "niños": "children",
+    "cera": "wax",
+    "uno": "one",
+    "chicos": "boys, kids",
+    "sentía": "felt",
+    "fuerte": "strong",
+    "deseo": "wish",
+    "luz": "light",
+    "fue": "was (se fue = left)",
+    "hermanos": "brothers and sisters",
+    "le": "him",
+    "advirtieron": "they warned",
+    "hiciera": "he should do",
+    "era": "it was",
+    "tarde": "late",
+    "se": "himself, themselves",
+    "derritió": "melted",
+    "entristecieron": "grew sad",
+    "derritiéndose": "melting",
+    "hicieron": "they made",
+    "plan": "plan",
+    "tomaron": "they took",
+    "restos": "remains",
+    "derretida": "melted",
+    "les": "to them",
+    "dieron": "they gave",
+    "ave": "bird",
+    "llevaron": "they took, carried",
+    "lo": "the (lo alto = the top)",
+    "alto": "high, top",
+    "montaña": "mountain",
+    "salió": "came out, rose",
+    "volando": "flying",
+    "cantando": "singing",
+    "amanecer": "dawn",
+    "forma": "the shape",
+    "los": "the"
+   }
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "words": {
+  "в": "in, to",
+  "на": "on, at",
+  "говорит": "says",
+  "хочу": "want",
+  "хочешь": "you want"
+ },
+ "stories": [
+  {
+   "id": "ru-s1",
+   "after": 100,
+   "title": "Чай или кофе?",
+   "titleTranslation": "Tea or coffee?",
+   "lines": [
+    {
+     "text": "Мама и папа дома.",
+     "translation": "Mom and Dad are at home."
+    },
+    {
+     "text": "Мама пьёт чай. Папа пьёт кофе.",
+     "translation": "Mom is drinking tea. Dad is drinking coffee."
+    },
+    {
+     "text": "Сын говорит: «Мама, я хочу...»",
+     "translation": "Their son says, “Mom, I want...”"
+    },
+    {
+     "text": "«Чай?» — «Нет, спасибо».",
+     "translation": "“Tea?” “No, thank you.”"
+    },
+    {
+     "text": "«Кофе?» — «Нет, нет!»",
+     "translation": "“Coffee?” “No, no!”"
+    },
+    {
+     "text": "«Что ты хочешь?» — говорит папа.",
+     "translation": "“What do you want?” says Dad."
+    },
+    {
+     "text": "«Я хочу хлеб. Очень большой хлеб!»",
+     "translation": "“I want bread. A very big loaf of bread!”"
+    }
+   ],
+   "words": {
+    "дома": "at home",
+    "пьёт": "drinks",
+    "хлеб": "bread, loaf"
+   }
+  },
+  {
+   "id": "ru-s2",
+   "after": 100,
+   "title": "Что ты делаешь?",
+   "titleTranslation": "What are you doing?",
+   "source": {
+    "author": "Nina Orange",
+    "translator": "Ania Voznaia",
+    "url": "https://github.com/global-asp/global-asp/blob/master/ru/0008_%D1%87%D1%82%D0%BE-%D1%82%D1%8B-%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D1%88%D1%8C.md",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "The English was added. The pictures are not included."
+   },
+   "lines": [
+    {
+     "text": "Я пою.",
+     "translation": "I'm singing."
+    },
+    {
+     "text": "Она машет рукой.",
+     "translation": "She's waving."
+    },
+    {
+     "text": "Я хлопаю.",
+     "translation": "I'm clapping."
+    },
+    {
+     "text": "Она потягивается.",
+     "translation": "She's stretching."
+    },
+    {
+     "text": "Он зовёт.",
+     "translation": "He's calling."
+    },
+    {
+     "text": "Я отвечаю.",
+     "translation": "I'm answering."
+    },
+    {
+     "text": "Она слушает.",
+     "translation": "She's listening."
+    },
+    {
+     "text": "Что ты делаешь?",
+     "translation": "What are you doing?"
+    }
+   ],
+   "words": {
+    "пою": "sing",
+    "машет": "waves",
+    "рукой": "with a hand",
+    "хлопаю": "clap",
+    "потягивается": "stretches",
+    "зовёт": "calls",
+    "отвечаю": "answer",
+    "слушает": "listens",
+    "делаешь": "you do"
+   }
+  },
+  {
+   "id": "ru-s3",
+   "after": 200,
+   "title": "Где ключ?",
+   "titleTranslation": "Where is the key?",
+   "lines": [
+    {
+     "text": "Утро. Анна идёт на работу.",
+     "translation": "It's morning. Anna is going to work."
+    },
+    {
+     "text": "Но где ключ? На столе ключа нет.",
+     "translation": "But where is the key? It isn't on the table."
+    },
+    {
+     "text": "Она ищет на кухне. Там ключа тоже нет.",
+     "translation": "She looks in the kitchen. It isn't there either."
+    },
+    {
+     "text": "Анна спрашивает: «Где мой ключ?»",
+     "translation": "Anna asks, “Where is my key?”"
+    },
+    {
+     "text": "Муж отвечает: «Я не знаю».",
+     "translation": "Her husband answers, “I don't know.”"
+    },
+    {
+     "text": "Он смотрит в окно и говорит: «Анна, сегодня воскресенье!»",
+     "translation": "He looks out of the window and says, “Anna, it's Sunday today!”"
+    },
+    {
+     "text": "Анна не идёт на работу. Она идёт спать.",
+     "translation": "Anna doesn't go to work. She goes to sleep."
+    },
+    {
+     "text": "А ключ? Ключ в кровати!",
+     "translation": "And the key? The key is in the bed!"
+    }
+   ],
+   "words": {
+    "анна": "Anna (a name)",
+    "работу": "work",
+    "столе": "table",
+    "ключа": "key (after нет)",
+    "нет": "there is no, no",
+    "ищет": "looks for",
+    "кухне": "kitchen",
+    "а": "and, but",
+    "кровати": "bed",
+    "идёт": "goes",
+    "спрашивает": "asks",
+    "отвечает": "answers",
+    "смотрит": "looks",
+    "в": "in, into"
+   }
+  },
+  {
+   "id": "ru-s4",
+   "after": 200,
+   "title": "Я люблю читать!",
+   "titleTranslation": "I love reading!",
+   "source": {
+    "author": "Letta Machoga",
+    "translator": "Ania Voznaia",
+    "url": "https://github.com/global-asp/global-asp/blob/master/ru/0087_%D1%8F-%D0%BB%D1%8E%D0%B1%D0%BB%D1%8E-%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C.md",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "The English was added. The pictures are not included."
+   },
+   "lines": [
+    {
+     "text": "Я люблю читать.",
+     "translation": "I love reading."
+    },
+    {
+     "text": "Кому бы мне почитать?",
+     "translation": "Who could I read to?"
+    },
+    {
+     "text": "Моя сестра спит.",
+     "translation": "My sister is sleeping."
+    },
+    {
+     "text": "Кому бы мне почитать?",
+     "translation": "Who could I read to?"
+    },
+    {
+     "text": "Моя мама и бабушка заняты.",
+     "translation": "My mom and grandma are busy."
+    },
+    {
+     "text": "Кому бы мне почитать?",
+     "translation": "Who could I read to?"
+    },
+    {
+     "text": "Мой папа и дедушка заняты.",
+     "translation": "My dad and grandpa are busy."
+    },
+    {
+     "text": "Кому бы мне почитать? Я могу почитать сам себе!",
+     "translation": "Who could I read to? I can read to myself!"
+    }
+   ],
+   "words": {
+    "кому": "to whom",
+    "бы": "would, could",
+    "мне": "me, for me",
+    "почитать": "to read a little",
+    "моя": "my",
+    "бабушка": "grandmother",
+    "дедушка": "grandfather",
+    "заняты": "busy",
+    "сам": "myself",
+    "себе": "to myself",
+    "спит": "sleeps",
+    "люблю": "love",
+    "могу": "can"
+   }
+  }
+ ]
+}

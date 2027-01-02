@@ -1,0 +1,547 @@
+{
+ "words": {
+  "le": "the",
+  "la": "the",
+  "les": "the",
+  "l'": "the",
+  "un": "a",
+  "une": "a",
+  "des": "some, of the",
+  "du": "some, of the",
+  "de": "of, from",
+  "d'": "of, from",
+  "au": "to the, at the",
+  "c'": "it, this (c'est = it is)",
+  "j'": "I",
+  "n'": "not (n'... pas)",
+  "ne": "not (ne... pas)",
+  "pas": "not (ne... pas)",
+  "s'": "himself, herself",
+  "qu'": "that, what",
+  "m'": "me, myself",
+  "t": "(no meaning, only links the sounds)",
+  "aujourd'": "today (aujourd'hui)",
+  "hui": "today (aujourd'hui)",
+  "est": "is",
+  "sont": "are",
+  "a": "has",
+  "ai": "have",
+  "dit": "says",
+  "ses": "his, her",
+  "sa": "his, her",
+  "son": "his, her",
+  "ma": "my",
+  "mes": "my",
+  "à": "to, at"
+ },
+ "stories": [
+  {
+   "id": "fr-s1",
+   "after": 100,
+   "title": "Le grand pain",
+   "titleTranslation": "The big loaf",
+   "lines": [
+    {
+     "text": "Aujourd’hui, Paul va manger avec sa mère.",
+     "translation": "Today, Paul is going to eat with his mother."
+    },
+    {
+     "text": "« Tu peux prendre du pain ? » dit sa mère.",
+     "translation": "“Can you get some bread?” says his mother."
+    },
+    {
+     "text": "« D’accord », dit Paul.",
+     "translation": "“OK,” says Paul."
+    },
+    {
+     "text": "Le pain est grand, et il est très bon.",
+     "translation": "The loaf is big, and it's very good."
+    },
+    {
+     "text": "Paul mange du pain ici. Il mange du pain là.",
+     "translation": "Paul eats some bread here. He eats some bread there."
+    },
+    {
+     "text": "À la maison, sa mère voit un très petit pain.",
+     "translation": "At home, his mother sees a very small loaf."
+    },
+    {
+     "text": "« Bonjour, petit pain ! » dit-elle. « Où est le grand pain ? »",
+     "translation": "“Hello, little loaf!” she says. “Where is the big loaf?”"
+    },
+    {
+     "text": "« Il est avec moi », dit Paul.",
+     "translation": "“It's with me,” says Paul."
+    }
+   ],
+   "words": {
+    "paul": "Paul (a name)",
+    "accord": "agreement (d'accord = OK)",
+    "d'": "of (d'accord = OK)",
+    "moi": "me",
+    "va": "is going",
+    "peux": "can",
+    "mange": "eats",
+    "voit": "sees",
+    "du": "some",
+    "il": "he, it"
+   }
+  },
+  {
+   "id": "fr-s2",
+   "after": 200,
+   "title": "La clé",
+   "titleTranslation": "The key",
+   "lines": [
+    {
+     "text": "Ce soir, Marie est fatiguée.",
+     "translation": "This evening, Marie is tired."
+    },
+    {
+     "text": "Elle veut ouvrir la porte, mais elle n’a pas la clé.",
+     "translation": "She wants to open the door, but she doesn't have the key."
+    },
+    {
+     "text": "Elle cherche dans son sac. Elle trouve un livre, une pomme et un œuf !",
+     "translation": "She looks in her bag. She finds a book, an apple and an egg!"
+    },
+    {
+     "text": "Elle regarde sous la voiture. Pas de clé.",
+     "translation": "She looks under the car. No key."
+    },
+    {
+     "text": "Elle attend son mari dans la rue. Il fait froid.",
+     "translation": "She waits for her husband in the street. It's cold."
+    },
+    {
+     "text": "Une heure après, son mari est là.",
+     "translation": "An hour later, her husband is there."
+    },
+    {
+     "text": "« Je n’ai pas la clé », dit Marie. « Moi non plus », dit-il.",
+     "translation": "“I don't have the key,” says Marie. “Me neither,” he says."
+    },
+    {
+     "text": "Il regarde la porte. La clé est sur la porte !",
+     "translation": "He looks at the door. The key is in the door!"
+    }
+   ],
+   "words": {
+    "marie": "Marie (a name)",
+    "fatiguée": "tired",
+    "veut": "wants",
+    "cherche": "looks for",
+    "trouve": "finds",
+    "regarde": "looks at",
+    "attend": "waits for",
+    "fait": "makes (il fait froid = it's cold)",
+    "il": "he, it",
+    "moi": "me",
+    "non": "no (moi non plus = me neither)",
+    "plus": "more (moi non plus = me neither)",
+    "ce": "this",
+    "pas": "not, no",
+    "sac": "the bag"
+   }
+  },
+  {
+   "id": "fr-s3",
+   "after": 300,
+   "title": "Un anniversaire",
+   "titleTranslation": "A birthday",
+   "lines": [
+    {
+     "text": "Samedi, c’est l’anniversaire de Hugo. Il a huit ans.",
+     "translation": "Saturday is Hugo's birthday. He is eight."
+    },
+    {
+     "text": "À midi, sa famille et ses amis sont là pour la fête.",
+     "translation": "At noon, his family and friends are there for the party."
+    },
+    {
+     "text": "Mais sa grand-mère n’est pas là. Elle est souvent en retard.",
+     "translation": "But his grandmother isn't there. She is often late."
+    },
+    {
+     "text": "À minuit, Hugo est au lit. La fête est finie.",
+     "translation": "At midnight, Hugo is in bed. The party is over."
+    },
+    {
+     "text": "Le lendemain, à midi, sa grand-mère ouvre la porte.",
+     "translation": "The next day, at noon, his grandmother opens the door."
+    },
+    {
+     "text": "« Bon anniversaire, Hugo ! Je suis à l’heure ! »",
+     "translation": "“Happy birthday, Hugo! I'm on time!”"
+    },
+    {
+     "text": "« Mais aujourd’hui, c’est dimanche », dit Hugo.",
+     "translation": "“But today is Sunday,” says Hugo."
+    },
+    {
+     "text": "« Très bien », dit-elle. « Alors, c’est une fête de deux jours ! »",
+     "translation": "“Very good,” she says. “Then it's a two-day party!”"
+    }
+   ],
+   "words": {
+    "hugo": "Hugo (a name)",
+    "a": "has (il a huit ans = he is eight)",
+    "ans": "years",
+    "amis": "friends",
+    "grand": "grand (grand-mère = grandmother)",
+    "mère": "mother (grand-mère = grandmother)",
+    "en": "in (en retard = late)",
+    "retard": "delay (en retard = late)",
+    "finie": "finished, over",
+    "ouvre": "opens",
+    "heure": "hour (à l'heure = on time)",
+    "alors": "then, so",
+    "jours": "days",
+    "bon": "good, happy",
+    "suis": "am"
+   }
+  },
+  {
+   "id": "fr-s4",
+   "after": 400,
+   "title": "Mes amis",
+   "titleTranslation": "My friends",
+   "source": {
+    "author": "Zimbili Dlamini and Hlengiwe Zondi",
+    "translator": "Véronique Thomas, Translators without Borders",
+    "url": "https://github.com/global-asp/asp-source/blob/master/fr/0277_mes-amis.md",
+    "license": "CC BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Shortened by two lines, with spacing corrected. The English was added. The pictures are not included."
+   },
+   "lines": [
+    {
+     "text": "Je m’appelle Simo.",
+     "translation": "My name is Simo."
+    },
+    {
+     "text": "J’ai quatre amis.",
+     "translation": "I have four friends."
+    },
+    {
+     "text": "Ils s’appellent Zizo, Lele, Sisa et Ayanda.",
+     "translation": "Their names are Zizo, Lele, Sisa and Ayanda."
+    },
+    {
+     "text": "Mon amie Zizo aime jouer au football.",
+     "translation": "My friend Zizo likes playing soccer."
+    },
+    {
+     "text": "Mon amie Lele aime nager.",
+     "translation": "My friend Lele likes swimming."
+    },
+    {
+     "text": "Mon ami Sisa aime jouer à cache-cache.",
+     "translation": "My friend Sisa likes playing hide-and-seek."
+    },
+    {
+     "text": "Mon amie Ayanda aime lire.",
+     "translation": "My friend Ayanda likes reading."
+    },
+    {
+     "text": "Et moi ? J’aime tout ce qu’ils aiment faire.",
+     "translation": "And me? I like everything they like doing."
+    },
+    {
+     "text": "Je joue au football avec Zizo.",
+     "translation": "I play soccer with Zizo."
+    },
+    {
+     "text": "Je nage avec Lele.",
+     "translation": "I swim with Lele."
+    },
+    {
+     "text": "Je joue à cache-cache avec Sisa.",
+     "translation": "I play hide-and-seek with Sisa."
+    },
+    {
+     "text": "Viens, mon ami, qu’est-ce que tu aimes faire ?",
+     "translation": "Come, my friend, what do you like doing?"
+    },
+    {
+     "text": "Viens jouer au football avec nous.",
+     "translation": "Come and play soccer with us."
+    },
+    {
+     "text": "Viens lire avec nous.",
+     "translation": "Come and read with us."
+    }
+   ],
+   "words": {
+    "m'": "myself (je m'appelle = my name is)",
+    "appelle": "call (je m'appelle = my name is)",
+    "appellent": "call (ils s'appellent = their names are)",
+    "s'": "themselves",
+    "simo": "Simo (a name)",
+    "zizo": "Zizo (a name)",
+    "lele": "Lele (a name)",
+    "sisa": "Sisa (a name)",
+    "ayanda": "Ayanda (a name)",
+    "amis": "friends",
+    "amie": "friend (female)",
+    "football": "soccer",
+    "nager": "to swim",
+    "nage": "swim",
+    "cache": "hide (cache-cache = hide-and-seek)",
+    "moi": "me",
+    "ce": "that (tout ce que = everything that)",
+    "joue": "play",
+    "viens": "come",
+    "que": "that, what",
+    "est": "is (qu'est-ce que = what)",
+    "qu'": "that, what (qu'est-ce que = what)",
+    "mon": "my",
+    "tout": "all, everything"
+   }
+  },
+  {
+   "id": "fr-s5",
+   "after": 500,
+   "title": "Reviens, chat !",
+   "titleTranslation": "Come back, cat!",
+   "source": {
+    "author": "Nicola Rijsdijk",
+    "translator": "Gilles Falcone, Translators without Borders",
+    "url": "https://github.com/global-asp/asp-source/blob/master/fr/0284_reviens-chat.md",
+    "license": "CC BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "The English was added. The pictures are not included."
+   },
+   "lines": [
+    {
+     "text": "Reviens, chat ! Joue avec moi.",
+     "translation": "Come back, cat! Play with me."
+    },
+    {
+     "text": "Assieds-toi dans le panier. Reste là !",
+     "translation": "Sit in the basket. Stay there!"
+    },
+    {
+     "text": "Reviens, chat ! C’est beaucoup trop haut.",
+     "translation": "Come back, cat! That's much too high."
+    },
+    {
+     "text": "Reviens, chat ! Ne va pas dehors.",
+     "translation": "Come back, cat! Don't go outside."
+    },
+    {
+     "text": "Reviens, chat ! Ce n’est pas à toi.",
+     "translation": "Come back, cat! That isn't yours."
+    },
+    {
+     "text": "Reviens, chat ! Qu’est-ce que tu as trouvé ?",
+     "translation": "Come back, cat! What have you found?"
+    },
+    {
+     "text": "Reviens, chat ! Ce n’est pas ton ami !",
+     "translation": "Come back, cat! That isn't your friend!"
+    },
+    {
+     "text": "Salut, chat ! Te revoilà ?",
+     "translation": "Hi, cat! Back again?"
+    },
+    {
+     "text": "Reste dans ton panier. C’est l’heure de la sieste maintenant.",
+     "translation": "Stay in your basket. It's nap time now."
+    },
+    {
+     "text": "Chat ?",
+     "translation": "Cat?"
+    }
+   ],
+   "words": {
+    "reviens": "come back",
+    "joue": "play",
+    "moi": "me",
+    "assieds": "sit (assieds-toi = sit down)",
+    "toi": "you, yourself (à toi = yours)",
+    "panier": "basket",
+    "reste": "stay",
+    "haut": "high",
+    "dehors": "outside",
+    "va": "go",
+    "trouvé": "found",
+    "te": "you",
+    "revoilà": "here again",
+    "sieste": "nap",
+    "ce": "this, it",
+    "que": "that, what",
+    "est": "is (qu'est-ce que = what)",
+    "qu'": "what (qu'est-ce que = what)",
+    "trop": "too",
+    "beaucoup": "much, a lot",
+    "as": "have"
+   }
+  },
+  {
+   "id": "fr-s6",
+   "after": 600,
+   "title": "L’homme du train",
+   "titleTranslation": "The man on the train",
+   "lines": [
+    {
+     "text": "Sophie a un entretien à neuf heures. Elle a très envie de cet emploi.",
+     "translation": "Sophie has an interview at nine. She really wants this job."
+    },
+    {
+     "text": "Elle est inquiète. Elle court jusqu’à la gare.",
+     "translation": "She is worried. She runs to the station."
+    },
+    {
+     "text": "Dans le train, un homme triste mange un gâteau.",
+     "translation": "On the train, a sad man is eating a cake."
+    },
+    {
+     "text": "« Ça va ? » demande Sophie.",
+     "translation": "“Are you OK?” asks Sophie."
+    },
+    {
+     "text": "« Non », répond l’homme. « Je cherche quelqu’un de gentil pour mon entreprise, mais tout le monde est ennuyeux. »",
+     "translation": "“No,” the man answers. “I'm looking for someone nice for my company, but everyone is boring.”"
+    },
+    {
+     "text": "Sophie sourit et raconte une histoire drôle. L’homme rit.",
+     "translation": "Sophie smiles and tells a funny story. The man laughs."
+    },
+    {
+     "text": "À neuf heures, Sophie entre dans le bureau du patron.",
+     "translation": "At nine o'clock, Sophie walks into the boss's office."
+    },
+    {
+     "text": "C’est l’homme du train !",
+     "translation": "It's the man from the train!"
+    },
+    {
+     "text": "« Pas besoin d’entretien », dit-il. « Vous commencez lundi. »",
+     "translation": "“No need for an interview,” he says. “You start on Monday.”"
+    }
+   ],
+   "words": {
+    "sophie": "Sophie (a name)",
+    "heures": "o'clock, hours",
+    "cet": "this",
+    "envie": "desire (avoir envie de = to want)",
+    "emploi": "job",
+    "entretien": "interview",
+    "inquiète": "worried",
+    "jusqu'": "up to, as far as",
+    "ça": "it, that (ça va ? = are you OK?)",
+    "va": "goes (ça va ? = are you OK?)",
+    "quelqu'": "some (quelqu'un = someone)",
+    "un": "a, one",
+    "monde": "world (tout le monde = everyone)",
+    "tout": "all (tout le monde = everyone)",
+    "histoire": "story",
+    "du": "of the, from the",
+    "bureau": "office",
+    "pas": "no, not",
+    "besoin": "need",
+    "homme": "man",
+    "cherche": "am looking for",
+    "demande": "asks",
+    "répond": "answers",
+    "raconte": "tells",
+    "rit": "laughs",
+    "sourit": "smiles",
+    "court": "runs",
+    "mange": "is eating",
+    "entre": "goes in",
+    "commencez": "start"
+   }
+  },
+  {
+   "id": "fr-s7",
+   "after": 700,
+   "title": "Heureux et triste",
+   "titleTranslation": "Happy and sad",
+   "source": {
+    "author": "Madhav Chavan",
+    "translator": "Nadine Verdier, Translators without Borders",
+    "url": "https://github.com/global-asp/asp-source/blob/master/fr/0265_raconte-moi-maintenant-heureux-et-triste.md",
+    "license": "CC BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Title shortened and one pronoun corrected. The English was added. The pictures are not included."
+   },
+   "lines": [
+    {
+     "text": "Pourquoi le bébé pleure-t-il ?",
+     "translation": "Why is the baby crying?"
+    },
+    {
+     "text": "Je pense qu’il a faim.",
+     "translation": "I think he's hungry."
+    },
+    {
+     "text": "Pourquoi le garçon est-il triste ?",
+     "translation": "Why is the boy sad?"
+    },
+    {
+     "text": "Je pense que son père lui manque.",
+     "translation": "I think he misses his father."
+    },
+    {
+     "text": "Pourquoi la fille est-elle heureuse ?",
+     "translation": "Why is the girl happy?"
+    },
+    {
+     "text": "Elle a une nouvelle robe.",
+     "translation": "She has a new dress."
+    },
+    {
+     "text": "Pourquoi le vieil homme rit-il ?",
+     "translation": "Why is the old man laughing?"
+    },
+    {
+     "text": "Il a lu une bonne blague.",
+     "translation": "He read a good joke."
+    },
+    {
+     "text": "Pourquoi la dame sourit-elle ?",
+     "translation": "Why is the lady smiling?"
+    },
+    {
+     "text": "Ses enfants lisent tranquillement.",
+     "translation": "Her children are reading quietly."
+    },
+    {
+     "text": "Que ressent cette dame ?",
+     "translation": "What is this lady feeling?"
+    },
+    {
+     "text": "Je pense qu’elle est timide.",
+     "translation": "I think she's shy."
+    }
+   ],
+   "words": {
+    "pleure": "cries",
+    "pense": "think",
+    "a": "has (il a faim = he is hungry)",
+    "faim": "hunger (avoir faim = to be hungry)",
+    "lui": "to him",
+    "manque": "is missing (il lui manque = he misses him)",
+    "heureuse": "happy",
+    "nouvelle": "new",
+    "vieil": "old",
+    "homme": "man",
+    "rit": "laughs",
+    "lu": "read",
+    "bonne": "good",
+    "blague": "joke",
+    "dame": "lady",
+    "sourit": "smiles",
+    "enfants": "children",
+    "lisent": "read",
+    "tranquillement": "quietly",
+    "ressent": "feels",
+    "cette": "this",
+    "que": "that, what",
+    "fille": "the girl"
+   }
+  }
+ ]
+}

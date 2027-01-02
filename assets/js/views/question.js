@@ -1,7 +1,7 @@
 import * as quiz from '../quiz.js';
 import * as store from '../store.js';
 import {
-  el, target, button, announce, posLabel, sentenceBlock, trapCallout, verbTable, display, playButton,
+  el, target, button, announce, posLabel, sentenceBlock, trapCallout, verbTable, display, playButtons, autoplay,
   actions, gapSlot,
 } from './dom.js';
 
@@ -109,6 +109,7 @@ export function questionView(pack, question, onAnswer) {
   return {
     hero: [
       meaning ? display(pack, card.word) : display(null, card.translation),
+      meaning ? playButtons(pack, card.word) : null,
       el('p', {}, meaning ? 'What does it mean?' : `Which is the ${pack.name} word?`),
     ],
     body: optionsView(options.map((o) => ({
@@ -147,6 +148,7 @@ export function flagButton(card) {
 
 export function feedbackView(pack, card, result, nextLabel, onNext) {
   const { hook } = store.langProgress(pack.id).cards[card.id] || {};
+  autoplay(pack, card.word);
   return verdictView({
     result,
     spoken: `${card.word}, ${card.translation}`,
@@ -154,7 +156,7 @@ export function feedbackView(pack, card, result, nextLabel, onNext) {
       el('div', {},
         target(pack, 'p', card.stressed || card.word, { class: 'answer' }),
         el('p', {}, [card.romanization, card.translation].filter(Boolean).join(', ')),
-        playButton(pack, card.word, 'Play word')),
+        playButtons(pack, card.word)),
       sentenceBlock(pack, card),
       hook ? el('p', {}, el('strong', {}, 'Your hook: '), hook) : null,
       trapCallout(card),

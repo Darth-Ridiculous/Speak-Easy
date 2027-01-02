@@ -3,10 +3,11 @@ import * as store from '../store.js';
 import { loadPacks } from '../packs.js';
 import * as srs from '../srs.js';
 import * as quiz from '../quiz.js';
+import { stopSpeaking } from '../speech.js';
 import { todayStr } from '../util.js';
 import {
   el, target, button, heading, announce, posLabel, sentenceBlock, trapCallout, verbTable,
-  hero, statement, actions, row, wordHero,
+  hero, statement, actions, row, wordHero, autoplay,
 } from './dom.js';
 import { questionView, feedbackView, flagButton } from './question.js';
 import { backupReminder } from './backup.js';
@@ -14,6 +15,7 @@ import {
   leavePractice, practiceRows,
   verbsView, alphabetView, topicsView, trickyView, progressView,
 } from './practice.js';
+import { storiesView, storyView } from './stories.js';
 import { settingsView } from './settings.js';
 
 let packs = [];
@@ -27,11 +29,14 @@ let placement = null; // { langId, band, cards, position, correct }
 
 const PRACTICE_VIEWS = {
   verbs: verbsView, alphabet: alphabetView, topics: topicsView, tricky: trickyView, progress: progressView,
+  stories: storiesView, story: storyView,
 };
 
 const packById = (id) => packs.find((p) => p.id === id);
 const activePack = () => packById(store.getState().settings.active);
-const routeName = () => location.hash.replace(/^#\//, '') || 'home';
+// Routes look like #/name or #/name/id.
+const routeParts = () => location.hash.replace(/^#\//, '').split('/');
+const routeName = () => routeParts()[0] || 'home';
 
 /* ---------- Shell ---------- */
 
@@ -100,6 +105,7 @@ export function render() {
   if (name !== 'review') review = null;
   if (name !== 'placement') placement = null;
   leavePractice(name);
+  stopSpeaking();
 
   if (loadError || packs.length === 0) {
     nav.hidden = true;
@@ -154,7 +160,7 @@ export function render() {
     }
     show(view);
   } else if (Object.hasOwn(PRACTICE_VIEWS, name)) {
-    const view = PRACTICE_VIEWS[name](context(pack));
+    const view = PRACTICE_VIEWS[name]({ ...context(pack), id: routeParts()[1] });
     if (!view) {
       redirect('home');
       return;
@@ -440,6 +446,7 @@ function learnView(pack) {
   }, { class: 'primary' });
 
   const remaining = store.newRemaining(pack.id);
+  autoplay(pack, card.word);
   return [
     wordHero(pack, card, remaining === 1 ? 'Last new word today' : `New word, ${remaining} left today`),
     el('article', { class: 'stack' },

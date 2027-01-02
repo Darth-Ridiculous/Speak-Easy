@@ -5,8 +5,9 @@ import * as srs from '../srs.js';
 import * as quiz from '../quiz.js';
 import { todayStr } from '../util.js';
 import {
-  el, target, button, heading, playButton, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
+  el, target, button, heading, playButtons, autoplay, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
 } from './dom.js';
+import { storiesValue } from './stories.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
 const TYPE_VERBS_FROM_BOX = 3;
@@ -73,12 +74,14 @@ export function verbsView(ctx) {
   const gap = gapSlot();
   const finish = (result) => {
     gap.fill(form);
+    autoplay(pack, form);
     gradeEntry(progress.verbs, card.id, result.correct);
     if (result.correct) session.correct += 1;
     holder.append(verdictView({
       result,
       spoken: `${pack.persons[person]}, ${form}`,
       body: [
+        playButtons(pack, form, 'verb form'),
         verbTable(pack, card),
       ],
       nextLabel: last ? 'See summary' : 'Next',
@@ -124,7 +127,7 @@ function letterDetails(pack, letter) {
       ? el('div', {},
         target(pack, 'p', example.stressed || example.word, { class: 'lead' }),
         el('p', { class: 'muted' }, `${example.romanization}, ${example.translation}`),
-        playButton(pack, example.word, 'Play word'))
+        playButtons(pack, example.word))
       : null,
   ];
 }
@@ -355,6 +358,7 @@ export function practiceRows(ctx) {
   }
   if (verbCount > 0) rows.push(row('Verb forms', `${verbCount} ${verbCount === 1 ? 'verb' : 'verbs'}`, open('verbs')));
   if (tricky > 0) rows.push(row('Tricky words', String(tricky), open('tricky')));
+  if (pack.stories.length > 0) rows.push(row('Stories', storiesValue(pack, progress), open('stories')));
   if (pack.topics.length > 0) rows.push(row('Topic', topic ? topic.name : 'Usual order', open('topics')));
   return rows;
 }
