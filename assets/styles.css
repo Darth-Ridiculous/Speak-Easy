@@ -722,6 +722,20 @@ button.mic.is-live {
   display: none;
 }
 
+.options.replies button {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.script {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .halves {
   display: grid;
   grid-template-columns: 1fr 1fr;

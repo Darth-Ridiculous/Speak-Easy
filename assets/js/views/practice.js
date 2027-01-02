@@ -8,7 +8,8 @@ import {
   el, target, button, heading, playButtons, autoplay, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
   inlineEdit, announce,
 } from './dom.js';
-import { SPEAK_SESSION, testSession } from '../spoken.js';
+import { SPEAK_SESSION, listenSession, testSession } from '../spoken.js';
+import { talksValue } from './talk.js';
 import { storiesValue } from './stories.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
@@ -321,9 +322,12 @@ function table(caption, rows) {
       el('th', { scope: 'row' }, label), el('td', {}, String(value)))))));
 }
 
+const shortDate = (date) => new Date(`${date}T12:00`)
+  .toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
 export function progressView(ctx) {
   const { pack } = ctx;
-  const { cards, tests } = store.langProgress(pack.id);
+  const { cards, tests, listening } = store.langProgress(pack.id);
   const learned = srs.learnedCards(pack, cards);
   const { right, wrong } = store.reviewTotals(pack.id, RETENTION_DAYS);
   const asked = right + wrong;
@@ -341,9 +345,11 @@ export function progressView(ctx) {
       ['Not started', pack.cards.length - learned.length],
     ]),
     tests.length ? table('Recent skill tests', tests.slice(-5).reverse().map((t) => [
-      new Date(`${t.date}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      shortDate(t.date),
       `${t.spoken + t.written} of ${t.spokenOf + t.writtenOf}`,
     ])) : null,
+    listening.length ? table('Recent listening tests', listening.slice(-5).reverse()
+      .map((t) => [shortDate(t.date), `${t.right} of ${t.of}`])) : null,
     table('Reviews in the next 7 days', srs.forecast(pack, cards, todayStr(), FORECAST_DAYS)
       .map((day, i) => [dayName(day.date, i), day.count])),
   ];
@@ -372,6 +378,12 @@ export function practiceRows(ctx) {
     rows.push(row('Skill test', last
       ? `${last.spoken + last.written} of ${last.spokenOf + last.writtenOf} last time` : `${questions} sentences`, open('test')));
   }
+  const sentences = listenSession(pack, progress.cards, false).length;
+  const heard = progress.listening.at(-1);
+  if (sentences > 0) {
+    rows.push(row('Listening test', heard ? `${heard.right} of ${heard.of} last time` : `${sentences} sentences`, open('listen')));
+  }
+  if (pack.conversations.length > 0) rows.push(row('Conversations', talksValue(pack), open('talks')));
   if (verbCount > 0) rows.push(row('Verb forms', `${verbCount} ${verbCount === 1 ? 'verb' : 'verbs'}`, open('verbs')));
   if (tricky > 0) rows.push(row('Tricky words', String(tricky), open('tricky')));
   if (pack.stories.length > 0) rows.push(row('Stories', storiesValue(pack, progress), open('stories')));

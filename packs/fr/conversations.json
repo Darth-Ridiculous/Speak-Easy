@@ -1,0 +1,229 @@
+{
+ "again": {
+  "text": "Pardon, je ne comprends pas. Vous pouvez répéter ?",
+  "translation": "Sorry, I don't understand. Can you repeat that?"
+ },
+ "conversations": [
+  {
+   "id": "fr-t1",
+   "after": 50,
+   "title": "À la boulangerie",
+   "titleTranslation": "At the bakery",
+   "partner": "Baker",
+   "setting": "You stop at a bakery in the morning.",
+   "turns": [
+    {
+     "text": "Bonjour !",
+     "translation": "Hello!",
+     "goal": "Greet the baker.",
+     "replies": [
+      {
+       "text": "Bonjour, madame.",
+       "translation": "Hello, ma'am.",
+       "keys": [
+        "bonjour",
+        "salut",
+        "bonsoir"
+       ],
+       "answer": "",
+       "answerTranslation": ""
+      }
+     ]
+    },
+    {
+     "text": "Que désirez-vous ?",
+     "translation": "What would you like?",
+     "goal": "Order a baguette, two croissants or some bread.",
+     "replies": [
+      {
+       "text": "Je voudrais une baguette, s'il vous plaît.",
+       "translation": "I'd like a baguette, please.",
+       "keys": [
+        "baguette",
+        "baguettes"
+       ],
+       "answer": "Une baguette, très bien.",
+       "answerTranslation": "A baguette, very good."
+      },
+      {
+       "text": "Deux croissants, s'il vous plaît.",
+       "translation": "Two croissants, please.",
+       "keys": [
+        "croissant",
+        "croissants"
+       ],
+       "answer": "Des croissants, très bien.",
+       "answerTranslation": "Croissants, very good."
+      },
+      {
+       "text": "Je voudrais du pain.",
+       "translation": "I'd like some bread.",
+       "keys": [
+        "pain"
+       ],
+       "answer": "Du pain, très bien.",
+       "answerTranslation": "Some bread, very good."
+      }
+     ]
+    },
+    {
+     "text": "Vous voulez autre chose ?",
+     "translation": "Would you like anything else?",
+     "goal": "Add a coffee or a cake, or say that is all.",
+     "replies": [
+      {
+       "text": "Oui, un café, s'il vous plaît.",
+       "translation": "Yes, a coffee, please.",
+       "keys": [
+        "café"
+       ],
+       "answer": "Un café, d'accord.",
+       "answerTranslation": "A coffee, all right."
+      },
+      {
+       "text": "Oui, un petit gâteau.",
+       "translation": "Yes, a small cake.",
+       "keys": [
+        "gâteau",
+        "gâteaux"
+       ],
+       "answer": "Un gâteau, d'accord.",
+       "answerTranslation": "A cake, all right."
+      },
+      {
+       "text": "Non merci, c'est tout.",
+       "translation": "No thank you, that's all.",
+       "keys": [
+        "non",
+        "c'est tout"
+       ],
+       "answer": "Très bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "C'est pour ici ou à emporter ?",
+     "translation": "Is it for here or to take away?",
+     "goal": "Say whether you are staying or taking it away.",
+     "replies": [
+      {
+       "text": "C'est pour ici.",
+       "translation": "It's for here.",
+       "keys": [
+        "ici",
+        "sur place"
+       ],
+       "answer": "Il y a une table près de la fenêtre.",
+       "answerTranslation": "There is a table near the window."
+      },
+      {
+       "text": "À emporter, s'il vous plaît.",
+       "translation": "To take away, please.",
+       "keys": [
+        "emporter"
+       ],
+       "answer": "Je vous donne un sac.",
+       "answerTranslation": "I'll give you a bag."
+      }
+     ]
+    },
+    {
+     "text": "Ça fait six euros.",
+     "translation": "That's six euros.",
+     "goal": "Say you are paying by card or in cash, or ask how much again.",
+     "replies": [
+      {
+       "text": "Pardon, c'est combien ?",
+       "translation": "Sorry, how much is it?",
+       "keys": [
+        "combien",
+        "répéter"
+       ],
+       "answer": "Six euros. Merci bien.",
+       "answerTranslation": "Six euros. Thank you."
+      },
+      {
+       "text": "Je paie par carte.",
+       "translation": "I'm paying by card.",
+       "keys": [
+        "carte"
+       ],
+       "answer": "Par carte, bien sûr.",
+       "answerTranslation": "By card, of course."
+      },
+      {
+       "text": "Je paie en espèces.",
+       "translation": "I'm paying in cash.",
+       "keys": [
+        "espèces",
+        "liquide",
+        "voilà"
+       ],
+       "answer": "Merci bien.",
+       "answerTranslation": "Thank you."
+      }
+     ]
+    },
+    {
+     "text": "Vous êtes en vacances ?",
+     "translation": "Are you on vacation?",
+     "goal": "Say you are on vacation, that you live here, or that you are learning French.",
+     "replies": [
+      {
+       "text": "J'apprends le français.",
+       "translation": "I'm learning French.",
+       "keys": [
+        "apprends",
+        "français"
+       ],
+       "answer": "Vous parlez déjà bien !",
+       "answerTranslation": "You already speak well!"
+      },
+      {
+       "text": "Non, j'habite ici.",
+       "translation": "No, I live here.",
+       "keys": [
+        "non",
+        "habite",
+        "travaille"
+       ],
+       "answer": "Alors, à bientôt !",
+       "answerTranslation": "See you soon, then!"
+      },
+      {
+       "text": "Oui, je suis en vacances.",
+       "translation": "Yes, I'm on vacation.",
+       "keys": [
+        "oui",
+        "vacances"
+       ],
+       "answer": "La ville est très belle.",
+       "answerTranslation": "The city is very beautiful."
+      }
+     ]
+    },
+    {
+     "text": "Merci et bonne journée !",
+     "translation": "Thank you and have a good day!",
+     "goal": "Thank the baker and say goodbye.",
+     "replies": [
+      {
+       "text": "Merci, au revoir !",
+       "translation": "Thank you, goodbye!",
+       "keys": [
+        "merci",
+        "au revoir",
+        "bonne journée",
+        "à bientôt",
+        "vous aussi"
+       ],
+       "answer": "Au revoir !",
+       "answerTranslation": "Goodbye!"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

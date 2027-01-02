@@ -1,0 +1,270 @@
+{
+ "again": {
+  "text": "Perdón, no entiendo. ¿Puede repetir?",
+  "translation": "Sorry, I don't understand. Can you repeat that?"
+ },
+ "conversations": [
+  {
+   "id": "es-t1",
+   "after": 50,
+   "title": "En el restaurante",
+   "titleTranslation": "At the restaurant",
+   "partner": "Waiter",
+   "setting": "You walk into a small restaurant for dinner.",
+   "turns": [
+    {
+     "text": "Buenas noches. ¿Cuántas personas son?",
+     "translation": "Good evening. How many of you are there?",
+     "goal": "Say how many of you there are, from one to four.",
+     "replies": [
+      {
+       "text": "Una persona, por favor.",
+       "translation": "One person, please.",
+       "keys": [
+        "una",
+        "uno",
+        "1",
+        "solo yo"
+       ],
+       "answer": "Una persona. Muy bien.",
+       "answerTranslation": "One person. Very good."
+      },
+      {
+       "text": "Somos dos.",
+       "translation": "There are two of us.",
+       "keys": [
+        "dos",
+        "2"
+       ],
+       "answer": "Para dos. Muy bien.",
+       "answerTranslation": "For two. Very good."
+      },
+      {
+       "text": "Somos tres.",
+       "translation": "There are three of us.",
+       "keys": [
+        "tres",
+        "3"
+       ],
+       "answer": "Para tres. Muy bien.",
+       "answerTranslation": "For three. Very good."
+      },
+      {
+       "text": "Somos cuatro.",
+       "translation": "There are four of us.",
+       "keys": [
+        "cuatro",
+        "4"
+       ],
+       "answer": "Para cuatro. Muy bien.",
+       "answerTranslation": "For four. Very good."
+      }
+     ]
+    },
+    {
+     "text": "¿Qué quiere tomar?",
+     "translation": "What would you like to drink?",
+     "goal": "Order water, juice or coffee.",
+     "replies": [
+      {
+       "text": "Quiero agua, por favor.",
+       "translation": "I'd like water, please.",
+       "keys": [
+        "agua"
+       ],
+       "answer": "Agua. Perfecto.",
+       "answerTranslation": "Water. Perfect."
+      },
+      {
+       "text": "Para mí, un jugo de manzana.",
+       "translation": "For me, an apple juice.",
+       "keys": [
+        "jugo"
+       ],
+       "answer": "Un jugo. Perfecto.",
+       "answerTranslation": "A juice. Perfect."
+      },
+      {
+       "text": "Un café con leche, por favor.",
+       "translation": "A coffee with milk, please.",
+       "keys": [
+        "café"
+       ],
+       "answer": "Un café. Perfecto.",
+       "answerTranslation": "A coffee. Perfect."
+      }
+     ]
+    },
+    {
+     "text": "Hoy tenemos pollo, carne y pescado. ¿Qué quiere comer?",
+     "translation": "Today we have chicken, beef and fish. What would you like to eat?",
+     "goal": "Choose a dish, or say you do not eat meat.",
+     "replies": [
+      {
+       "text": "No como carne.",
+       "translation": "I don't eat meat.",
+       "keys": [
+        "no como",
+        "no quiero",
+        "vegetariano",
+        "vegetariana"
+       ],
+       "answer": "Entonces le traigo arroz con verduras.",
+       "answerTranslation": "Then I'll bring you rice with vegetables."
+      },
+      {
+       "text": "El pollo, por favor.",
+       "translation": "The chicken, please.",
+       "keys": [
+        "pollo"
+       ],
+       "answer": "El pollo está muy rico.",
+       "answerTranslation": "The chicken is very good."
+      },
+      {
+       "text": "Quiero la carne.",
+       "translation": "I'd like the beef.",
+       "keys": [
+        "carne"
+       ],
+       "answer": "La carne está muy rica.",
+       "answerTranslation": "The beef is very good."
+      },
+      {
+       "text": "Para mí, el pescado.",
+       "translation": "For me, the fish.",
+       "keys": [
+        "pescado"
+       ],
+       "answer": "El pescado está muy rico.",
+       "answerTranslation": "The fish is very good."
+      }
+     ]
+    },
+    {
+     "text": "¿Quiere pan con la comida?",
+     "translation": "Would you like bread with your food?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "No, gracias.",
+       "translation": "No, thank you.",
+       "keys": [
+        "no",
+        "sin pan"
+       ],
+       "answer": "Muy bien, sin pan.",
+       "answerTranslation": "Very good, no bread."
+      },
+      {
+       "text": "Sí, por favor.",
+       "translation": "Yes, please.",
+       "keys": [
+        "sí",
+        "claro",
+        "por favor",
+        "quiero"
+       ],
+       "answer": "Ahora le traigo el pan.",
+       "answerTranslation": "I'll bring you the bread now."
+      }
+     ]
+    },
+    {
+     "text": "Aquí está su comida. ¿Todo está bien?",
+     "translation": "Here is your food. Is everything all right?",
+     "goal": "Say it is good, say it is cold, or ask for more water.",
+     "replies": [
+      {
+       "text": "Perdón, la comida está fría.",
+       "translation": "Sorry, the food is cold.",
+       "keys": [
+        "fría",
+        "frío",
+        "no está",
+        "mala",
+        "malo"
+       ],
+       "answer": "Perdón. Ahora le traigo otra.",
+       "answerTranslation": "Sorry. I'll bring you another one now."
+      },
+      {
+       "text": "Necesito más agua, por favor.",
+       "translation": "I need more water, please.",
+       "keys": [
+        "agua"
+       ],
+       "answer": "Claro, ahora le traigo agua.",
+       "answerTranslation": "Of course, I'll bring you water now."
+      },
+      {
+       "text": "Sí, todo está muy rico.",
+       "translation": "Yes, everything is very good.",
+       "keys": [
+        "sí",
+        "rico",
+        "rica",
+        "bien",
+        "bueno",
+        "buena",
+        "delicioso",
+        "deliciosa",
+        "perfecto"
+       ],
+       "answer": "¡Qué bueno!",
+       "answerTranslation": "I'm glad!"
+      }
+     ]
+    },
+    {
+     "text": "¿Quiere algo más?",
+     "translation": "Would you like anything else?",
+     "goal": "Ask for the bill, or for some fruit.",
+     "replies": [
+      {
+       "text": "Quiero fruta, por favor.",
+       "translation": "I'd like some fruit, please.",
+       "keys": [
+        "fruta"
+       ],
+       "answer": "Aquí tiene la fruta, y también la cuenta.",
+       "answerTranslation": "Here is the fruit, and the bill too."
+      },
+      {
+       "text": "La cuenta, por favor.",
+       "translation": "The bill, please.",
+       "keys": [
+        "cuenta",
+        "nada más",
+        "no"
+       ],
+       "answer": "Aquí tiene la cuenta.",
+       "answerTranslation": "Here is the bill."
+      }
+     ]
+    },
+    {
+     "text": "Muchas gracias. ¡Hasta luego!",
+     "translation": "Thank you very much. See you later!",
+     "goal": "Thank the waiter and say goodbye.",
+     "replies": [
+      {
+       "text": "Gracias, adiós.",
+       "translation": "Thank you, goodbye.",
+       "keys": [
+        "gracias",
+        "adiós",
+        "hasta",
+        "buenas noches",
+        "chao",
+        "chau"
+       ],
+       "answer": "¡Adiós! Que le vaya bien.",
+       "answerTranslation": "Goodbye! Take care."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

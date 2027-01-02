@@ -1,0 +1,259 @@
+{
+ "again": {
+  "text": "Извините, я не понимаю. Повторите, пожалуйста.",
+  "translation": "Sorry, I don't understand. Please repeat that."
+ },
+ "conversations": [
+  {
+   "id": "ru-t1",
+   "after": 50,
+   "title": "В кафе",
+   "titleTranslation": "At the café",
+   "partner": "Waiter",
+   "setting": "You sit down in a café at lunchtime.",
+   "turns": [
+    {
+     "text": "Здравствуйте! Что вы хотите пить?",
+     "translation": "Hello! What would you like to drink?",
+     "goal": "Order tea, coffee or water.",
+     "replies": [
+      {
+       "text": "Чай, пожалуйста.",
+       "translation": "Tea, please.",
+       "keys": [
+        "чай",
+        "чая",
+        "чаю"
+       ],
+       "answer": "Чай, хорошо.",
+       "answerTranslation": "Tea, all right."
+      },
+      {
+       "text": "Я хочу кофе.",
+       "translation": "I want coffee.",
+       "keys": [
+        "кофе"
+       ],
+       "answer": "Кофе, хорошо.",
+       "answerTranslation": "Coffee, all right."
+      },
+      {
+       "text": "Можно воду?",
+       "translation": "May I have water?",
+       "keys": [
+        "вода",
+        "воду",
+        "воды"
+       ],
+       "answer": "Вода, хорошо.",
+       "answerTranslation": "Water, all right."
+      }
+     ]
+    },
+    {
+     "text": "А что вы хотите есть?",
+     "translation": "And what would you like to eat?",
+     "goal": "Order soup, fish, or bread with cheese.",
+     "replies": [
+      {
+       "text": "Суп, пожалуйста.",
+       "translation": "Soup, please.",
+       "keys": [
+        "суп",
+        "супа"
+       ],
+       "answer": "Суп сегодня очень хороший.",
+       "answerTranslation": "The soup is very good today."
+      },
+      {
+       "text": "Я хочу рыбу.",
+       "translation": "I want fish.",
+       "keys": [
+        "рыба",
+        "рыбу",
+        "рыбы"
+       ],
+       "answer": "Рыба сегодня очень хорошая.",
+       "answerTranslation": "The fish is very good today."
+      },
+      {
+       "text": "Хлеб с сыром, пожалуйста.",
+       "translation": "Bread with cheese, please.",
+       "keys": [
+        "хлеб",
+        "сыр",
+        "сыром"
+       ],
+       "answer": "Хлеб с сыром, хорошо.",
+       "answerTranslation": "Bread with cheese, all right."
+      }
+     ]
+    },
+    {
+     "text": "Вы говорите по-русски?",
+     "translation": "Do you speak Russian?",
+     "goal": "Say a little, say no, or say you are learning.",
+     "replies": [
+      {
+       "text": "Я учу русский язык.",
+       "translation": "I'm learning Russian.",
+       "keys": [
+        "учу",
+        "изучаю"
+       ],
+       "answer": "Это очень хорошо!",
+       "answerTranslation": "That's very good!"
+      },
+      {
+       "text": "Нет, я не понимаю.",
+       "translation": "No, I don't understand.",
+       "keys": [
+        "нет",
+        "не понимаю",
+        "не говорю"
+       ],
+       "answer": "Ничего, я говорю медленно.",
+       "answerTranslation": "That's all right, I speak slowly."
+      },
+      {
+       "text": "Да, немного.",
+       "translation": "Yes, a little.",
+       "keys": [
+        "да",
+        "немного",
+        "чуть-чуть",
+        "говорю"
+       ],
+       "answer": "Вы хорошо говорите!",
+       "answerTranslation": "You speak well!"
+      }
+     ]
+    },
+    {
+     "text": "Вы здесь живёте?",
+     "translation": "Do you live here?",
+     "goal": "Say whether you live or work here.",
+     "replies": [
+      {
+       "text": "Нет, я здесь не живу.",
+       "translation": "No, I don't live here.",
+       "keys": [
+        "нет",
+        "не живу",
+        "турист",
+        "туристка"
+       ],
+       "answer": "Добро пожаловать!",
+       "answerTranslation": "Welcome!"
+      },
+      {
+       "text": "Я здесь работаю.",
+       "translation": "I work here.",
+       "keys": [
+        "работаю"
+       ],
+       "answer": "Понятно.",
+       "answerTranslation": "I see."
+      },
+      {
+       "text": "Да, я живу здесь.",
+       "translation": "Yes, I live here.",
+       "keys": [
+        "да",
+        "живу"
+       ],
+       "answer": "Понятно.",
+       "answerTranslation": "I see."
+      }
+     ]
+    },
+    {
+     "text": "Вот ваша еда. Всё хорошо?",
+     "translation": "Here is your food. Is everything all right?",
+     "goal": "Say all is well, say the food is cold, or ask for more bread.",
+     "replies": [
+      {
+       "text": "Извините, еда холодная.",
+       "translation": "Excuse me, the food is cold.",
+       "keys": [
+        "холодная",
+        "холодный",
+        "холодно",
+        "плохо"
+       ],
+       "answer": "Извините! Одну минуту.",
+       "answerTranslation": "Sorry! One minute."
+      },
+      {
+       "text": "Можно ещё хлеба?",
+       "translation": "May I have more bread?",
+       "keys": [
+        "хлеб",
+        "хлеба"
+       ],
+       "answer": "Конечно. Вот хлеб.",
+       "answerTranslation": "Of course. Here is the bread."
+      },
+      {
+       "text": "Да, всё хорошо, спасибо.",
+       "translation": "Yes, everything is fine, thank you.",
+       "keys": [
+        "да",
+        "хорошо",
+        "вкусно",
+        "спасибо"
+       ],
+       "answer": "Отлично!",
+       "answerTranslation": "Great!"
+      }
+     ]
+    },
+    {
+     "text": "Что-нибудь ещё?",
+     "translation": "Anything else?",
+     "goal": "Ask for the bill, or ask how much it costs.",
+     "replies": [
+      {
+       "text": "Сколько это стоит?",
+       "translation": "How much does it cost?",
+       "keys": [
+        "сколько",
+        "стоит"
+       ],
+       "answer": "Пятьсот рублей. Вот счёт.",
+       "answerTranslation": "Five hundred rubles. Here is the bill."
+      },
+      {
+       "text": "Счёт, пожалуйста.",
+       "translation": "The bill, please.",
+       "keys": [
+        "счёт",
+        "нет"
+       ],
+       "answer": "Вот счёт.",
+       "answerTranslation": "Here is the bill."
+      }
+     ]
+    },
+    {
+     "text": "Спасибо! До свидания!",
+     "translation": "Thank you! Goodbye!",
+     "goal": "Say goodbye.",
+     "replies": [
+      {
+       "text": "Спасибо, до свидания!",
+       "translation": "Thank you, goodbye!",
+       "keys": [
+        "до свидания",
+        "спасибо",
+        "пока"
+       ],
+       "answer": "Всего хорошего!",
+       "answerTranslation": "All the best!"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

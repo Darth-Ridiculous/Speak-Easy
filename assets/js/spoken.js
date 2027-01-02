@@ -17,7 +17,7 @@ const NUMBERS = Object.fromEntries([
 ]);
 
 /** Letters only: capitals, accents, punctuation and hyphens are spelling, not speech. */
-const words = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+export const words = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   .replaceAll('œ', 'oe').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const plain = (text) => words(text).join('');
 
@@ -81,12 +81,38 @@ export function judgeTranslation(text, sentence, lang) {
   return previous.at(-1) / Math.max(said.length, wanted.length) >= WRITTEN_CLOSE ? 'close' : 'wrong';
 }
 
+const RANK = ['wrong', 'close', 'right'];
+
+/** The best verdict against every sentence in the pack with the same English as this card's. */
+export function bestVerdict(pack, card, judge) {
+  return pack.cards.filter((c) => c.sentence && c.sentenceTranslation === card.sentenceTranslation)
+    .map((c) => judge(c.sentence))
+    .reduce((best, verdict) => (RANK.indexOf(verdict) > RANK.indexOf(best) ? verdict : best));
+}
+
 /** Sentences of learned words, alternately said and written. Empty until there are enough. */
 export function testSession(pack, entries, writing) {
   const ready = pack.cards.filter((c) => Object.hasOwn(entries, c.id) && c.sentence && c.sentenceTranslation);
   if (ready.length < TEST_MIN_WORDS) return [];
   return shuffle(ready).slice(0, TEST_SESSION)
     .map((card, i) => ({ card, kind: writing && i % 2 === 1 ? 'write' : 'translate' }));
+}
+
+/** The sentence itself and three others of about its length, so length gives nothing away. */
+function meaningOptions(card, ready) {
+  const gap = (c) => Math.abs(c.sentenceTranslation.length - card.sentenceTranslation.length);
+  const seen = new Set([card.sentenceTranslation]);
+  const others = ready.filter((c) => !seen.has(c.sentenceTranslation) && seen.add(c.sentenceTranslation))
+    .sort((a, b) => gap(a) - gap(b)).slice(0, 8);
+  return shuffle([card, ...shuffle(others).slice(0, 3)]);
+}
+
+/** Sentences to hear: pick the meaning or, every other time if writing is on, write it down. */
+export function listenSession(pack, entries, writing) {
+  const ready = pack.cards.filter((c) => Object.hasOwn(entries, c.id) && c.sentence && c.sentenceTranslation);
+  if (ready.length < TEST_MIN_WORDS) return [];
+  return shuffle(ready).slice(0, TEST_SESSION)
+    .map((card, i) => ({ card, options: writing && i % 2 === 1 ? null : meaningOptions(card, ready) }));
 }
 
 /** New words are repeated, then their sentences; familiar words are said from the English. */

@@ -9,6 +9,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Alphabet lessons: letters, accents and letter pairs, with their names and sounds
 - Speaking practice: the browser's speech service says what it heard, or learners record themselves and compare
 - Skill test: say or write English sentences in the language
+- Listening test, and conversations with a scripted partner who understands several replies
 - Daily reminder through the phone's calendar, with an optional word of the day
 - Topics, tricky words with your own memory hooks, and progress figures
 - Short stories that open as the word count grows, with a meaning for every word
@@ -67,6 +68,7 @@ Optional files, named in `pack.json`:
 | `topics` | `topics.json` | `topics`: `id`, `name`, `cards` |
 | `script` | `alphabet.json` | `name`, `groups` and `letters` for the alphabet lessons. `"familiar": true` marks a script learners can already read, so words are not held back. `avoid` lists letters that share a sound. |
 | `stories` | `stories.json` | `stories` (`id`, `after` = words learned before it opens, `title`, `titleTranslation`, `lines`, `words` = meanings, optional `source`) and `words`, meanings shared by all of them. Words missing from both are looked up in the cards; the check fails if any word has no meaning. |
+| `conversations` | `conversations.json` | `again` (what a partner says when they do not understand) and `conversations` (`id`, `after`, `title`, `titleTranslation`, `partner`, `setting`, `turns`). Each turn has a line, a `goal` in English and `replies`. A reply is chosen when any of its `keys` is heard; the first match wins, so put "no" before "yes". |
 
 `speechLang` picks the voice (`es-MX`). Set `hasArticles` to `false` for a language without articles.
 

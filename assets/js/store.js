@@ -42,6 +42,8 @@ function emptyProgress() {
     topic: null,
     placementDone: false,
     tests: [], // skill tests, oldest first
+    listening: [], // listening tests, oldest first
+    talks: {}, // conversation id: date finished
     newToday: { date: null, count: 0 },
   };
 }
@@ -97,6 +99,11 @@ function sanitize(raw) {
         written: count(t.written),
         writtenOf: count(t.writtenOf),
       }));
+    clean.listening = (Array.isArray(p.listening) ? p.listening : []).filter((t) => isObject(t) && isDate(t.date))
+      .slice(-TESTS_KEPT).map((t) => ({ date: t.date, right: count(t.right), of: count(t.of) }));
+    for (const [talk, date] of Object.entries(isObject(p.talks) ? p.talks : {})) {
+      if (isDate(date)) clean.talks[talk] = date;
+    }
     for (const [story, date] of Object.entries(isObject(p.stories) ? p.stories : {})) {
       if (isDate(date)) clean.stories[story] = date;
     }
@@ -310,6 +317,19 @@ export function setReminder(time, words) {
 export function declineReminder() {
   state.reminder.declined = true;
   save();
+}
+
+/** Keeps a listening test result: { right, of }. */
+export function saveListening(id, result) {
+  const progress = langProgress(id);
+  progress.listening = [...progress.listening, { date: todayStr(), ...result }].slice(-TESTS_KEPT);
+  recordActivity();
+  save();
+}
+
+/** Call save() afterwards. */
+export function finishTalk(id, talkId) {
+  langProgress(id).talks[talkId] = todayStr();
 }
 
 /** Keeps a skill test result: { spoken, spokenOf, written, writtenOf }. */

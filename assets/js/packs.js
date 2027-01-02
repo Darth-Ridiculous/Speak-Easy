@@ -28,13 +28,14 @@ async function optional(path, packUrl) {
 async function loadPack(entry) {
   const packUrl = new URL(entry.path, document.baseURI);
   const meta = await fetchJson(packUrl);
-  const [decks, cloze, verbs, topics, alphabet, reading] = await Promise.all([
+  const [decks, cloze, verbs, topics, alphabet, reading, talks] = await Promise.all([
     Promise.all(meta.decks.map((path) => fetchJson(new URL(path, packUrl)))),
     optional(meta.cloze, packUrl),
     optional(meta.verbs, packUrl),
     optional(meta.topics, packUrl),
     optional(meta.script, packUrl),
     optional(meta.stories, packUrl),
+    optional(meta.conversations, packUrl),
   ]);
   const cards = decks
     .flatMap((deck) => deck.cards)
@@ -65,6 +66,8 @@ async function loadPack(entry) {
     // True when learners cannot read the script yet, so letters come before words.
     newScript: Boolean(alphabet?.letters?.length) && !alphabet.familiar,
     stories: reading?.stories || [],
+    conversations: talks?.conversations || [],
+    again: talks?.again || null, // what a partner says when they do not understand
     meaningOf: meanings({
       cards, verbs: verbs?.verbs || {}, hasArticles: meta.hasArticles !== false, words: reading?.words,
     }),

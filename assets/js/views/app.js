@@ -15,6 +15,8 @@ import {
 } from './backup.js';
 import { reminderView } from './reminder.js';
 import { leaveTest, testView } from './test.js';
+import { leaveListen, listenView } from './listen.js';
+import { leaveTalk, talkView, talksView } from './talk.js';
 import { installed, protectStorage } from '../platform.js';
 import {
   leavePractice, practiceRows,
@@ -36,6 +38,7 @@ let placement = null; // { langId, band, cards, position, correct }
 const PRACTICE_VIEWS = {
   verbs: verbsView, alphabet: alphabetView, topics: topicsView, tricky: trickyView, progress: progressView,
   stories: storiesView, story: storyView, speak: speakView, test: testView,
+  listen: listenView, talks: talksView, talk: talkView,
 };
 
 const packById = (id) => packs.find((p) => p.id === id);
@@ -83,7 +86,7 @@ function showNotice() {
 
 function show(nodes) {
   const view = document.getElementById('view');
-  view.replaceChildren(...[nodes].flat().filter(Boolean));
+  view.replaceChildren(...[nodes].flat(Infinity).filter(Boolean));
   view.querySelector('h1')?.focus();
   window.scrollTo(0, 0);
 }
@@ -114,6 +117,8 @@ export function render() {
   stopSpeaking();
   leaveSpeaking(name);
   leaveTest(name);
+  leaveListen(name);
+  leaveTalk(name, routeParts()[1]);
 
   if (loadError || packs.length === 0) {
     nav.hidden = true;

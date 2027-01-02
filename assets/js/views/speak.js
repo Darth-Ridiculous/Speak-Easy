@@ -6,7 +6,7 @@ import { canSpeak, speak, stopSpeaking } from '../speech.js';
 import {
   canRecognise, canRecord, finishTake, recognise, record, stopMic,
 } from '../mic.js';
-import { judgeSentence, judgeWord, speakSession } from '../spoken.js';
+import { bestVerdict, judgeSentence, judgeWord, speakSession } from '../spoken.js';
 import {
   el, target, button, hero, heading, statement, display, actions, announce, playButtons, posLabel, micIcon,
 } from './dom.js';
@@ -83,6 +83,27 @@ function summaryView(pack, go, render) {
   ];
 }
 
+/** The round microphone button and its caption. onTap starts a take; idleText names it. */
+export function micControl(onTap, idleText, idleLabel = () => 'Speak') {
+  let live = false;
+  const label = el('p', { class: 'mic-label' });
+  const mic = button(micIcon(), () => (live ? finishTake() : onTap()), { class: 'mic' });
+  const set = (on, name, text) => {
+    live = on;
+    mic.classList.toggle('is-live', on);
+    mic.setAttribute('aria-label', name);
+    label.textContent = text;
+  };
+  const control = {
+    node: el('div', { class: 'mic-area' }, mic, label),
+    idle: () => set(false, idleLabel(), idleText()),
+    live: () => set(true, 'Stop', 'Listening. Tap when you are done.'),
+    starting: () => { label.textContent = 'Starting the microphone.'; },
+  };
+  control.idle();
+  return control;
+}
+
 /**
  * One thing to say. Kinds: 'word' and 'sentence' are repeated; 'recall' and 'translate' are
  * said from the English. In a test the first take that is heard counts. Calls onMove(right).
@@ -110,23 +131,9 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
   };
 
   const result = el('div', { class: 'said' });
-  const label = el('p', { class: 'mic-label' });
-  const mic = button(micIcon(), () => (live ? finishTake() : start()), { class: 'mic' });
+  const mic = micControl(() => start(), () => (mode === 'check' ? 'Tap and say it' : 'Tap to record yourself'),
+    () => (mode === 'check' ? 'Speak' : 'Record'));
   const bar = actions();
-  let live = false;
-
-  const idle = () => {
-    live = false;
-    mic.classList.remove('is-live');
-    mic.setAttribute('aria-label', mode === 'check' ? 'Speak' : 'Record');
-    label.textContent = mode === 'check' ? 'Tap and say it' : 'Tap to record yourself';
-  };
-  const onLive = () => {
-    live = true;
-    mic.classList.add('is-live');
-    mic.setAttribute('aria-label', 'Stop');
-    label.textContent = 'Listening. Tap when you are done.';
-  };
   const setBar = () => {
     if (mode === 'record' && judging) {
       // Nobody else judges a recording, so the learner does.
@@ -145,7 +152,8 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
       announce('Nothing was heard. Try again.');
       return;
     }
-    outcome = sentence ? judgeSentence(heard, card.sentence) : judgeWord(heard, card, pack);
+    if (kind === 'translate') outcome = bestVerdict(pack, card, (wanted) => judgeSentence(heard, wanted));
+    else outcome = sentence ? judgeSentence(heard, card.sentence) : judgeWord(heard, card, pack);
     result.replaceChildren(
       el('h2', { class: outcome === 'right' ? 'is-correct' : 'is-wrong' }, VERDICTS[outcome]),
       el('p', {}, 'Heard: ', target(pack, 'span', heard[0].trim())),
@@ -153,7 +161,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
     announce(`${VERDICTS[outcome]}. Heard: ${heard[0]}`);
     if (outcome === 'right' || test) showAnswer();
     if (test) {
-      micArea.hidden = true;
+      mic.node.hidden = true;
       about.hidden = true;
       if (outcome !== 'right') {
         result.append(
@@ -208,10 +216,10 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
     player?.pause();
     take += 1;
     const current = take;
-    label.textContent = 'Starting the microphone.';
+    mic.starting();
     const checking = mode === 'check';
-    const said = checking ? await recognise(pack.speechLang, onLive) : await record(onLive);
-    if (!said || current !== take || !mic.isConnected) return;
+    const said = checking ? await recognise(pack.speechLang, mic.live) : await record(mic.live);
+    if (!said || current !== take || !mic.node.isConnected) return;
     if (said.blocked) showBlocked(said.blocked);
     else {
       store.recordActivity();
@@ -219,7 +227,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
       if (checking) showCheck(said);
       else showRecording(said);
     }
-    idle();
+    mic.idle();
   };
 
   const note = el('p', { class: 'muted' });
@@ -234,11 +242,9 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
   }, { class: 'quiet', hidden: !(canRecognise && canRecord) });
   switcher.textContent = mode === 'check' ? 'Record and compare instead' : 'Check what I say instead';
 
-  idle();
   explain();
   setBar();
   const usable = mode === 'check' || canRecord;
-  const micArea = el('div', { class: 'mic-area' }, mic, label);
   const about = el('div', {}, note, switcher);
   return [
     hero(
@@ -249,7 +255,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
         : (canSpeak(pack) ? 'Listen first, then say it.' : 'Say it aloud.')),
     ),
     recall ? null : el('p', { class: 'muted' }, sentence ? card.sentenceTranslation : card.translation),
-    usable ? micArea : el('p', {}, BLOCKED_TEXT['audio-capture']),
+    usable ? mic.node : el('p', {}, BLOCKED_TEXT['audio-capture']),
     result,
     recall ? el('div', {}, answer, reveal) : null,
     usable ? about : null,

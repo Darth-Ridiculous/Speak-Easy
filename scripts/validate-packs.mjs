@@ -1,6 +1,7 @@
 // Checks every language pack. Run from the repository root: node scripts/validate-packs.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { matchReply } from '../assets/js/talk.js';
 import { meanings, splitLine } from '../assets/js/stories.js';
 
 const POS = new Set(['noun', 'verb', 'adj', 'adv', 'pron', 'prep', 'conj', 'det', 'num', 'interj', 'phrase']);
@@ -121,7 +122,26 @@ function checkPack(entry) {
     }
     unique(reading.stories, (s) => s.id, `${entry.id} story ids`);
   }
-  console.log(`${entry.id}: ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
+  const talks = load(meta.conversations);
+  if (talks) {
+    if (!isText(talks.again?.text) || !isText(talks.again?.translation)) fail(entry.id, 'conversations need an again line');
+    for (const talk of talks.conversations) {
+      for (const key of ['id', 'title', 'titleTranslation', 'partner', 'setting']) if (!isText(talk[key])) fail(talk.id, `${key} is missing`);
+      if (!Number.isInteger(talk.after) || talk.after < 0 || talk.after > cards.length) fail(talk.id, 'after must be a number of words in this pack');
+      for (const turn of talk.turns) {
+        for (const key of ['text', 'translation', 'goal']) if (!isText(turn[key])) fail(talk.id, `a turn has no ${key}`);
+        if (!turn.replies?.length) fail(talk.id, `no replies to "${turn.text}"`);
+        for (const reply of turn.replies || []) {
+          if (!isText(reply.text) || !isText(reply.translation)) fail(talk.id, 'a reply has no text or translation');
+          if (isText(reply.answer) !== isText(reply.answerTranslation)) fail(talk.id, `"${reply.text}" has half an answer`);
+          // A suggested reply that is taken for another one would get the wrong answer.
+          if (matchReply([reply.text], turn.replies) !== reply) fail(talk.id, `"${reply.text}" is not recognized as itself`);
+        }
+      }
+    }
+    unique(talks.conversations, (t) => t.id, `${entry.id} conversation ids`);
+  }
+  console.log(`${entry.id}: ${talks?.conversations.length || 0} conversations, ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
 }
 
 // Every file the service worker precaches must exist, or offline support fails to install.

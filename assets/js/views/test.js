@@ -1,7 +1,7 @@
 // Skill test: turn English sentences into the language, half aloud and half in writing.
 // It never changes the review schedule, because a sentence can be right in several ways.
 import * as store from '../store.js';
-import { judgeTranslation, testSession } from '../spoken.js';
+import { bestVerdict, judgeTranslation, testSession } from '../spoken.js';
 import { speakStep } from './speak.js';
 import { typedForm } from './question.js';
 import {
@@ -68,7 +68,7 @@ function writeStep(pack, { card }, title, onMove) {
     requestAnimationFrame(() => next.focus({ preventScroll: true }));
   };
   holder.append(typedForm(pack, `Write it in ${pack.name}`,
-    (text) => judgeTranslation(text, card.sentence, pack.id), finish), giveUp);
+    (text) => bestVerdict(pack, card, (sentence) => judgeTranslation(text, sentence, pack.id)), finish), giveUp);
   return [hero(heading(title), display(null, card.sentenceTranslation)), holder];
 }
 
