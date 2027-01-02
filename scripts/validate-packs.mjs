@@ -55,6 +55,8 @@ function checkPack(entry) {
 
   for (const card of cards) {
     for (const key of REQUIRED) if (!isText(card[key])) fail(card.id, `${key} is missing`);
+    // Settings tells by it which language a marked card is in, before that language is loaded.
+    if (!String(card.id).startsWith(`${entry.id}-`)) fail(card.id, `the id must begin with "${entry.id}-"`);
     if (!POS.has(card.pos)) fail(card.id, `unknown part of speech "${card.pos}"`);
     if (card.pos === 'noun' ? !GENDERS.has(card.gender) : card.gender !== null) {
       fail(card.id, `gender ${card.gender} does not fit a ${card.pos}`);

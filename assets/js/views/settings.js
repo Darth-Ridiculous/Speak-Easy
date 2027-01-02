@@ -1,6 +1,7 @@
 import * as store from '../store.js';
 import { counting, setCounting } from '../count.js';
 import { goalOf } from '../goals.js';
+import { isLoaded } from '../languages.js';
 import { canSpeak, speak } from '../speech.js';
 import { canOfferInstall, exportProgress, importControl } from './backup.js';
 import {
@@ -19,13 +20,24 @@ export function settingsView(ctx) {
   return indexView(ctx);
 }
 
-const flaggedCards = (packs) => packs.flatMap((pack) => pack.cards
+const flaggedCards = (packs) => packs.filter(isLoaded).flatMap((pack) => pack.cards
   .filter((card) => store.isFlagged(card.id))
   .map((card) => ({ pack, card })));
 
 const back = (go) => actions(button('Back to Settings', () => go('settings')));
 
-const reportCount = (packs) => store.getState().reports.length + flaggedCards(packs).length;
+/** Ids of cards begin with their language, so flags can be told apart before its words are loaded. */
+const flagsIn = (pack) => Object.keys(store.getState().flags).filter((id) => id.startsWith(`${pack.id}-`)).length;
+
+const reportCount = (packs) => store.getState().reports.length + flaggedCards(packs).length
+  + packs.filter((pack) => !isLoaded(pack)).reduce((sum, pack) => sum + flagsIn(pack), 0);
+
+/** The languages whose words a page of Settings shows. */
+export function settingsNeeds(packs, id) {
+  if (id === 'reports') return packs.filter(flagsIn);
+  if (id === 'quotes') return packs.filter((pack) => pack.id === store.getState().settings.active);
+  return packs.filter((pack) => pack.id === id);
+}
 
 /** What the learner has reported, and cards flagged before reports could be sent. */
 function reportsView({ packs, go, render }) {
@@ -49,10 +61,10 @@ function reportsView({ packs, go, render }) {
     return node;
   };
   return [
-    statement(count, el('p', {}, waiting ? `${waiting} not sent yet. Open the app with internet to send.` : 'Thank you for helping to correct the words.')),
+    statement(count, el('p', {}, waiting ? `${waiting} not sent yet. Open the app with internet to send.` : reports.some((r) => r.kind === 'crash') ? 'Thank you for helping to improve Speak-Easy.' : 'Thank you for helping to correct the words.')),
     el('ul', { class: 'words entries' },
       [...reports].reverse().map((r) => el('li', {},
-        el('strong', { lang: r.lang }, r.text),
+        r.kind === 'crash' ? el('strong', {}, 'A problem with the app') : el('strong', { lang: r.lang }, r.text),
         r.note ? el('span', {}, r.note) : null,
         el('span', { class: 'muted' }, r.sent ? 'Sent' : 'Waiting to send'))),
       flagged.map(({ pack, card }) => el('li', {},
@@ -103,7 +115,7 @@ function quotesView({ packs, go }) {
       el('legend', {}, 'Quotes from'),
       boxes.map(({ many, box }) => el('label', { class: 'check' }, box, many)),
       el('p', { class: 'muted' }, 'Keep at least one.'),
-      packs.filter((pack) => pack.quotes.length).map((pack) => {
+      packs.filter((pack) => pack.quotes?.length).map((pack) => {
         const missing = Object.entries(QUOTE_KINDS).filter(([kind]) => !pack.quotes.some((q) => q.kind === kind));
         return missing.length ? el('p', { class: 'muted' }, `${pack.name} does not have these yet: ${missing.map(([, { many }]) => many).join(', ')}.`) : null;
       })),

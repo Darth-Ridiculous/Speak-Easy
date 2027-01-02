@@ -1,4 +1,4 @@
-// Receives Speak-Easy's mistake reports: one row in this spreadsheet and one email each.
+// Receives Speak-Easy's reports of mistakes and of app failures: one row in this spreadsheet and one email each.
 // Also counts how many phones use the app, one row a day on a "Usage" tab.
 // This runs in Google Apps Script, not in the app. In a new Google Sheet, open
 // Extensions > Apps Script, replace the code with this file, then Deploy > New deployment >
@@ -6,8 +6,9 @@
 // in /exec, goes in REPORT_URL in assets/js/report.js. After changing this file, use
 // Deploy > Manage deployments > edit > Version: New version, which keeps the same address.
 
-var COLUMNS = ['key', 'date', 'lang', 'kind', 'id', 'text', 'translation', 'context', 'note'];
-var LIMITS = [40, 10, 10, 20, 60, 300, 300, 1000, 500];
+// New names go at the end: a sheet that already has rows keeps its columns where they are.
+var COLUMNS = ['key', 'date', 'lang', 'kind', 'id', 'text', 'translation', 'context', 'note', 'version'];
+var LIMITS = [40, 10, 10, 20, 60, 300, 300, 1000, 500, 10];
 var MOST_ROWS = 5000; // a stop, in case someone floods the address
 // The address is public, so each day takes only so much. What is refused waits on the phone.
 var REPORTS_A_DAY = 200;
@@ -45,7 +46,7 @@ function doPost(e) {
     }
     if (rows >= MOST_ROWS) return answer(false);
     if (!allow('reports', REPORTS_A_DAY)) return answer(false);
-    sheet.appendRow(values.map(plain));
+    sheet.appendRow(rowFor(sheet, values.map(plain)));
     mail = allow('emails', EMAILS_A_DAY);
   } finally {
     lock.releaseLock();
@@ -53,6 +54,21 @@ function doPost(e) {
 
   if (mail) email(values);
   return answer(true);
+}
+
+// A sheet made before the version was sent has no column for it. It is added after whatever the
+// sheet already has, so a column the keeper added stays theirs, and found by its heading after.
+function rowFor(sheet, values) {
+  var headings = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  var at = headings.indexOf('version');
+  if (at < 0) {
+    at = Math.max(headings.length, COLUMNS.length - 1);
+    sheet.getRange(1, at + 1).setValue('version');
+  }
+  var row = values.slice(0, COLUMNS.length - 1);
+  while (row.length < at) row.push('');
+  row[at] = values[COLUMNS.length - 1];
+  return row;
 }
 
 // Adds one phone to its day. The day is the phone's own, so one sent late still lands there.
@@ -120,7 +136,7 @@ function email(values) {
     if (MailApp.getRemainingDailyQuota() < 1) return;
     var body = COLUMNS.map(function (name, i) { return name + ': ' + values[i]; }).join('\n');
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
-      'Speak-Easy mistake: ' + values[2] + ' ' + values[3] + ' ' + values[4], body);
+      (values[3] === 'crash' ? 'Speak-Easy problem: ' : 'Speak-Easy mistake: ') + values[2] + ' ' + values[3] + ' ' + values[4], body);
   } catch (error) {
     console.warn(error);
   }

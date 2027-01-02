@@ -1,6 +1,8 @@
 // Views and hash router.
 import * as store from '../store.js';
-import { loadPacks } from '../packs.js';
+import {
+  failed, isLoaded, listLanguages, loadError, openLanguage, packs,
+} from '../languages.js';
 import * as srs from '../srs.js';
 import * as quiz from '../quiz.js';
 import { stopSpeaking } from '../speech.js';
@@ -34,13 +36,15 @@ import {
 import { storiesView, storyView } from './stories.js';
 import { songView, songsView } from './songs.js';
 import { leaveSpeaking, speakView } from './speak.js';
-import { settingsView } from './settings.js';
+import { settingsNeeds, settingsView } from './settings.js';
 import { quoteView } from './quote.js';
+import { showFailure } from './crash.js';
 import { quoteOfDay } from '../quotes.js';
 
-let packs = [];
-let failed = [];
-let loadError = false;
+const QUICK = 150; // ms: words saved on the device are there sooner, so nothing flashes by
+const SLOW = 1000; // ms until an opening that waits for words offers the other languages
+
+let waiting = null; // what the page is waiting for; any other screen ends the wait
 
 // In-progress activities. Each is dropped when the user leaves its view.
 let pop = null; // { langId, cardId }
@@ -70,7 +74,8 @@ const PARENT = {
 };
 
 const packById = (id) => packs.find((p) => p.id === id);
-const activePack = () => packById(store.getState().settings.active);
+const activeEntry = () => packById(store.getState().settings.active); // maybe without its words
+const activePack = () => (isLoaded(activeEntry()) ? activeEntry() : undefined);
 // Routes look like #/name or #/name/id.
 const routeParts = () => location.hash.replace(/^#\//, '').split('/');
 const routeName = () => routeParts()[0] || 'home';
@@ -124,7 +129,7 @@ function showNav(name, pack) {
   close.href = `#/${PARENT[name] || 'home'}`;
   if (!browsing) return;
   const active = PARENT[name] || name;
-  tabs.replaceChildren(...Object.entries(TABS).filter(([route]) => route !== 'songs' || pack.songs.length)
+  tabs.replaceChildren(...Object.entries(TABS).filter(([route]) => route !== 'songs' || !isLoaded(pack) || pack.songs.length)
     .map(([route, label]) => el('a', { href: `#/${route}`, 'aria-current': route === active ? 'page' : null },
       tabIcon(route), el('span', {}, label))));
 }
@@ -150,7 +155,18 @@ const context = (pack) => ({
   pack, go, render, startReview: (queue) => startReview(pack, queue),
 });
 
+/** Shows the screen for the address, or says that it could not. */
 export function render() {
+  try {
+    draw();
+  } catch (error) {
+    waiting = null;
+    showFailure(error);
+  }
+}
+
+function draw() {
+  waiting = null;
   const nav = document.getElementById('nav');
   const tabs = document.getElementById('tabs');
   const { settings } = store.getState();
@@ -191,14 +207,19 @@ export function render() {
   }
 
   // A pack that has been removed from the index should not strand the user.
-  if (!activePack() && !failed.includes(settings.active)) {
+  if (!activeEntry() && !failed.includes(settings.active)) {
     settings.active = (packById(settings.primary) || packs[0]).id;
     store.save();
   }
-  packs.forEach(joinOwn);
+  const absent = missingFor(name);
+  if (absent.length) {
+    waitFor(absent, name, render, QUICK);
+    return;
+  }
+  packs.filter(isLoaded).forEach(joinOwn);
   const pack = activePack();
-  applyAccent(pack);
-  showNav(name, pack);
+  applyAccent(activeEntry());
+  showNav(name, activeEntry());
 
   if (name === 'settings') {
     // Settings must stay reachable to change the primary language.
@@ -254,25 +275,48 @@ export function render() {
 
 /* ---------- Loading ---------- */
 
-async function load() {
-  try {
-    const result = await loadPacks();
-    packs = result.packs;
-    failed = result.failed;
-    packs.forEach(joinOwn);
-    loadError = false;
-  } catch (error) {
-    console.warn(error);
-    loadError = true;
+const NOT_LOADED = 'Words could not be loaded. Check your connection and retry.';
+
+/** Languages whose words this page needs and does not have yet. */
+function missingFor(name) {
+  let needed = packs.filter((pack) => pack === activeEntry());
+  if (name === 'settings') needed = settingsNeeds(packs, routeParts()[1]);
+  if (name === 'install') needed = [];
+  return needed.filter((pack) => !isLoaded(pack));
+}
+
+/** Loads languages, then goes on, or says that they did not load. After `delay` the page says it is loading. */
+async function waitFor(absent, name, next, delay) {
+  const turn = {};
+  waiting = turn;
+  const page = (nodes) => {
+    applyAccent(activeEntry());
+    showNav(name, activeEntry());
+    show(nodes);
+    showNotice();
+  };
+  setTimeout(() => {
+    if (waiting !== turn) return;
+    page(hero(name === 'settings' ? null : switcher(), el('p', {}, 'Loading your words…')));
+    announce('Loading');
+  }, delay);
+  const loaded = await Promise.all(absent.map(openLanguage));
+  if (waiting !== turn) return; // the learner went elsewhere meanwhile
+  waiting = null;
+  if (loaded.every(Boolean)) {
+    next();
+    return;
   }
+  page(missingPackView(absent.filter((_, i) => !loaded[i])));
+  announce(NOT_LOADED);
 }
 
 async function retry(event) {
   event.currentTarget.disabled = true;
   announce('Loading');
-  await load();
+  if (loadError || failed.length) await listLanguages();
   render();
-  if (loadError || failed.length) announce('Words could not be loaded. Check your connection and retry.');
+  if (loadError || failed.length) announce(NOT_LOADED);
 }
 
 function loadErrorView() {
@@ -290,26 +334,38 @@ function failedNotice() {
     button('Retry', retry));
 }
 
-function missingPackView() {
+function missingPackView(absent = []) {
+  const inSettings = routeName() === 'settings';
   return [
-    hero(switcher(), heading('Words did not load', { class: 'display display-m' })),
-    failedNotice(),
+    hero(inSettings ? null : switcher(), heading('Words did not load', { class: 'display display-m' })),
+    absent.length ? el('div', { class: 'note stack' },
+      el('p', {}, `${absent.map((pack) => pack.name).join(' and ')} could not be downloaded. A language needs internet the first time you open it, and works without it after that. Check your connection, then try again.`),
+      button('Retry', retry)) : failedNotice(),
+    inSettings ? actions(button('Back to Settings', () => go('settings'))) : null,
   ];
 }
 
+/** The first screen. The quote of the day comes first, then a pop quiz. */
+function launch() {
+  try {
+    const route = !loadError && store.getState().settings.primary && launchRoute();
+    if (route) redirect(route);
+    else render();
+  } catch (error) {
+    showFailure(error);
+  }
+}
+
 export async function start() {
-  await load();
+  await listLanguages();
+  history.replaceState(null, '', `#/${routeName() === 'pop' ? 'home' : routeName()}`);
 
-  if (store.wordCount() > 0) protectStorage().then(() => { if (routeName() === 'home') render(); });
-
-  // The quote of the day comes first, then a pop quiz.
-  const { settings } = store.getState();
-  let initial = routeName() === 'pop' ? 'home' : routeName();
-  if (!loadError && settings.primary) initial = launchRoute() || initial;
-  history.replaceState(null, '', `#/${initial}`);
+  if (store.wordCount() > 0) protectStorage().then(() => { if (routeName() === 'home' && !waiting) render(); });
 
   window.addEventListener('hashchange', render);
-  render();
+  const absent = store.getState().settings.primary ? missingFor(routeName()) : [];
+  if (absent.length) waitFor(absent, routeName(), launch, SLOW);
+  else launch();
 
   // Phones often resume an app instead of relaunching it.
   let hiddenAt = 0;

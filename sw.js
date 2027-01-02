@@ -1,5 +1,5 @@
 // Bump SHELL_VERSION whenever any app shell file changes (they are served cache-first).
-const SHELL_VERSION = 'v37';
+const SHELL_VERSION = 'v39';
 const SHELL_CACHE = `speakeasy-shell-${SHELL_VERSION}`;
 // Kept across shell updates so downloaded words stay available offline.
 const PACK_CACHE = 'speakeasy-packs-v1';
@@ -18,9 +18,13 @@ const SHELL = [
   './assets/fonts/word-latin.woff2',
   './assets/fonts/word-cyrillic.woff2',
   './assets/js/main.js',
+  './assets/js/version.js',
+  './assets/js/crash.js',
+  './assets/js/views/crash.js',
   './assets/js/util.js',
   './assets/js/store.js',
   './assets/js/packs.js',
+  './assets/js/languages.js',
   './assets/js/srs.js',
   './assets/js/quiz.js',
   './assets/js/speech.js',
@@ -96,16 +100,31 @@ function namedFiles(url, data) {
   return paths.map((path) => new URL(path, url).href);
 }
 
+const isPackList = (url) => url.endsWith('/pack.json');
+
+/** True if the device holds words of this language, not only its pack.json: it was opened before. */
+async function hasWords(packUrl, cache) {
+  const folder = new URL('./', packUrl).href;
+  return (await cache.keys()).some(({ url }) => url !== packUrl && url.startsWith(folder));
+}
+
 /**
  * Downloads a word file and keeps it. A list is kept only after every file it names,
  * so what is saved can always be opened without waiting for the network.
+ *
+ * Languages are downloaded when a learner opens them, so a pack.json has two exceptions:
+ * - With no words saved there is nothing to open yet. It is kept by itself, for its name and colour.
+ * - With words saved but the language not in use, a list that names new files is left for the
+ *   next time the language is opened. Until then the old list and its files stay together.
  */
-async function refresh(url, cache) {
+async function refresh(url, cache, inUse = false) {
   const response = await fetch(url, { cache: 'no-cache' });
   if (!response.ok) return response;
-  if (/\/(index|pack)\.json$/.test(url)) {
+  if (url.endsWith('/packs/index.json') || (isPackList(url) && await hasWords(url, cache))) {
     for (const file of namedFiles(url, await response.clone().json())) {
-      if (!await cache.match(file) && !(await refresh(file, cache)).ok) throw new Error(`Missing: ${file}`);
+      if (await cache.match(file)) continue;
+      if (isPackList(url) && !inUse) return response;
+      if (!(await refresh(file, cache)).ok) throw new Error(`Missing: ${file}`);
     }
   }
   await cache.put(url, response.clone());
@@ -114,11 +133,14 @@ async function refresh(url, cache) {
 
 /** Word files come from the device at once. Newer ones are fetched meanwhile, for the next opening. */
 async function savedFirst(event) {
-  const { url } = event.request;
+  const { url, headers } = event.request;
   const cache = await caches.open(PACK_CACHE);
   const cached = await cache.match(url);
   if (cached) {
-    event.waitUntil(refresh(url, cache).catch(() => {}));
+    const inUse = headers.get('X-Language') === 'open';
+    // Opened for the first time: the page is about to fetch the files this very list names.
+    if (inUse && !await hasWords(url, cache)) return cached;
+    event.waitUntil(refresh(url, cache, inUse).catch(() => {}));
     return cached;
   }
   const response = await fetch(event.request);

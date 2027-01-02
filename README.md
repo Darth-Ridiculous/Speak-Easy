@@ -28,13 +28,15 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - A placement quiz so known words are skipped, and “I already know this” on new words after the basics
 - One language per session; progress is stored on the device
 - An anonymous user count, only for those who say yes when asked: on each day the app is opened it sends the date and whether this phone is new, to the same script as the reports. It holds no name, id or progress, waits when offline, and the answer can be changed in Settings
-- Report a mistake in a word, story, conversation, expression or song, with an optional correction. The report holds the item and the note, no name or account, and waits on the device until it can be sent. Reports go to a Google Apps Script (`scripts/report-inbox.gs`) once its address is set as `REPORT_URL` in `assets/js/report.js`. The script takes a limited number a day, and the page's security policy in `index.html` allows no other outside address
+- Report a mistake in a word, story, conversation, expression or song, with an optional correction. The report holds the item, the note and the app version, no name or account, and waits on the device until it can be sent
+- If the app fails, it says so and offers “Report this problem”. Nothing is sent unless the learner taps it. The report holds the error message, the places in the app's code, the screen, the language, the date and the app version, and none of the learner's words or progress. A screen that could not be shown is replaced by a page with a way Home; a failure that leaves the screen standing shows a small notice that can be dismissed
+- Reports go to a Google Apps Script (`scripts/report-inbox.gs`) once its address is set as `REPORT_URL` in `assets/js/report.js`. The script takes a limited number a day, and the page's security policy in `index.html` allows no other outside address. After the script changes, deploy it again as a new version (the steps are at the top of the file)
 
 ## Running it
 
 Serve the folder over HTTP(S) and open `index.html`. It is hosted with GitHub Pages. `.github/workflows/publish.yml` tests every push and publishes `main` only if everything passes, which needs the repository's Pages source set to **GitHub Actions**.
 
-The app opens from the copy saved on the device and fetches newer words meanwhile, so corrected words show at the next opening. Progress lives in the browser under the site's address: moving the site to another address would leave it behind.
+The app opens from the copy saved on the device and fetches newer words meanwhile, so corrected words show at the next opening. Only the language being learned is loaded. Of the others an opening reads just `pack.json`, for the name and colour; their words are downloaded the first time a learner opens them, which needs internet, and work offline from then on. New words for a language that is saved but not in use wait until it is opened. Progress lives in the browser under the site's address: moving the site to another address would leave it behind.
 
 ## Adding a language
 
@@ -43,7 +45,7 @@ The engine is language-agnostic. A language is a folder under `packs/`:
 ```
 packs/
   index.json          list of packs
-  <id>/pack.json      name, text direction, accent colour, band size, deck list
+  <id>/pack.json      name, text direction, accent colour, band size, deck list; read for every language at each opening, so keep it small
   <id>/deck-NN.json   cards, in teaching order
 ```
 
@@ -69,6 +71,7 @@ A card
 ```
 
 - Card order across the listed decks is the teaching order; the placement quiz works in bands of `bandSize` cards.
+- Every card `id` begins with the language's id and a dash, and never changes: progress is saved under it.
 - Nouns carry their article inside `word`. `gender` is `m`, `f`, `n` or `pl` (plural only), and `null` for other parts of speech.
 - `trap` is an optional short warning (a false friend, a gender that differs from a related language).
 - `avoid` is an optional list of card ids that must never appear as wrong answers for this card (near-synonyms). Declaring it on one card of a pair is enough.
@@ -108,7 +111,7 @@ Stories with a `source` come from the [African Storybook](https://www.africansto
 
 `.claude/skills` holds instructions that Claude Code follows for adding a language (`add-language`) and checking one (`check-language`).
 
-After changing any file the service worker precaches, raise `SHELL_VERSION` in `sw.js`. `node scripts/check-version.mjs` fails if that was forgotten.
+After changing any file the service worker precaches, raise `SHELL_VERSION` in `sw.js` and `APP_VERSION` in `assets/js/version.js` to the same number. `node scripts/check-version.mjs` fails if that was forgotten or the two differ.
 
 GitHub runs all of these on each push.
 

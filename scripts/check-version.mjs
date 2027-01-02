@@ -9,6 +9,12 @@ const versionIn = (text) => /const SHELL_VERSION = '(v\d+)'/.exec(text)[1];
 
 const worker = readFileSync('sw.js', 'utf8');
 const version = versionIn(worker);
+// The page's copy, sent with reports, must say the same.
+const inPage = /const APP_VERSION = '(v\d+)'/.exec(readFileSync('assets/js/version.js', 'utf8'))?.[1];
+if (inPage !== version) {
+  console.error(`assets/js/version.js says ${inPage}, sw.js says ${version}. Make them the same.`);
+  process.exit(1);
+}
 if (version !== versionIn(git('show', 'HEAD:sw.js'))) {
   console.log(`${version} is new, not committed yet.`);
   process.exit();

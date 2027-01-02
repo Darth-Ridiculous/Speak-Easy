@@ -1,7 +1,7 @@
 // "Report a mistake": on every kind of content, sent at once, or kept until it can be.
 const suite = require('./setup.js');
 
-suite(async ({ btn, day, five, home, main, nav, ok }) => {
+suite(async ({ ROOT, btn, day, five, fs, home, main, nav, ok }) => {
   const REPORT = /^Report a mistake/;
   const stored = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('speakeasy.v1')).reports || []);
   // What the script would receive. `down` makes it refuse, as when it is unreachable.
@@ -40,6 +40,7 @@ suite(async ({ btn, day, five, home, main, nav, ok }) => {
       const [sent] = box.got;
       ok(box.got.length === 1 && sent.kind === 'word' && sent.lang === 'es' && sent.id.startsWith('es-')
         && sent.text && sent.note === 'should be <b>other</b>' && sent.sent === undefined, 'word report sent ' + JSON.stringify(sent));
+      ok(sent.version === /SHELL_VERSION = '(v\d+)'/.exec(fs.readFileSync(`${ROOT}/sw.js`, 'utf8'))[1], 'with the app version ' + sent.version);
       ok((await stored(p))[0].sent === true && /Report sent/.test(await main(p)), 'and says so');
       await p.screenshot({ path: 's-word.png' });
       await nav(p, '#/settings/reports');
@@ -78,6 +79,16 @@ suite(async ({ btn, day, five, home, main, nav, ok }) => {
       await p.evaluate(() => window.dispatchEvent(new Event('online')));
       await p.waitForTimeout(300);
       ok(box.got.length === 1 && box.got[0].note === 'kept' && (await stored(p))[0].sent === true, 'sent when back online');
+    }),
+    home('flags-elsewhere', { ...five('es', 60), flags: { 'fr-0001': day(0) } }, async (p) => {
+      const asked = [];
+      p.on('request', (r) => asked.push(r.url()));
+      await nav(p, '#/settings');
+      ok(/Your reports\s*1/.test(await main(p)), 'a card marked in a language not loaded is counted');
+      ok(!asked.some((url) => url.includes('/packs/fr/')), 'without loading that language');
+      await nav(p, '#/settings/reports');
+      await btn(p, 'Send report').waitFor();
+      ok(/1 report/.test(await main(p)), 'and listed once its words are loaded');
     }),
     home('flags', { ...five('es', 60), flags: { 'es-0001': day(0) } }, async (p) => {
       const box = await inbox(p);

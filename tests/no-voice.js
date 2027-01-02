@@ -22,9 +22,9 @@ suite(async ({ ids, seed, day, home, nav, main, btn, ok, rec }) => {
     }),
     open('link', 60, async (p) => {
       const href = await p.evaluate(async () => {
-        const { loadPacks } = await import('./assets/js/packs.js');
+        const { listPacks, loadPack } = await import('./assets/js/packs.js');
         const { playButtons } = await import('./assets/js/views/dom.js');
-        const pack = (await loadPacks()).packs.find((k) => k.id === 'ga');
+        const pack = await loadPack((await listPacks()).packs.find((k) => k.id === 'ga'));
         return [playButtons(pack, 'arán')?.href, playButtons(pack, 'go maith')];
       });
       ok(href[0] === 'https://www.teanglann.ie/en/fuaim/ar%C3%A1n', 'one word links to a recording');
@@ -64,9 +64,9 @@ suite(async ({ ids, seed, day, home, nav, main, btn, ok, rec }) => {
       await p.waitForTimeout(100);
       await p.screenshot({ path: 'verbs.png', fullPage: true });
       const right = await p.evaluate(async () => {
-        const { loadPacks } = await import('./assets/js/packs.js');
+        const { listPacks, loadPack } = await import('./assets/js/packs.js');
         const { checkVerb } = await import('./assets/js/quiz.js');
-        const pack = (await loadPacks()).packs.find((k) => k.id === 'ga');
+        const pack = await loadPack((await listPacks()).packs.find((k) => k.id === 'ga'));
         const card = pack.cards.find((c) => c.word === 'tá');
         const form = (text, person) => checkVerb.length && checkVerb(text, pack, card, person).correct;
         return [form('tá mé', 0), form('táim', 0), form('tá muid', 3), form('táimid', 3), form('tá siad', 0)];

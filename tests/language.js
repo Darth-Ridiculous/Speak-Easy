@@ -144,10 +144,11 @@ suite(async ({ ids, seed, day, home, nav, main, btn, hear, ok, errs, fs, ROOT, r
     ),
     open('questions', learner(0), async (p) => {
       const bad = await p.evaluate(async (lang) => {
-        const { loadPacks } = await import('./assets/js/packs.js');
+        const { listPacks, loadPack } = await import('./assets/js/packs.js');
         const q = await import('./assets/js/quiz.js');
         const s = await import('./assets/js/spoken.js');
-        const pack = (await loadPacks()).packs.find((k) => k.id === lang);
+        const entry = (await listPacks()).packs.find((k) => k.id === lang);
+        const pack = entry && await loadPack(entry).catch(() => null);
         if (!pack) return ['the pack does not load'];
         const out = [];
         for (const c of pack.cards) {
