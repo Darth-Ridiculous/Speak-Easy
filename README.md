@@ -98,4 +98,4 @@ Stories with a `source` come from the [African Storybook](https://www.africansto
 
 The app's code is under the [GNU General Public License v3.0](LICENSE).
 
-The monogram in `assets/monogram.webp` is not. It is the personal mark of this repository's owner, all rights reserved, and no license to use it is given. If you share a modified version or reuse the code in another project, remove the monogram or replace it with your own. For any other use, ask the owner first.
+The monogram in `assets/monogram.webp` is not. It is the personal mark of SH, this repository's owner, all rights reserved, and no license to use it is given. If you share a modified version or reuse the code in another project, remove the monogram or replace it with your own. For any other use, ask the owner first.

@@ -165,6 +165,6 @@ function indexView({ packs, go, render }) {
       el('p', { class: 'muted' }, 'Progress is stored only on this device. Export it now and then to keep a backup.'),
       button('Export progress', exportProgress),
       importControl('Import progress from a file', render)),
-    el('div', { class: 'maker' }, el('p', {}, 'Made by'), monogram()),
+    el('div', { class: 'maker' }, el('p', {}, 'Made by SH'), monogram()),
   ];
 }

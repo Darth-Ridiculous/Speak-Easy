@@ -121,7 +121,7 @@ export function row(label, value, onclick) {
 
 /** The maker's mark. */
 export const monogram = () => el('img', {
-  src: './assets/monogram.webp', alt: 'The maker’s monogram', width: '192', height: '192', class: 'monogram',
+  src: './assets/monogram.webp', alt: 'SH monogram', width: '192', height: '192', class: 'monogram',
 });
 
 /** A tile that opens something. Wide ones take a whole line, with the drawing at the side. */
