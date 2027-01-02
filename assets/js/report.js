@@ -4,7 +4,7 @@ import * as store from './store.js';
 
 // The script's web app address, ending in /exec. It is public by design and holds no
 // email address. Without it, reports only stay on the device.
-export const REPORT_URL = '';
+export const REPORT_URL = 'https://script.google.com/macros/s/AKfycbz8y6uV5onqayimgvFcP2vluy6N6VQq4jbyQjvygYbQRT0BCluL5jW0mC9aLQgLdpb6/exec';
 const TIMEOUT = 15_000;
 
 let running = null;
