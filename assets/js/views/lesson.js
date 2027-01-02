@@ -6,6 +6,7 @@ import { coreCards } from '../goals.js';
 import { todayStr } from '../util.js';
 import {
   el, target, button, heading, announce, posLabel, sentenceBlock, trapCallout, verbTable, hero, actions, wordHero, autoplay,
+  ignoreDoubleTap,
 } from './dom.js';
 import { questionView, feedbackView } from './question.js';
 import { reportWord } from './report.js';
@@ -18,8 +19,9 @@ export function showNotice() {
 }
 
 const KNOWN_LONGEST = 28; // days before a word the learner says they know is checked
-const DOUBLE_TAP = 500; // ms
-let knownAt = -DOUBLE_TAP;
+
+/** True while new words wait for the reviews to go down. */
+export const newPaused = (pack) => srs.reviewsFull(pack, store.langProgress(pack.id).cards, todayStr());
 
 /** Under the hero of the screen that followed, until the learner answers or moves on. */
 function offerUndo(pack, card, undo) {
@@ -35,7 +37,8 @@ function offerUndo(pack, card, undo) {
  */
 export function newWordStep(pack, card, { title, onAdded, onKnown }) {
   const { cards } = store.langProgress(pack.id);
-  const add = button('Got it, next', () => {
+  const add = button('Got it, next', (event) => {
+    ignoreDoubleTap(event);
     add.disabled = true;
     if (Object.hasOwn(cards, card.id)) return;
     cards[card.id] = srs.newEntry(todayStr());
@@ -46,10 +49,8 @@ export function newWordStep(pack, card, { title, onAdded, onKnown }) {
     announce(`Added ${card.word}`);
   }, { class: 'primary' });
   // Everyone goes through the basics, so those cannot be skipped.
-  const known = coreCards(pack).includes(card) ? null : button('I already know this', () => {
-    // The next word's button appears in the same place, so a double tap would skip a word unseen.
-    if (performance.now() - knownAt < DOUBLE_TAP) return;
-    knownAt = performance.now();
+  const known = coreCards(pack).includes(card) ? null : button('I already know this', (event) => {
+    ignoreDoubleTap(event);
     known.disabled = true;
     if (Object.hasOwn(cards, card.id)) return;
     cards[card.id] = srs.placedEntry(todayStr(), KNOWN_LONGEST);
@@ -83,7 +84,7 @@ export function newWordStep(pack, card, { title, onAdded, onKnown }) {
 
 /** The way out of a screen that stays empty until more words are learned. */
 export function learnAction({ pack, go }) {
-  const ready = store.newRemaining(pack.id) > 0 && srs.nextNewCard(pack, store.langProgress(pack.id));
+  const ready = store.newRemaining(pack.id) > 0 && !newPaused(pack) && srs.nextNewCard(pack, store.langProgress(pack.id));
   return actions(ready
     ? button('Learn a new word', () => go('learn'), { class: 'primary' })
     : button('Go to Home', () => go('home'), { class: 'primary' }));

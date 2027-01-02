@@ -16,7 +16,7 @@ import { talksValue } from './talk.js';
 import { storiesValue } from './stories.js';
 import { ownValue } from './own.js';
 import { weakValue } from './weak.js';
-import { learnAction } from './lesson.js';
+import { learnAction, newPaused } from './lesson.js';
 import { activitySection } from './activity.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
@@ -398,6 +398,7 @@ export function practiceView(ctx) {
   if (!srs.nextNewCard(pack, progress)) newValue = 'All learned';
   else if (store.quotaFor(pack.id) === 0) newValue = 'Off';
   else if (remaining === 0) newValue = 'Done today';
+  else if (newPaused(pack)) newValue = 'After some reviews';
 
   let alphabet = null;
   if (pack.alphabet) {

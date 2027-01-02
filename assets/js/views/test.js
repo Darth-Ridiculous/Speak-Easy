@@ -6,7 +6,7 @@ import { sentenceKey } from '../weak.js';
 import { speakStep } from './speak.js';
 import { typedForm } from './question.js';
 import {
-  el, target, button, hero, heading, statement, display, actions, announce, playButtons,
+  el, target, button, hero, heading, statement, display, actions, announce, playButtons, showResult,
 } from './dom.js';
 
 let session = null; // { langId, items, position, answers: [{ item, right }] }
@@ -62,15 +62,17 @@ function writeStep(pack, { card }, title, onMove) {
     const verdict = { right: 'Correct', close: 'Close', wrong: 'Not quite' }[outcome];
     announce(`${verdict}. Answer: ${card.sentence}`);
     const next = button('Next', () => onMove(right), { class: 'primary' });
+    const title = el('h2', { class: right ? 'is-correct' : 'is-wrong' }, verdict);
+    const answer = el('div', {}, target(pack, 'p', card.sentence, { class: 'answer' }), playButtons(pack, card.sentence, 'sentence'));
     holder.append(
-      el('h2', { class: right ? 'is-correct' : 'is-wrong' }, verdict),
-      el('div', {}, target(pack, 'p', card.sentence, { class: 'answer' }), playButtons(pack, card.sentence, 'sentence')),
+      title,
+      answer,
       right ? '' : el('div', {},
         el('p', { class: 'muted' }, 'A sentence can often be said in more than one way.'),
         button('Mine is right too', () => onMove(true), { class: 'quiet' })),
       actions(next),
     );
-    requestAnimationFrame(() => next.focus({ preventScroll: true }));
+    showResult(next, title, answer);
   };
   holder.append(typedForm(pack, `Write it in ${pack.name}`,
     (text) => bestVerdict(pack, card, (sentence) => judgeTranslation(text, sentence, pack.id)), finish), giveUp);

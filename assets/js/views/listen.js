@@ -5,7 +5,7 @@ import { canSpeak, speak } from '../speech.js';
 import { judgeTranslation, listenSession } from '../spoken.js';
 import { optionsView, typedForm } from './question.js';
 import {
-  el, target, button, hero, heading, statement, actions, announce, playButtons,
+  el, target, button, hero, heading, statement, actions, announce, playButtons, showResult,
 } from './dom.js';
 
 let session = null; // { langId, items, position, answers: [{ card, right }] }
@@ -59,12 +59,10 @@ export function listenStep(pack, { card, options }, {
     const verdict = { right: 'Correct', close: 'Close', wrong: 'Not quite' }[outcome];
     announce(`${verdict}. Answer: ${card.sentence}`);
     const next = button(nextLabel, onNext, { class: 'primary' });
-    holder.append(
-      el('h2', { class: right ? 'is-correct' : 'is-wrong' }, verdict),
-      el('div', {}, target(pack, 'p', card.sentence, { class: 'answer' }), el('p', { class: 'muted' }, card.sentenceTranslation)),
-      actions(next),
-    );
-    requestAnimationFrame(() => next.focus({ preventScroll: true }));
+    const title = el('h2', { class: right ? 'is-correct' : 'is-wrong' }, verdict);
+    const answer = el('div', {}, target(pack, 'p', card.sentence, { class: 'answer' }), el('p', { class: 'muted' }, card.sentenceTranslation));
+    holder.append(title, answer, actions(next));
+    showResult(next, title, answer);
   };
   const giveUp = button('I don’t know', () => finish('wrong'), { class: 'quiet' });
   holder.append(options

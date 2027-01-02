@@ -10,6 +10,7 @@ import { sentenceKey, wordKey } from '../weak.js';
 import { bestVerdict, judgeSentence, judgeWord, speakSession } from '../spoken.js';
 import {
   el, target, button, hero, heading, statement, display, actions, announce, playButtons, posLabel, micIcon, soundsLike,
+  bringUp,
 } from './dom.js';
 import { learnAction } from './lesson.js';
 import { reportWord } from './report.js';
@@ -165,6 +166,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
   const showCheck = ({ heard }) => {
     if (heard.length === 0) {
       result.replaceChildren(el('p', {}, 'Nothing was heard. Hold the phone closer and try again.'));
+      bringUp(result);
       announce('Nothing was heard. Try again.');
       return;
     }
@@ -187,6 +189,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
       }
     }
     setBar();
+    bringUp(result, answer.hidden || !recall ? result : answer);
   };
 
   const showRecording = ({ blob }) => {
@@ -208,6 +211,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
     result.replaceChildren(el('div', { class: 'pair' },
       button('Hear yourself', mine),
       canSpeak(pack) ? button('You, then the original', compare) : null));
+    bringUp(result);
     announce('Recorded');
   };
 

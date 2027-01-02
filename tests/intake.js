@@ -44,7 +44,7 @@ suite(
           await p.waitForTimeout(60);
           await p.screenshot({ path: 's-pq2.png' });
           await p.reload();
-          await p.waitForTimeout(250);
+          await p.locator('main h1').waitFor();
           ok(/How much time/.test(await main(p)), 'reload keeps the answers');
           await btn(p, 'Back').click();
           ok(/Why Spanish/.test(await main(p)), 'back works');

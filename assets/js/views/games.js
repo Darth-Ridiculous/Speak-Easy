@@ -12,7 +12,7 @@ import { optionsView } from './question.js';
 import { micControl } from './speak.js';
 import {
   el, target, button, hero, heading, statement, actions, announce, playButtons, display,
-  autoplay, card, cards, pageTitle,
+  autoplay, card, cards, pageTitle, showResult,
 } from './dom.js';
 
 const LIVES = 3;
@@ -295,7 +295,7 @@ function builderRound(ctx) {
     );
     const on = button(round.misses >= LIVES ? 'See score' : 'Next', next, { class: 'primary' });
     bar.replaceChildren(on);
-    on.focus({ preventScroll: true });
+    showResult(on, result);
   };
   const judge = () => {
     tries += 1;
@@ -358,7 +358,7 @@ function earsRound(ctx) {
     announce(`Not quite. ${card.word}, ${card.translation}`);
     const on = button(round.misses >= LIVES ? 'See score' : 'Next', next, { class: 'primary' });
     bar.append(target(pack, 'p', card.word, { class: 'answer' }), actions(on));
-    on.focus({ preventScroll: true });
+    showResult(on, bar.firstChild);
   });
   speak(pack, card.word);
   return [
@@ -433,7 +433,7 @@ function chainRound(ctx) {
     );
     const on = button(last ? 'See score' : 'Hide it and try again', () => (last ? endGame(ctx) : render()), { class: 'primary' });
     bar.replaceChildren(actions(on));
-    on.focus({ preventScroll: true });
+    showResult(on, result.firstChild, result);
   };
 
   // The app still keeps the score when it cannot hear: order is checked by tapping.

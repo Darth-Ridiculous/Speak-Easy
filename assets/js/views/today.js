@@ -13,7 +13,7 @@ import { todayStr } from '../util.js';
 import {
   el, target, button, hero, heading, statement, actions, card, cards, weekStrip,
 } from './dom.js';
-import { gradedQuestion, newWordStep } from './lesson.js';
+import { gradedQuestion, newPaused, newWordStep } from './lesson.js';
 import { listenStep } from './listen.js';
 import { speakStep } from './speak.js';
 import { homeNote, installNote } from './backup.js';
@@ -48,12 +48,19 @@ function isEasy(pack) {
   return store.comeback() > 0 && !easyDone(progress) && easyPlan(pack, progress).length > 0;
 }
 
+/** True when today is for the words already learned. Settled once a day, so that finishing means finished. */
+function isPaused(pack) {
+  const progress = store.langProgress(pack.id);
+  if (lettersLeft(pack, progress) > 0 || store.newRemaining(pack.id) === 0 || !srs.nextNewCard(pack, progress)) return false;
+  return (progress.today.paused && progress.today.date === todayStr()) || newPaused(pack);
+}
+
 function plan(pack) {
   const progress = store.langProgress(pack.id);
   if (isEasy(pack)) return easyPlan(pack, progress);
   if (easyDone(progress)) return [];
   return todayPlan(pack, progress, {
-    newCount: lettersLeft(pack, progress) > 0 ? 0 : store.newRemaining(pack.id),
+    newCount: lettersLeft(pack, progress) > 0 || isPaused(pack) ? 0 : store.newRemaining(pack.id),
     canListen: canSpeak(pack),
     canTalk: canCheck(pack) || canRecord,
     expression: newExpression(pack),
@@ -110,7 +117,7 @@ function nextStep(pack) {
   ].filter(Boolean);
   return {
     title: `${count(planMinutes(steps), 'minute')} today`,
-    text: sentence(parts),
+    text: `${sentence(parts)}${isPaused(pack) ? ' You have learned plenty, so today makes it stick. New words are back soon.' : ''}`,
     label: progress.today.date === todayStr() ? 'Continue today’s session' : 'Start today’s session',
     route: 'today',
   };
@@ -166,7 +173,9 @@ export function todayView(ctx) {
     const steps = plan(pack);
     if (steps.length === 0) return null;
     const easy = isEasy(pack);
+    const paused = isPaused(pack);
     store.startToday(pack.id);
+    if (paused && !easy) store.finishTodayPart(pack.id, 'paused');
     session = {
       langId: pack.id, steps, position: 0, asked: 0, right: 0, missed: [], easy, spread: null, before: canDo(pack),
     };

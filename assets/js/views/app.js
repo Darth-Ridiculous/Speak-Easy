@@ -13,7 +13,7 @@ import { tabIcon } from './art.js';
 import { questionView } from './question.js';
 import { bringControl, importControl, installView } from './backup.js';
 import { reminderView } from './reminder.js';
-import { gradedQuestion, newWordStep, showNotice } from './lesson.js';
+import { gradedQuestion, newPaused, newWordStep, showNotice } from './lesson.js';
 import { homeView, leaveToday, todayView } from './today.js';
 import {
   expressionQuizView, expressionsView, expressionView, leaveExpressions,
@@ -452,6 +452,13 @@ function learnView(pack) {
     return [
       statement('No new words now', el('p', {}, text)),
       actions(button('Go to Home', () => go('home'), { class: 'primary' })),
+    ];
+  }
+
+  if (newPaused(pack)) {
+    return [
+      statement('Make them stick', el('p', {}, 'You have learned so many words that it pays to practice them first. New words are back when fewer than 20 reviews are waiting.')),
+      actions(button('Start today’s session', () => go('today'), { class: 'primary' })),
     ];
   }
 

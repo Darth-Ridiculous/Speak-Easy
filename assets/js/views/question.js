@@ -2,7 +2,7 @@ import * as quiz from '../quiz.js';
 import * as store from '../store.js';
 import {
   el, target, button, announce, posLabel, sentenceBlock, trapCallout, verbTable, display, playButtons, autoplay,
-  actions, gapSlot,
+  actions, gapSlot, ignoreDoubleTap, showResult,
 } from './dom.js';
 import { reportWord } from './report.js';
 
@@ -10,8 +10,9 @@ import { reportWord } from './report.js';
 export function optionsView(options, onAnswer) {
   let answered = false;
   const buttons = options.map(({ label, correct }) => {
-    const node = button(label, () => {
+    const node = button(label, (event) => {
       if (answered) return;
+      if (event.pointerType !== 'mouse') ignoreDoubleTap(event); // Next may appear under the finger
       answered = true;
       buttons.forEach((b, i) => {
         b.disabled = true;
@@ -126,12 +127,14 @@ export function verdictView({
   const verdict = result.correct ? 'Correct' : 'Not quite';
   announce([verdict, result.note, `Answer: ${spoken}`].filter(Boolean).join('. '));
   const next = button(nextLabel, onNext, { class: 'primary' });
-  // Once the result is in the page, put keyboard users on the next step.
-  requestAnimationFrame(() => next.focus({ preventScroll: true }));
+  const title = el('h2', { class: result.correct ? 'is-correct' : 'is-wrong' }, verdict);
+  const [first, ...rest] = [body].flat().filter(Boolean);
+  showResult(next, title, first);
   return el('div', { class: 'stack verdict' },
-    el('h2', { class: result.correct ? 'is-correct' : 'is-wrong' }, verdict),
+    title,
     result.note ? el('p', {}, result.note) : null,
-    body,
+    first,
+    rest,
     extra,
     actions(next));
 }

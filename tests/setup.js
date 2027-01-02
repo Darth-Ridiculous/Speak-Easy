@@ -427,6 +427,7 @@ module.exports = async (body) => {
       if (/new word/.test(h)) {
         log.push('learn');
         await btn(p, 'Got it, next').click();
+        await p.waitForTimeout(500); // a second tap in the same place is ignored for this long
       } else if (/expression/.test(h)) {
         log.push('expression');
         await p.screenshot({ path: 's-x0.png' });
