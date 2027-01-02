@@ -8,6 +8,58 @@
  },
  "stories": [
   {
+   "id": "ru-s0",
+   "after": 25,
+   "title": "Кто ты?",
+   "titleTranslation": "Who are you?",
+   "lines": [
+    {
+     "text": "Привет! Кто ты?",
+     "translation": "Hi! Who are you?"
+    },
+    {
+     "text": "Я Анна. А ты?",
+     "translation": "I'm Anna. And you?"
+    },
+    {
+     "text": "Я Иван.",
+     "translation": "I'm Ivan."
+    },
+    {
+     "text": "Что ты хочешь, Иван?",
+     "translation": "What do you want, Ivan?"
+    },
+    {
+     "text": "Где молоко?",
+     "translation": "Where is the milk?"
+    },
+    {
+     "text": "Это молоко.",
+     "translation": "This is milk."
+    },
+    {
+     "text": "Спасибо, Анна!",
+     "translation": "Thank you, Anna!"
+    },
+    {
+     "text": "Пожалуйста. Пока, Иван!",
+     "translation": "You're welcome. Bye, Ivan!"
+    },
+    {
+     "text": "Иван — кот.",
+     "translation": "Ivan is a cat."
+    }
+   ],
+   "words": {
+    "анна": "Anna (a name)",
+    "иван": "Ivan (a name)",
+    "а": "and, but",
+    "хочешь": "you want",
+    "молоко": "milk",
+    "кот": "cat"
+   }
+  },
+  {
    "id": "ru-s1",
    "after": 100,
    "title": "Чай или кофе?",

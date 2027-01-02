@@ -1,0 +1,177 @@
+{
+ "abilities": [
+  {
+   "id": "greet",
+   "text": "say hello, please and thank you",
+   "cards": [
+    "ru-0002",
+    "ru-0004",
+    "ru-0008",
+    "ru-0007",
+    "ru-0009"
+   ]
+  },
+  {
+   "id": "people-words",
+   "text": "talk about yourself and others",
+   "cards": [
+    "ru-0011",
+    "ru-0013",
+    "ru-0014",
+    "ru-0015",
+    "ru-0016",
+    "ru-0017"
+   ]
+  },
+  {
+   "id": "ask",
+   "text": "ask who, what, where and when",
+   "cards": [
+    "ru-0020",
+    "ru-0021",
+    "ru-0022",
+    "ru-0023",
+    "ru-0024",
+    "ru-0025",
+    "ru-0026"
+   ]
+  },
+  {
+   "id": "count",
+   "text": "count to ten",
+   "cards": [
+    "ru-0032",
+    "ru-0033",
+    "ru-0034",
+    "ru-0035",
+    "ru-0036",
+    "ru-0037",
+    "ru-0038",
+    "ru-0039",
+    "ru-0040",
+    "ru-0041"
+   ]
+  },
+  {
+   "id": "food",
+   "text": "order food and drink",
+   "topic": "food",
+   "cards": [
+    "ru-0030",
+    "ru-0008",
+    "ru-0078",
+    "ru-0079",
+    "ru-0080",
+    "ru-0081",
+    "ru-0146",
+    "ru-0147"
+   ]
+  },
+  {
+   "id": "family",
+   "text": "talk about your family",
+   "topic": "people",
+   "cards": [
+    "ru-0066",
+    "ru-0067",
+    "ru-0068",
+    "ru-0069",
+    "ru-0070",
+    "ru-0073",
+    "ru-0074"
+   ]
+  },
+  {
+   "id": "days",
+   "text": "name the days of the week",
+   "topic": "time",
+   "cards": [
+    "ru-0182",
+    "ru-0183",
+    "ru-0184",
+    "ru-0185",
+    "ru-0186",
+    "ru-0187",
+    "ru-0188"
+   ]
+  },
+  {
+   "id": "around",
+   "text": "ask for directions",
+   "topic": "travel",
+   "cards": [
+    "ru-0022",
+    "ru-0085",
+    "ru-0084",
+    "ru-0160",
+    "ru-0158",
+    "ru-0127",
+    "ru-0199",
+    "ru-0200"
+   ]
+  },
+  {
+   "id": "shop",
+   "text": "go shopping",
+   "topic": "travel",
+   "cards": [
+    "ru-0117",
+    "ru-0026",
+    "ru-0086",
+    "ru-0168",
+    "ru-0119",
+    "ru-0197"
+   ]
+  },
+  {
+   "id": "home",
+   "text": "describe your home",
+   "topic": "home",
+   "cards": [
+    "ru-0077",
+    "ru-0150",
+    "ru-0149",
+    "ru-0151",
+    "ru-0152",
+    "ru-0155"
+   ]
+  },
+  {
+   "id": "trip",
+   "text": "handle a trip",
+   "topic": "travel",
+   "cards": [
+    "ru-0166",
+    "ru-0162",
+    "ru-0163",
+    "ru-0164",
+    "ru-0165",
+    "ru-0161"
+   ]
+  },
+  {
+   "id": "help",
+   "text": "get help when you are ill",
+   "topic": "health",
+   "cards": [
+    "ru-0048",
+    "ru-0042",
+    "ru-0169",
+    "ru-0167",
+    "ru-0115"
+   ]
+  },
+  {
+   "id": "work",
+   "text": "talk about work and study",
+   "topic": "work",
+   "cards": [
+    "ru-0053",
+    "ru-0170",
+    "ru-0012",
+    "ru-0102",
+    "ru-0103"
+   ]
+  }
+ ]
+}

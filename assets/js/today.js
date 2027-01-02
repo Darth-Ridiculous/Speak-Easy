@@ -5,6 +5,7 @@ import { shuffle, todayStr } from './util.js';
 
 // After a long break the pile comes back in portions.
 export const REVIEWS_PER_SESSION = 20;
+const EASY_REVIEWS = 10;
 const EXTRA = 3; // sentences to hear, and things to say
 const REVIEWS_BETWEEN = 4;
 const SECONDS = { review: 10, learn: 20, listen: 15, speak: 15, expression: 25 };
@@ -20,7 +21,7 @@ export function todayPlan(pack, progress, {
   const { cards, today } = progress;
   const done = today.date === todayStr() ? today : {};
   const reviews = dueCards(pack, cards, todayStr()).slice(0, REVIEWS_PER_SESSION);
-  const fresh = newCards(pack, cards, progress.topic, newCount);
+  const fresh = newCards(pack, progress, newCount);
   const listens = canListen && !done.listened
     ? listenSession(pack, cards, writing).slice(0, EXTRA).map((item) => ({ type: 'listen', ...item })) : [];
 
@@ -42,6 +43,11 @@ export function todayPlan(pack, progress, {
   }
   return steps;
 }
+
+/** The first session after a long break: a few words that were known best, and nothing new. */
+export const easyPlan = (pack, { cards }) => dueCards(pack, cards, todayStr())
+  .sort((a, b) => cards[b.id].box - cards[a.id].box).slice(0, EASY_REVIEWS)
+  .map((card) => ({ type: 'review', card }));
 
 export const countSteps = (steps, type) => steps.filter((s) => s.type === type).length;
 export const planMinutes = (steps) => Math.max(1, Math.round(steps.reduce((sum, s) => sum + SECONDS[s.type], 0) / 60));

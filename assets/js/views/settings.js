@@ -1,4 +1,5 @@
 import * as store from '../store.js';
+import { goalOf } from '../goals.js';
 import { canSpeak, speak } from '../speech.js';
 import { canOfferInstall, exportProgress, importControl } from './backup.js';
 import {
@@ -86,6 +87,12 @@ function languageView(pack, { go }) {
   const learned = Object.keys(cards).length;
   return [
     statement(pack.name),
+    store.langProgress(pack.id).placementDone ? el('ul', { class: 'rows' },
+      row('My goal', goalOf(store.langProgress(pack.id))?.label || 'Not set', () => {
+        store.getState().settings.active = pack.id;
+        store.save();
+        go('goal');
+      })) : null,
     el('label', {}, 'New words per day (0 to 20)', quota),
     el('label', {}, 'Typed answers', typed),
     pack.newScript

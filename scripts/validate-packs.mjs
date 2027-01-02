@@ -151,6 +151,13 @@ function checkPack(entry) {
   }
   unique(expressions, (x) => x.id, `${entry.id} expression ids`);
   unique(expressions, (x) => x.meaning, `${entry.id} expression meanings`);
+  const abilities = load(meta.abilities)?.abilities || [];
+  for (const a of abilities) {
+    if (!isText(a.id) || !isText(a.text)) fail(entry.id, 'an ability has no id or text');
+    if (!a.cards?.length) fail(a.id, 'an ability needs cards');
+    for (const id of a.cards || []) if (!ids.has(id)) fail(`${entry.id} ability ${a.id}`, `unknown card ${id}`);
+  }
+  unique(abilities, (a) => a.id, `${entry.id} ability ids`);
   console.log(`${entry.id}: ${expressions.length} expressions, ${talks?.conversations.length || 0} conversations, ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
 }
 

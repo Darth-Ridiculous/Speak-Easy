@@ -21,3 +21,6 @@ export function shuffle(items) {
   }
   return a;
 }
+
+/** Whole days from one date string to a later one. */
+export const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000);

@@ -36,6 +36,70 @@
  },
  "stories": [
   {
+   "id": "fr-s0",
+   "after": 25,
+   "title": "Qui es-tu ?",
+   "titleTranslation": "Who are you?",
+   "lines": [
+    {
+     "text": "Bonjour ! Qui es-tu ?",
+     "translation": "Hello! Who are you?"
+    },
+    {
+     "text": "Je suis Léa. Et toi ?",
+     "translation": "I'm Léa. And you?"
+    },
+    {
+     "text": "Moi, je suis Hugo.",
+     "translation": "I'm Hugo."
+    },
+    {
+     "text": "Tu veux du lait, Hugo ?",
+     "translation": "Do you want some milk, Hugo?"
+    },
+    {
+     "text": "Oui, merci !",
+     "translation": "Yes, thank you!"
+    },
+    {
+     "text": "De rien.",
+     "translation": "You're welcome."
+    },
+    {
+     "text": "Au revoir, Léa !",
+     "translation": "Goodbye, Léa!"
+    },
+    {
+     "text": "Salut, Hugo !",
+     "translation": "Bye, Hugo!"
+    },
+    {
+     "text": "Hugo est un chat.",
+     "translation": "Hugo is a cat."
+    }
+   ],
+   "words": {
+    "es": "are",
+    "suis": "am",
+    "est": "is",
+    "léa": "Léa (a name)",
+    "hugo": "Hugo (a name)",
+    "toi": "you",
+    "moi": "me, I",
+    "veux": "want",
+    "du": "some",
+    "lait": "milk",
+    "de": "of (de rien: you're welcome)",
+    "rien": "nothing (de rien: you're welcome)",
+    "au": "to the (au revoir: goodbye)",
+    "revoir": "seeing again (au revoir: goodbye)",
+    "salut": "hi, bye",
+    "chat": "cat",
+    "et": "and",
+    "un": "a"
+   }
+  },
+  {
    "id": "fr-s1",
    "after": 100,
    "title": "Le grand pain",

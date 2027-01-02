@@ -28,7 +28,7 @@ async function optional(path, packUrl) {
 async function loadPack(entry) {
   const packUrl = new URL(entry.path, document.baseURI);
   const meta = await fetchJson(packUrl);
-  const [decks, cloze, verbs, topics, alphabet, reading, talks, spoken] = await Promise.all([
+  const [decks, cloze, verbs, topics, alphabet, reading, talks, spoken, skills] = await Promise.all([
     Promise.all(meta.decks.map((path) => fetchJson(new URL(path, packUrl)))),
     optional(meta.cloze, packUrl),
     optional(meta.verbs, packUrl),
@@ -37,6 +37,7 @@ async function loadPack(entry) {
     optional(meta.stories, packUrl),
     optional(meta.conversations, packUrl),
     optional(meta.expressions, packUrl),
+    optional(meta.abilities, packUrl),
   ]);
   const cards = decks
     .flatMap((deck) => deck.cards)
@@ -69,6 +70,7 @@ async function loadPack(entry) {
     stories: reading?.stories || [],
     conversations: talks?.conversations || [],
     expressions: spoken?.expressions || [],
+    abilities: skills?.abilities || [],
     again: talks?.again || null, // what a partner says when they do not understand
     meaningOf: meanings({
       cards, verbs: verbs?.verbs || {}, hasArticles: meta.hasArticles !== false, words: reading?.words,

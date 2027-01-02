@@ -9,7 +9,7 @@ import {
   el, target, button, heading, announce, hero, statement, actions,
 } from './dom.js';
 import { questionView } from './question.js';
-import { importControl, installView, shouldAskInstall } from './backup.js';
+import { bringControl, importControl, installView } from './backup.js';
 import { reminderView } from './reminder.js';
 import { gradedQuestion, newWordStep, showNotice } from './lesson.js';
 import { homeView, leaveToday, todayView } from './today.js';
@@ -17,6 +17,7 @@ import {
   expressionQuizView, expressionsView, expressionView, leaveExpressions,
 } from './expressions.js';
 import { gameView, gamesView, leaveGame } from './games.js';
+import { goalView, intakeStep, planView } from './intake.js';
 import { leaveTest, testView } from './test.js';
 import { leaveListen, listenView } from './listen.js';
 import { leaveTalk, talkView, talksView } from './talk.js';
@@ -42,6 +43,7 @@ const PRACTICE_VIEWS = {
   verbs: verbsView, alphabet: alphabetView, topics: topicsView, tricky: trickyView, progress: progressView,
   stories: storiesView, story: storyView, speak: speakView, test: testView,
   listen: listenView, talks: talksView, talk: talkView,
+  goal: goalView, plan: planView,
   today: todayView, practice: practiceView, games: gamesView, game: gameView,
   expressions: expressionsView, expression: expressionView, expressionquiz: expressionQuizView,
 };
@@ -132,9 +134,7 @@ export function render() {
   if (!settings.primary) {
     nav.hidden = true;
     applyAccent(null);
-    show(shouldAskInstall()
-      ? installView({ skipLabel: 'Continue in the browser', onSkip: () => { store.dismissInstall(); render(); } })
-      : onboardingView());
+    show(onboardingView());
     showNotice();
     return;
   }
@@ -279,8 +279,8 @@ function onboardingView() {
   return [
     hero(
       heading('What do you want to speak?', { class: 'display display-m' }),
-      el('p', {}, 'Your main language gets 5 new words a day, the others 2. You can change both later.'),
-      installed() ? importControl('I have an exported file', render, { compact: true }) : null,
+      el('p', {}, 'Pick one to start. You can add the others later.'),
+      installed() ? [bringControl(render), importControl('I have an exported file', render, { compact: true })] : null,
     ),
     el('div', { class: 'bands' }, packs.map((pack) => button([
       target(pack, 'span', pack.nativeName, { class: 'display' }),
@@ -307,11 +307,13 @@ function switcher() {
 
 function placementView(pack) {
   if (placement && placement.langId === pack.id) return placementQuestion(pack);
+  const question = intakeStep(context(pack), switcher());
+  if (question) return question;
   return [
     hero(
       switcher(),
       heading(`Know some ${pack.name} already?`, { class: 'display display-m' }),
-      el('p', {}, 'A short quiz finds where to begin, so you skip the words you know.'),
+      el('p', {}, 'Question 3 of 3. A short quiz finds your level. If you know the basics, you skip straight to the words for your goal.'),
     ),
     button('Find my level', () => {
       placement = {
@@ -323,8 +325,9 @@ function placementView(pack) {
       const progress = store.langProgress(pack.id);
       progress.placementDone = true;
       store.save();
-      go('home');
+      go('plan');
     }),
+    button('Back', () => { store.clearQuota(pack.id); render(); }, { class: 'quiet' }),
   ];
 }
 
@@ -373,21 +376,14 @@ function finishPlacement(pack, passedBands) {
   }
   progress.placementDone = true;
   store.save();
-  placement = null;
-
-  show([
-    end > 0
-      ? statement(`You know about ${end} words`, el('p', {}, 'They are marked as known and come back for review now and then.'))
-      : statement('Start at the beginning', el('p', {}, 'The first words are the ones you will use most.')),
-    actions(button('Go to Home', () => go('home'), { class: 'primary' })),
-  ]);
+  go('plan');
 }
 
 /* ---------- Learn ---------- */
 
 function learnView(pack) {
   const progress = store.langProgress(pack.id);
-  const card = srs.nextNewCard(pack, progress.cards, progress.topic);
+  const card = srs.nextNewCard(pack, progress);
 
   if (!card || store.newRemaining(pack.id) === 0) {
     let text = 'Today’s new words are done. Review what is due or come back tomorrow.';
@@ -411,7 +407,8 @@ function preparePop() {
   const pack = activePack();
   if (!pack) return false;
   const progress = store.langProgress(pack.id);
-  if (!progress.placementDone) return false;
+  // Someone back after a long break is welcomed, not tested.
+  if (!progress.placementDone || store.comeback()) return false;
   const card = srs.dueCards(pack, progress.cards, todayStr())[0]
     || srs.latestLearned(pack, progress.cards);
   if (!card) return false;

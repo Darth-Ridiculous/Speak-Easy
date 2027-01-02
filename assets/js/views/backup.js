@@ -51,8 +51,42 @@ export function importControl(label, onDone, { compact = false } = {}) {
 }
 
 export const canOfferInstall = () => !installed() && (isPhone || canPrompt());
-/** Phones are asked before the first lesson, because progress may not move to the installed app. */
-export const shouldAskInstall = () => isPhone && !installed() && !store.installDismissed();
+/** Phones are asked once there is something to lose, and not again after a no. */
+const shouldAskInstall = () => isPhone && !installed() && !store.installDismissed() && store.wordCount() > 0;
+
+const WHY_IT_MATTERS = isIOS
+  ? 'iPhones can erase what a website has saved after about a week without a visit. Home Screen apps are spared.'
+  : 'Browsers can erase what a website has saved when space runs low. Installed apps are much safer.';
+
+/** The offer to install, with the reason, or null. */
+export function installNote({ go, render }) {
+  if (!shouldAskInstall()) return null;
+  return el('section', { class: 'note stack' },
+    el('p', {}, el('strong', {}, 'Keep the words you just learned. '), `They are only saved in this browser. ${WHY_IT_MATTERS}`),
+    el('div', { class: 'pair' },
+      button('Add to Home Screen', () => go('install')),
+      button('Not now', () => { store.dismissInstall(); render(); })));
+}
+
+/** In the new app: takes over progress copied in the browser. */
+export function bringControl(onDone) {
+  if (!isIOS) return null;
+  const status = el('p', { role: 'status' });
+  return el('div', {}, button('Bring my progress', async () => {
+    let text = '';
+    try {
+      text = await navigator.clipboard.readText();
+    } catch {
+      // Refused or not supported; the message below says what to do.
+    }
+    if (text && store.importData(text)) {
+      announce('Progress brought over');
+      onDone();
+      return;
+    }
+    status.textContent = 'No copied progress was found. Go back to the browser, tap Copy my progress, then tap Paste when asked here.';
+  }), status);
+}
 
 const IOS_STEPS = [
   'Tap the Share button. If you do not see it, tap the three dots first.',
@@ -72,7 +106,7 @@ export function installView({ skipLabel, onSkip }) {
   const steps = () => el('ol', { class: 'steps' },
     inOtherApp ? el('li', {}, `Open this page in ${isIOS ? 'Safari' : 'Chrome'}. It cannot be added from inside another app.`) : null,
     (isIOS ? IOS_STEPS : ANDROID_STEPS).map((step) => el('li', {}, step)),
-    isIOS && started ? el('li', {}, 'In the new app, tap “I have an exported file” and choose it.') : null);
+    isIOS && started ? el('li', {}, 'In the new app, tap Bring my progress, then Paste.') : null);
   const fill = () => {
     if (!canPrompt()) {
       body.replaceChildren(steps());
@@ -89,22 +123,38 @@ export function installView({ skipLabel, onSkip }) {
   fill();
   onPromptReady(() => { if (body.isConnected) fill(); });
 
+  const copied = el('p', { role: 'status' });
   return [
-    statement('Keep it on your Home Screen', el('p', {}, started
-      ? 'Browsers can clear saved progress. The installed app keeps it, and works offline.'
-      : 'Do this first. Browsers can clear saved progress, and the installed app keeps it. It works offline too.')),
+    statement('Keep it on your Home Screen', el('p', {}, 'Speak-Easy is a website, so it is not in the App Store or Google Play. Adding it to your Home Screen makes it work like any other app.')),
+    el('section', { class: 'stack' },
+      el('h2', {}, 'Why it is worth it'),
+      el('ul', { class: 'steps' },
+        el('li', {}, `Your words are kept. ${WHY_IT_MATTERS}`),
+        el('li', {}, 'It works offline and opens with one tap.'),
+        el('li', {}, 'It is free, needs no account, and you can remove it like any app.'))),
     isIOS && started
       ? el('div', { class: 'stack' },
-        el('p', {}, 'The new app starts empty, so export your progress before you begin.'),
-        button('Export progress', exportProgress))
+        el('h2', {}, 'First, copy your progress'),
+        el('p', {}, 'The new app starts empty. Copy your words here, then bring them over when you open it.'),
+        button('Copy my progress', async () => {
+          try {
+            await navigator.clipboard.writeText(store.exportData());
+            copied.textContent = 'Copied. Do not copy anything else until you have opened the new app.';
+          } catch {
+            copied.textContent = 'Copying is blocked in this browser. Export a file instead.';
+          }
+        }, { class: 'primary' }),
+        copied,
+        button('Export progress as a file instead', exportProgress, { class: 'quiet' }))
       : null,
+    el('h2', {}, isIOS && started ? 'Then add the app' : 'How to add it'),
     body,
     actions(button(skipLabel, onSkip)),
   ];
 }
 
 /** At most one note on Home: the most urgent thing about keeping progress or coming back. */
-export function homeNote({ go, render }) {
+export function homeNote({ pack, go, render }) {
   const risky = atRisk();
   if (store.backupDue(risky)) {
     const later = button('Remind me in a week', () => { store.snoozeBackup(); render(); });
@@ -115,6 +165,15 @@ export function homeNote({ go, render }) {
         : 'Your progress is only on this device. Export a copy so a lost phone does not lose it.'),
       el('div', { class: 'pair' },
         risky && canOfferInstall() ? button('Add to Home Screen', () => go('install')) : null, save, later));
+  }
+  const install = installNote({ go, render });
+  if (install) return install;
+  if (!store.langProgress(pack.id).goal) {
+    return el('section', { class: 'note stack' },
+      el('p', {}, `Why are you learning ${pack.name}? Your answer decides which new words come first.`),
+      el('div', { class: 'pair' },
+        button('Choose a goal', () => go('goal')),
+        button('No thanks', () => { store.setGoal(pack.id, 'any'); render(); })));
   }
   if (store.reminderDue()) {
     return el('section', { class: 'note stack' },

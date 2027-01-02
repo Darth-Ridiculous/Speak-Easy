@@ -5,6 +5,119 @@
  },
  "conversations": [
   {
+   "id": "fr-t0",
+   "after": 20,
+   "title": "Une nouvelle voisine",
+   "titleTranslation": "A new neighbor",
+   "partner": "Léa, your neighbor",
+   "setting": "You meet your new neighbor one morning.",
+   "turns": [
+    {
+     "text": "Bonjour ! Comment allez-vous ?",
+     "translation": "Hello! How are you?",
+     "goal": "Say how you are.",
+     "replies": [
+      {
+       "text": "Pas mal, merci.",
+       "translation": "Not bad, thanks.",
+       "keys": [
+        "pas mal"
+       ],
+       "answer": "Tant mieux !",
+       "answerTranslation": "Good to hear!"
+      },
+      {
+       "text": "Pas très bien.",
+       "translation": "Not very well.",
+       "keys": [
+        "pas",
+        "mal",
+        "non"
+       ],
+       "answer": "Je suis désolée.",
+       "answerTranslation": "I'm sorry."
+      },
+      {
+       "text": "Très bien, merci.",
+       "translation": "Very well, thank you.",
+       "keys": [
+        "bien",
+        "ça va",
+        "merci"
+       ],
+       "answer": "Tant mieux !",
+       "answerTranslation": "Good to hear!"
+      }
+     ]
+    },
+    {
+     "text": "Moi, je suis Léa. Et vous ?",
+     "translation": "I'm Léa. And you?",
+     "goal": "Say “Je suis” and your name.",
+     "replies": [
+      {
+       "text": "Je suis Alex.",
+       "translation": "I'm Alex.",
+       "keys": [
+        "je suis",
+        "je m'appelle",
+        "moi c'est"
+       ],
+       "answer": "Enchantée !",
+       "answerTranslation": "Nice to meet you!"
+      }
+     ]
+    },
+    {
+     "text": "Vous voulez un café ?",
+     "translation": "Would you like a coffee?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Non, merci.",
+       "translation": "No, thank you.",
+       "keys": [
+        "non"
+       ],
+       "answer": "D'accord.",
+       "answerTranslation": "Okay."
+      },
+      {
+       "text": "Oui, s'il vous plaît.",
+       "translation": "Yes, please.",
+       "keys": [
+        "oui",
+        "s'il vous plaît",
+        "volontiers",
+        "avec plaisir",
+        "je veux"
+       ],
+       "answer": "Très bien. Un café pour vous !",
+       "answerTranslation": "Very good. A coffee for you!"
+      }
+     ]
+    },
+    {
+     "text": "Merci et au revoir !",
+     "translation": "Thank you and goodbye!",
+     "goal": "Say goodbye.",
+     "replies": [
+      {
+       "text": "Au revoir !",
+       "translation": "Goodbye!",
+       "keys": [
+        "au revoir",
+        "salut",
+        "bonsoir",
+        "bonne journée",
+        "à bientôt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "fr-t1",
    "after": 50,
    "title": "À la boulangerie",

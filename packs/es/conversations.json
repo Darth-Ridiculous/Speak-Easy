@@ -5,6 +5,109 @@
  },
  "conversations": [
   {
+   "id": "es-t0",
+   "after": 20,
+   "title": "Una vecina nueva",
+   "titleTranslation": "A new neighbor",
+   "partner": "Ana, your neighbor",
+   "setting": "You meet your new neighbor one morning.",
+   "turns": [
+    {
+     "text": "¡Buenos días! ¿Cómo está usted?",
+     "translation": "Good morning! How are you?",
+     "goal": "Say how you are.",
+     "replies": [
+      {
+       "text": "No muy bien.",
+       "translation": "Not very well.",
+       "keys": [
+        "no",
+        "mal"
+       ],
+       "answer": "Lo siento mucho.",
+       "answerTranslation": "I'm very sorry."
+      },
+      {
+       "text": "Muy bien, gracias.",
+       "translation": "Very well, thank you.",
+       "keys": [
+        "bien",
+        "gracias"
+       ],
+       "answer": "Qué bueno.",
+       "answerTranslation": "That's good."
+      }
+     ]
+    },
+    {
+     "text": "Yo soy Ana. ¿Quién es usted?",
+     "translation": "I am Ana. Who are you?",
+     "goal": "Say “Yo soy” and your name.",
+     "replies": [
+      {
+       "text": "Yo soy Alex.",
+       "translation": "I am Alex.",
+       "keys": [
+        "soy",
+        "me llamo",
+        "mi nombre"
+       ],
+       "answer": "Mucho gusto.",
+       "answerTranslation": "Nice to meet you."
+      }
+     ]
+    },
+    {
+     "text": "¿Quiere un café?",
+     "translation": "Would you like a coffee?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "No, gracias.",
+       "translation": "No, thank you.",
+       "keys": [
+        "no"
+       ],
+       "answer": "Está bien.",
+       "answerTranslation": "That's fine."
+      },
+      {
+       "text": "Sí, por favor.",
+       "translation": "Yes, please.",
+       "keys": [
+        "sí",
+        "por favor",
+        "claro",
+        "quiero"
+       ],
+       "answer": "Muy bien. Un café para usted.",
+       "answerTranslation": "Very good. A coffee for you."
+      }
+     ]
+    },
+    {
+     "text": "Gracias por hablar conmigo. ¡Adiós!",
+     "translation": "Thank you for talking with me. Goodbye!",
+     "goal": "Say goodbye.",
+     "replies": [
+      {
+       "text": "¡Adiós!",
+       "translation": "Goodbye!",
+       "keys": [
+        "adiós",
+        "chao",
+        "chau",
+        "hasta luego",
+        "hasta mañana",
+        "buenas noches",
+        "buenos días"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "es-t1",
    "after": 50,
    "title": "En el restaurante",

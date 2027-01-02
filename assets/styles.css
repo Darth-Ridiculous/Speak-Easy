@@ -741,6 +741,14 @@ section > .rows {
   margin-top: var(--space-2);
 }
 
+section > h2 + .words {
+  margin-top: var(--space-2);
+}
+
+ul.steps {
+  list-style: disc;
+}
+
 /* ---------- Expressions ---------- */
 
 .facts {

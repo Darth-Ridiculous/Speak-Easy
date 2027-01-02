@@ -1,4 +1,4 @@
-import { todayStr, addDays } from './util.js';
+import { todayStr, addDays, daysBetween } from './util.js';
 
 const KEY = 'speakeasy.v1';
 const TYPED_MODES = ['off', 'familiar', 'always'];
@@ -13,6 +13,7 @@ const TESTS_KEPT = 20;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const SNOOZE_DAYS = 7;
 const BACKUP_MIN_WORDS = 20;
+const AWAY_DAYS = 7;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -27,6 +28,7 @@ function emptyState() {
     streak: { lastDate: null, count: 0 },
     backup: { since: null, last: null, snoozed: null },
     installDismissed: false,
+    away: { date: null, days: 0 }, // the last return after a long break
     reminder: { declined: false, time: null, words: true },
     flags: {},
   };
@@ -40,13 +42,14 @@ function emptyProgress() {
     stories: {}, // story id: date finished
     log: {},
     topic: null,
+    goal: null, // why they are learning, see goals.js
     placementDone: false,
     tests: [], // skill tests, oldest first
     listening: [], // listening tests, oldest first
     talks: {}, // conversation id: date finished
     expressions: {}, // expression id: date first seen
     best: {}, // game id: highest score
-    today: { date: null, listened: false, spoke: false, expression: false }, // the daily session
+    today: { date: null, listened: false, spoke: false, expression: false, easy: false }, // the daily session
     newToday: { date: null, count: 0 },
   };
 }
@@ -88,6 +91,7 @@ function sanitize(raw) {
     const clean = emptyProgress();
     clean.placementDone = p.placementDone === true;
     if (typeof p.topic === 'string') clean.topic = p.topic;
+    if (typeof p.goal === 'string') clean.goal = p.goal;
     if (isObject(p.newToday) && isDate(p.newToday.date)) {
       clean.newToday = { date: p.newToday.date, count: count(p.newToday.count) };
     }
@@ -112,6 +116,7 @@ function sanitize(raw) {
         listened: p.today.listened === true,
         spoke: p.today.spoke === true,
         expression: p.today.expression === true,
+        easy: p.today.easy === true,
       };
     }
     for (const [talk, date] of Object.entries(isObject(p.talks) ? p.talks : {})) {
@@ -136,6 +141,7 @@ function sanitize(raw) {
       if (isDate(raw.backup[key])) out.backup[key] = raw.backup[key];
     }
   }
+  if (isObject(raw.away) && isDate(raw.away.date)) out.away = { date: raw.away.date, days: count(raw.away.days) };
   out.installDismissed = raw.installDismissed === true;
   if (isObject(raw.reminder)) {
     const { declined, time, words } = raw.reminder;
@@ -195,6 +201,18 @@ export function quotaFor(id) {
   return state.settings.quotas[id] ?? (id === state.settings.primary ? 5 : 2);
 }
 
+export const hasQuota = (id) => Object.hasOwn(state.settings.quotas, id);
+
+export function clearQuota(id) {
+  delete state.settings.quotas[id];
+  save();
+}
+
+export function setGoal(id, goal) {
+  langProgress(id).goal = goal;
+  save();
+}
+
 export function setQuota(id, value) {
   state.settings.quotas[id] = clampQuota(value);
   save();
@@ -241,11 +259,22 @@ export function countNewWord(id) {
   progress.newToday.count += 1;
 }
 
+/** Days since the last activity if this is a return after a long break, for the whole of that day; else 0. */
+export function comeback() {
+  const today = todayStr();
+  if (state.away.date === today) return state.away.days;
+  const { lastDate } = state.streak;
+  const days = lastDate && wordCount() > 0 ? daysBetween(lastDate, today) : 0;
+  return days >= AWAY_DAYS ? days : 0;
+}
+
 /** Counts today towards the streak. Call save() afterwards. */
 export function recordActivity() {
   const today = todayStr();
   const { streak } = state;
   if (streak.lastDate === today) return;
+  const days = comeback();
+  if (days) state.away = { date: today, days };
   streak.count = streak.lastDate === addDays(today, -1) ? streak.count + 1 : 1;
   streak.lastDate = today;
 }
@@ -352,12 +381,12 @@ export function startToday(id) {
   const progress = langProgress(id);
   if (progress.today.date === todayStr()) return;
   progress.today = {
-    date: todayStr(), listened: false, spoke: false, expression: false,
+    date: todayStr(), listened: false, spoke: false, expression: false, easy: false,
   };
   save();
 }
 
-/** Marks the 'listened', 'spoke' or 'expression' part of today's session as done. */
+/** Marks the 'listened', 'spoke', 'expression' or 'easy' part of today's session as done. */
 export function finishTodayPart(id, part) {
   startToday(id);
   langProgress(id).today[part] = true;

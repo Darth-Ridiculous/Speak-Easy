@@ -8,6 +8,8 @@ import {
   el, target, button, heading, playButtons, autoplay, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
   inlineEdit, announce,
 } from './dom.js';
+import { abilities } from '../abilities.js';
+import { goalOf } from '../goals.js';
 import { SPEAK_SESSION, testSession } from '../spoken.js';
 import { expressionsValue } from './expressions.js';
 import { talksValue } from './talk.js';
@@ -261,9 +263,9 @@ export function topicsView(ctx) {
   return [
     statement(current ? current.name : 'Pick a topic',
       el('p', {}, current
-        ? 'These words come first now. Pick another topic, or go back to the usual order.'
-        : 'Its words come first. After that, the usual order carries on.')),
-    current ? button('Return to the usual order', choose(null)) : null,
+        ? 'These words come first now. Pick another topic, or go back to your plan.'
+        : 'Its words come first. After that, your plan carries on.')),
+    current ? button('Return to my plan', choose(null)) : button('Change my goal', () => ctx.go('goal')),
     el('ul', { class: 'rows' }, pack.topics.filter((t) => t !== current).map((topic) => {
       const learned = learnedIn(topic);
       const done = learned === topic.cards.length;
@@ -331,6 +333,9 @@ export function progressView(ctx) {
   const learned = srs.learnedCards(pack, cards);
   const { right, wrong } = store.reviewTotals(pack.id, RETENTION_DAYS);
   const asked = right + wrong;
+  const all = abilities(pack, store.langProgress(pack.id));
+  const done = all.filter((x) => x.done);
+  const open = all.filter((x) => !x.done && x.known > 0);
   const inBoxes = (from, to) => learned
     .filter((c) => cards[c.id].box >= from && cards[c.id].box <= to).length;
 
@@ -338,6 +343,8 @@ export function progressView(ctx) {
     statement(learned.length === 1 ? '1 word so far' : `${learned.length} words so far`, el('p', {}, asked
       ? `You remembered ${Math.round((right / asked) * 100)}% of ${asked} scheduled reviews in the last ${RETENTION_DAYS} days.`
       : 'Finish a review to see how much you remember.')),
+    done.length ? el('section', {}, el('h2', {}, 'You can'), el('ul', { class: 'words' }, done.map((x) => el('li', {}, x.text)))) : null,
+    open.length ? table('Working on', open.map((x) => [x.text, `${x.known} of ${x.of} words`])) : null,
     table('Words', [
       ['New or relearning', inBoxes(1, 2)],
       ['Getting familiar', inBoxes(3, 4)],
@@ -372,7 +379,7 @@ export function practiceView(ctx) {
   const remaining = store.newRemaining(pack.id);
 
   let newValue = `${remaining} left today`;
-  if (!srs.nextNewCard(pack, progress.cards, progress.topic)) newValue = 'All learned';
+  if (!srs.nextNewCard(pack, progress)) newValue = 'All learned';
   else if (store.quotaFor(pack.id) === 0) newValue = 'Off';
   else if (remaining === 0) newValue = 'Done today';
 
@@ -402,7 +409,7 @@ export function practiceView(ctx) {
       tricky ? row('Tricky words', String(tricky), open('tricky')) : null,
       verbCount ? row('Verb forms', plural(verbCount, 'verb'), open('verbs')) : null,
       alphabet,
-      pack.topics.length ? row('Topic', topic ? topic.name : 'Usual order', open('topics')) : null,
+      pack.topics.length ? row('Topic', topic ? topic.name : (goalOf(progress)?.label || 'Usual order'), open('topics')) : null,
     ),
     homeAction(ctx),
   ];

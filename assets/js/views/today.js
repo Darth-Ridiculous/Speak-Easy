@@ -4,8 +4,11 @@ import * as store from '../store.js';
 import * as srs from '../srs.js';
 import { canSpeak } from '../speech.js';
 import { canRecognise, canRecord } from '../mic.js';
-import { countSteps, planMinutes, todayPlan } from '../today.js';
+import {
+  countSteps, easyPlan, planMinutes, todayPlan,
+} from '../today.js';
 import { GAME_MIN_WORDS } from '../games.js';
+import { abilities, nextAbility } from '../abilities.js';
 import { todayStr } from '../util.js';
 import {
   el, target, button, hero, heading, statement, actions, row,
@@ -13,7 +16,7 @@ import {
 import { gradedQuestion, newWordStep } from './lesson.js';
 import { listenStep } from './listen.js';
 import { speakStep } from './speak.js';
-import { homeNote } from './backup.js';
+import { homeNote, installNote } from './backup.js';
 import { storiesValue, unreadStory } from './stories.js';
 import { expressionStep, newExpression } from './expressions.js';
 import { freshTalk } from './talk.js';
@@ -34,8 +37,18 @@ function lettersLeft(pack, progress) {
   return pack.newScript ? pack.alphabet.letters.filter((l) => !Object.hasOwn(progress.letters, l.id)).length : 0;
 }
 
+const easyDone = ({ today }) => today.easy && today.date === todayStr();
+
+/** True on the first day back after a long break, while reviews are waiting. */
+function isEasy(pack) {
+  const progress = store.langProgress(pack.id);
+  return store.comeback() > 0 && !easyDone(progress) && easyPlan(pack, progress).length > 0;
+}
+
 function plan(pack) {
   const progress = store.langProgress(pack.id);
+  if (isEasy(pack)) return easyPlan(pack, progress);
+  if (easyDone(progress)) return [];
   return todayPlan(pack, progress, {
     newCount: lettersLeft(pack, progress) > 0 ? 0 : store.newRemaining(pack.id),
     canListen: canSpeak(pack),
@@ -48,9 +61,9 @@ function plan(pack) {
 /** What to offer once the session is done: { text, label, route }. */
 function afterToday(pack) {
   const story = unreadStory(pack);
-  if (story) return { text: `There is a story you have not read: ${story.titleTranslation}.`, label: 'Read the story', route: `story/${story.id}` };
+  if (story) return { text: `There is a story you have not read: “${story.titleTranslation}”`, label: 'Read the story', route: `story/${story.id}` };
   const talk = freshTalk(pack);
-  if (talk) return { text: `There is a conversation you have not tried: ${talk.titleTranslation}.`, label: 'Start the conversation', route: `talk/${talk.id}` };
+  if (talk) return { text: `There is a conversation you have not tried: “${talk.titleTranslation}”`, label: 'Start the conversation', route: `talk/${talk.id}` };
   if (srs.learnedCards(pack, store.langProgress(pack.id).cards).length >= GAME_MIN_WORDS) {
     return { text: 'Play a game and beat your score, or come back tomorrow.', label: 'Play a game', route: 'games' };
   }
@@ -63,7 +76,15 @@ function nextStep(pack) {
   const steps = plan(pack);
   const letters = lettersLeft(pack, progress);
   const due = countSteps(steps, 'review') > 0;
-  if (letters > 0 && !due) {
+  if (isEasy(pack)) {
+    return {
+      title: 'Welcome back',
+      text: `No catching up needed. Start with ${count(steps.length, 'word')} you knew well. Nothing new today.`,
+      label: 'Start an easy session',
+      route: 'today',
+    };
+  }
+  if (letters > 0 && !due && !easyDone(progress)) {
     const all = pack.alphabet.letters.length;
     return {
       title: letters === all ? 'Read the alphabet first' : `${count(letters, 'letter')} to go`,
@@ -98,6 +119,11 @@ export function homeView(ctx, { switcher, notice }) {
   const learned = srs.learnedCards(pack, progress.cards).length;
   const streak = store.currentStreak();
   const step = nextStep(pack);
+  const latest = abilities(pack, progress).filter((a) => a.done).at(-1);
+  const upcoming = nextAbility(pack, progress);
+  let ability = '';
+  if (latest) ability = `You can ${latest.text}`;
+  else if (upcoming) ability = `First goal: ${upcoming.text}`;
   return [
     hero(
       switcher,
@@ -113,30 +139,37 @@ export function homeView(ctx, { switcher, notice }) {
         ? row('Games', 'Beat your score', () => go('games'))
         : el('li', { class: 'row' }, el('span', { class: 'muted' }, 'Games'), el('span', { class: 'value' }, `At ${GAME_MIN_WORDS} words`)),
       pack.stories.length ? row('Stories', storiesValue(pack), () => go('stories')) : null,
-      row('Your progress', `${learned} of ${pack.cards.length}`, () => go('progress'))),
+      row([el('span', {}, 'Your progress'), ability ? el('span', { class: 'sub' }, ability) : null], count(learned, 'word'), () => go('progress'))),
     notice,
   ];
 }
+
+const canDo = (pack) => abilities(pack, store.langProgress(pack.id)).filter((a) => a.done).map((a) => a.text);
 
 export function todayView(ctx) {
   const { pack, render } = ctx;
   if (!session || session.langId !== pack.id) {
     const steps = plan(pack);
     if (steps.length === 0) return null;
+    const easy = isEasy(pack);
     store.startToday(pack.id);
     session = {
-      langId: pack.id, steps, position: 0, asked: 0, right: 0, missed: [],
+      langId: pack.id, steps, position: 0, asked: 0, right: 0, missed: [], easy, spread: null, before: canDo(pack),
     };
   }
   if (session.position >= session.steps.length) return endView(ctx);
 
   const step = session.steps[session.position];
-  const title = `Today, ${session.position + 1} of ${session.steps.length}`;
+  const title = `${session.easy ? 'Welcome back' : 'Today'}, ${session.position + 1} of ${session.steps.length}`;
   const last = session.position === session.steps.length - 1;
   const next = () => {
     const { type } = step;
     session.position += 1;
     const more = session.steps.slice(session.position).some((s) => s.type === type);
+    if (session.easy && session.position === session.steps.length) {
+      session.spread = srs.spreadDue(pack, store.langProgress(pack.id).cards, todayStr());
+      store.finishTodayPart(pack.id, 'easy');
+    }
     if (!more && PARTS[type]) store.finishTodayPart(pack.id, PARTS[type]);
     render();
   };
@@ -185,14 +218,24 @@ export function todayView(ctx) {
   });
 }
 
-function endView({ pack, go, render }) {
-  const { asked, right, missed } = session;
+function endView(ctx) {
+  const { pack, go, render } = ctx;
+  const {
+    asked, right, missed, easy, spread, before,
+  } = session;
+  const gained = canDo(pack).filter((text) => !before.includes(text));
+  let text = missed.length ? 'These were the hard ones. They come back sooner.' : 'That is today’s session done.';
+  if (easy) {
+    text = spread.moved
+      ? `Good to have you back. The other ${count(spread.moved, 'review')} ${spread.moved === 1 ? 'is' : 'are'} spread over the next ${spread.days === 1 ? 'day' : `${spread.days} days`}.`
+      : 'Good to have you back. That is enough for today.';
+  }
   const more = plan(pack);
   const due = countSteps(more, 'review');
   const after = due ? null : afterToday(pack);
   return [
-    statement(asked ? `${right} of ${asked} right` : 'Done for today', el('p', {}, missed.length
-      ? 'These were the hard ones. They come back sooner.' : 'That is today’s session done.')),
+    statement(asked ? `${right} of ${asked} right` : 'Done for today', el('p', {}, text)),
+    gained.length ? el('p', { class: 'answer' }, `Now you can ${sentence(gained)}`) : null,
     missed.length
       ? el('ul', { class: 'words' }, missed.map((card) => el('li', {},
         target(pack, 'strong', card.word), el('span', {}, card.translation))))
@@ -201,6 +244,7 @@ function endView({ pack, go, render }) {
     due ? button('Keep going', () => { session = null; render(); }) : null,
     after ? el('p', {}, after.text) : null,
     after?.route ? button(after.label, () => go(after.route)) : null,
+    installNote(ctx),
     actions(button('Go to Home', () => go('home'), { class: 'primary' })),
   ];
 }

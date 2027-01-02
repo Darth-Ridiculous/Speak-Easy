@@ -1,0 +1,197 @@
+{
+ "abilities": [
+  {
+   "id": "greet",
+   "text": "say hello, please and thank you",
+   "cards": [
+    "fr-0001",
+    "fr-0004",
+    "fr-0008",
+    "fr-0007",
+    "fr-0011",
+    "fr-0010"
+   ]
+  },
+  {
+   "id": "people-words",
+   "text": "talk about yourself and others",
+   "cards": [
+    "fr-0012",
+    "fr-0013",
+    "fr-0014",
+    "fr-0015",
+    "fr-0017",
+    "fr-0018",
+    "fr-0021",
+    "fr-0022"
+   ]
+  },
+  {
+   "id": "ask",
+   "text": "ask who, what, where and when",
+   "cards": [
+    "fr-0026",
+    "fr-0027",
+    "fr-0028",
+    "fr-0029",
+    "fr-0030",
+    "fr-0031",
+    "fr-0032"
+   ]
+  },
+  {
+   "id": "count",
+   "text": "count to ten",
+   "cards": [
+    "fr-0034",
+    "fr-0035",
+    "fr-0036",
+    "fr-0037",
+    "fr-0038",
+    "fr-0039",
+    "fr-0040",
+    "fr-0041",
+    "fr-0042",
+    "fr-0043"
+   ]
+  },
+  {
+   "id": "food",
+   "text": "order food and drink",
+   "topic": "food",
+   "cards": [
+    "fr-0024",
+    "fr-0008",
+    "fr-0082",
+    "fr-0059",
+    "fr-0060",
+    "fr-0083",
+    "fr-0084",
+    "fr-0124",
+    "fr-0172"
+   ]
+  },
+  {
+   "id": "family",
+   "text": "talk about your family",
+   "topic": "people",
+   "cards": [
+    "fr-0077",
+    "fr-0078",
+    "fr-0079",
+    "fr-0111",
+    "fr-0112",
+    "fr-0113",
+    "fr-0114"
+   ]
+  },
+  {
+   "id": "days",
+   "text": "name the days of the week",
+   "topic": "time",
+   "cards": [
+    "fr-0601",
+    "fr-0602",
+    "fr-0603",
+    "fr-0604",
+    "fr-0605",
+    "fr-0606",
+    "fr-0607"
+   ]
+  },
+  {
+   "id": "around",
+   "text": "ask for directions",
+   "topic": "travel",
+   "cards": [
+    "fr-0028",
+    "fr-0023",
+    "fr-0167",
+    "fr-0166",
+    "fr-0171",
+    "fr-0285",
+    "fr-0286",
+    "fr-0287",
+    "fr-0288"
+   ]
+  },
+  {
+   "id": "shop",
+   "text": "go shopping",
+   "topic": "travel",
+   "cards": [
+    "fr-0109",
+    "fr-0032",
+    "fr-0168",
+    "fr-0193",
+    "fr-0194",
+    "fr-0195"
+   ]
+  },
+  {
+   "id": "home",
+   "text": "describe your home",
+   "topic": "home",
+   "cards": [
+    "fr-0081",
+    "fr-0137",
+    "fr-0138",
+    "fr-0136",
+    "fr-0134",
+    "fr-0139"
+   ]
+  },
+  {
+   "id": "trip",
+   "text": "handle a trip",
+   "topic": "travel",
+   "cards": [
+    "fr-0170",
+    "fr-0385",
+    "fr-0382",
+    "fr-0383",
+    "fr-0384",
+    "fr-0397"
+   ]
+  },
+  {
+   "id": "help",
+   "text": "get help when you are ill",
+   "topic": "health",
+   "cards": [
+    "fr-0432",
+    "fr-0532",
+    "fr-0277",
+    "fr-0282",
+    "fr-0207",
+    "fr-0449"
+   ]
+  },
+  {
+   "id": "work",
+   "text": "talk about work and study",
+   "topic": "work",
+   "cards": [
+    "fr-0102",
+    "fr-0274",
+    "fr-0275",
+    "fr-0406",
+    "fr-0404",
+    "fr-0190"
+   ]
+  },
+  {
+   "id": "feel",
+   "text": "say how you feel",
+   "topic": "feelings",
+   "cards": [
+    "fr-0185",
+    "fr-0186",
+    "fr-0452",
+    "fr-0451",
+    "fr-0100",
+    "fr-0453"
+   ]
+  }
+ ]
+}

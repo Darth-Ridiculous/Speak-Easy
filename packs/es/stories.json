@@ -12,6 +12,68 @@
  },
  "stories": [
   {
+   "id": "es-s0",
+   "after": 25,
+   "title": "¿Quién eres?",
+   "titleTranslation": "Who are you?",
+   "lines": [
+    {
+     "text": "Buenos días. ¿Quién eres?",
+     "translation": "Good morning. Who are you?"
+    },
+    {
+     "text": "Yo soy Ana. ¿Y tú?",
+     "translation": "I'm Ana. And you?"
+    },
+    {
+     "text": "Yo soy Luis.",
+     "translation": "I'm Luis."
+    },
+    {
+     "text": "¿Qué quieres, Luis?",
+     "translation": "What do you want, Luis?"
+    },
+    {
+     "text": "¿Tienes leche, por favor?",
+     "translation": "Do you have milk, please?"
+    },
+    {
+     "text": "Sí, tengo leche.",
+     "translation": "Yes, I have milk."
+    },
+    {
+     "text": "Gracias, Ana. ¡Adiós!",
+     "translation": "Thank you, Ana. Goodbye!"
+    },
+    {
+     "text": "De nada, Luis.",
+     "translation": "You're welcome, Luis."
+    },
+    {
+     "text": "Luis es un gato.",
+     "translation": "Luis is a cat."
+    }
+   ],
+   "words": {
+    "buenos": "good",
+    "días": "days",
+    "eres": "you are",
+    "soy": "I am",
+    "es": "is",
+    "ana": "Ana (a name)",
+    "luis": "Luis (a name)",
+    "quieres": "you want",
+    "tienes": "you have",
+    "tengo": "I have",
+    "por": "for (por favor: please)",
+    "favor": "favor (por favor: please)",
+    "de": "of (de nada: you're welcome)",
+    "nada": "nothing (de nada: you're welcome)",
+    "leche": "milk",
+    "gato": "cat"
+   }
+  },
+  {
    "id": "es-s1",
    "after": 100,
    "title": "La comida de mi padre",

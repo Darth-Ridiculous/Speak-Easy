@@ -8,6 +8,9 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Verb form drills
 - Alphabet lessons: letters, accents and letter pairs, with their names and sounds
 - Speaking practice: the browser's speech service says what it heard, or learners record themselves and compare
+- Three short questions at the start: the goal, the time available and the level decide which words come first
+- An easy first session after a week or more away, with the backlog spread over the next days
+- Progress shown as things you can do, such as ordering food
 - A daily session that mixes reviews, new words, listening and speaking
 - Four games with a best score to beat: Chain (spoken), Match, Builder and Sharp ears
 - Everyday expressions and sayings, with where they are used and who you can say them to
@@ -73,6 +76,7 @@ Optional files, named in `pack.json`:
 | `stories` | `stories.json` | `stories` (`id`, `after` = words learned before it opens, `title`, `titleTranslation`, `lines`, `words` = meanings, optional `source`) and `words`, meanings shared by all of them. Words missing from both are looked up in the cards; the check fails if any word has no meaning. |
 | `conversations` | `conversations.json` | `again` (what a partner says when they do not understand) and `conversations` (`id`, `after`, `title`, `titleTranslation`, `partner`, `setting`, `turns`). Each turn has a line, a `goal` in English and `replies`. A reply is chosen when any of its `keys` is heard; the first match wins, so put "no" before "yes". |
 | `expressions` | `expressions.json` | `expressions`: `id`, `kind` (`everyday` or `culture`), `text`, `meaning`, `who` (`anyone` or `friends`), `where`, `use`, `example`, `exampleTranslation`. Optional: `literal`, `textbook`, `romanization`, and `avoid`, the ids of expressions too close in meaning to share a quiz question. |
+| `abilities` | `abilities.json` | `abilities`: `id`, `text` (completes "You can"), `cards`, and optional `topic`, which ties it to a goal in `assets/js/goals.js`. Reached when four in five of its cards are well remembered. |
 
 `speechLang` picks the voice (`es-MX`). Set `hasArticles` to `false` for a language without articles.
 

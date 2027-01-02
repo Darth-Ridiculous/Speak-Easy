@@ -5,6 +5,109 @@
  },
  "conversations": [
   {
+   "id": "ru-t0",
+   "after": 20,
+   "title": "Новая соседка",
+   "titleTranslation": "A new neighbor",
+   "partner": "Anna, your neighbor",
+   "setting": "You meet your new neighbor one morning.",
+   "turns": [
+    {
+     "text": "Здравствуйте! Как дела?",
+     "translation": "Hello! How are you?",
+     "goal": "Say how you are.",
+     "replies": [
+      {
+       "text": "Не очень хорошо.",
+       "translation": "Not very well.",
+       "keys": [
+        "не очень",
+        "плохо",
+        "нехорошо"
+       ],
+       "answer": "Очень жаль.",
+       "answerTranslation": "That's a pity."
+      },
+      {
+       "text": "Хорошо, спасибо.",
+       "translation": "Fine, thank you.",
+       "keys": [
+        "хорошо",
+        "нормально",
+        "отлично",
+        "неплохо",
+        "спасибо"
+       ],
+       "answer": "Отлично!",
+       "answerTranslation": "Great!"
+      }
+     ]
+    },
+    {
+     "text": "Я Анна. А вы кто?",
+     "translation": "I'm Anna. And who are you?",
+     "goal": "Say “Я” and your name.",
+     "replies": [
+      {
+       "text": "Я Алекс.",
+       "translation": "I'm Alex.",
+       "keys": [
+        "я",
+        "меня зовут"
+       ],
+       "answer": "Очень приятно.",
+       "answerTranslation": "Nice to meet you."
+      }
+     ]
+    },
+    {
+     "text": "Вы хотите чай?",
+     "translation": "Would you like tea?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Нет, спасибо.",
+       "translation": "No, thank you.",
+       "keys": [
+        "нет",
+        "не хочу"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "Да, пожалуйста.",
+       "translation": "Yes, please.",
+       "keys": [
+        "да",
+        "пожалуйста",
+        "хочу"
+       ],
+       "answer": "Хорошо. Вот ваш чай.",
+       "answerTranslation": "All right. Here is your tea."
+      }
+     ]
+    },
+    {
+     "text": "До свидания!",
+     "translation": "Goodbye!",
+     "goal": "Say goodbye.",
+     "replies": [
+      {
+       "text": "До свидания!",
+       "translation": "Goodbye!",
+       "keys": [
+        "до свидания",
+        "пока",
+        "до завтра",
+        "всего доброго"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "ru-t1",
    "after": 50,
    "title": "В кафе",

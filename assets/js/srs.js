@@ -1,8 +1,10 @@
 // Leitner scheduler. Dates are local YYYY-MM-DD strings, so string comparison works.
 import { addDays } from './util.js';
+import { coreCards, goalTopics } from './goals.js';
 
 const INTERVALS = [0, 1, 3, 7, 14, 30]; // days, for boxes 1 to 6
 const TRICKY_LAPSES = 4;
+const SPREAD_PER_DAY = 15;
 const TRICKY_CLEARED_BOX = 4;
 
 export function newEntry(today) {
@@ -57,14 +59,31 @@ export function trickyCards(pack, entries) {
   });
 }
 
-/** The next unlearned card: from the chosen topic first, then in teaching order. */
-export const nextNewCard = (pack, entries, topicId) => newCards(pack, entries, topicId, 1)[0] || null;
+/**
+ * The next unlearned cards: a topic picked by hand first, then the basics, then the topics
+ * of the learner's goal, then the usual order.
+ */
+export function newCards(pack, progress, count) {
+  const cardsOf = (topic) => (topic?.cards || []).map((id) => pack.byId.get(id));
+  const ordered = new Set([
+    ...cardsOf(pack.topics.find((t) => t.id === progress.topic)),
+    ...coreCards(pack),
+    ...goalTopics(pack, progress).flatMap(cardsOf),
+    ...pack.cards,
+  ]);
+  return [...ordered].filter((card) => !Object.hasOwn(progress.cards, card.id)).slice(0, count);
+}
 
-/** The next unlearned cards, in the same order. */
-export function newCards(pack, entries, topicId, count) {
-  const topic = pack.topics.find((t) => t.id === topicId);
-  const ordered = new Set([...(topic?.cards || []).map((id) => pack.byId.get(id)), ...pack.cards]);
-  return [...ordered].filter((card) => !Object.hasOwn(entries, card.id)).slice(0, count);
+export const nextNewCard = (pack, progress) => newCards(pack, progress, 1)[0] || null;
+
+/**
+ * After a long break, moves what is still due onto the days ahead so that no day is a pile.
+ * Returns { moved, days }.
+ */
+export function spreadDue(pack, entries, today) {
+  const due = dueCards(pack, entries, today);
+  due.forEach((card, i) => { entries[card.id].due = addDays(today, 1 + Math.floor(i / SPREAD_PER_DAY)); });
+  return { moved: due.length, days: Math.ceil(due.length / SPREAD_PER_DAY) };
 }
 
 /** Reviews falling due on each of the next days; overdue ones count as today. */
