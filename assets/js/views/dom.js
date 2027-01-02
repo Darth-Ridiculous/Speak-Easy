@@ -21,10 +21,20 @@ export function target(pack, tag, text, attrs = {}) {
 
 /** Buttons that say a text at normal and at slow speed. `what` completes the spoken label. */
 export function playButtons(pack, text, what = 'word') {
-  if (!canSpeak(pack)) return null;
+  if (!canSpeak(pack)) {
+    return pack.audioLink && /^[\p{L}\p{M}]+$/u.test(text)
+      ? el('a', { href: pack.audioLink.replace('{word}', encodeURIComponent(text)), target: '_blank', rel: 'noopener noreferrer', class: 'hear' }, `Hear it on ${pack.audioName}`)
+      : null;
+  }
   return el('div', { class: 'pair' },
     button('Listen', () => speak(pack, text), { class: 'listen', 'aria-label': `Listen to ${what}` }),
     button('Slowly', () => speak(pack, text, { slow: true }), { class: 'listen', 'aria-label': `Listen to ${what} slowly` }));
+}
+
+/** How to say a text, where the pack knows. */
+export function soundsLike(pack, text) {
+  const reading = pack.read(text);
+  return reading ? el('p', { class: 'muted' }, 'Sounds like: ', reading) : null;
 }
 
 /** Says a word as it appears, unless turned off in Settings. */
@@ -49,7 +59,7 @@ export function verbTable(pack, card) {
   return el('details', {},
     el('summary', {}, `Forms (${pack.verbLabels[card.id] || 'present'})`),
     el('table', {}, el('tbody', {}, forms.map((form, i) => form && el('tr', {},
-      target(pack, 'th', pack.persons[i], { scope: 'row' }), target(pack, 'td', form))))));
+      el('th', { scope: 'row', lang: pack.personsLang }, pack.persons[i]), target(pack, 'td', form))))));
 }
 
 export function button(label, onclick, attrs = {}) {
@@ -237,6 +247,7 @@ export function sentenceBlock(pack, card) {
   if (!card.sentence) return null;
   return el('div', { class: 'sentence' },
     target(pack, 'p', card.sentence, { class: 'lead' }),
+    soundsLike(pack, card.sentence),
     el('p', { class: 'muted' }, card.sentenceTranslation || ''),
     playButtons(pack, card.sentence, 'sentence'));
 }

@@ -2,7 +2,7 @@
 // Views take ctx: { pack, go, render }.
 import * as store from '../store.js';
 import { textOf, weakDue, weakItems } from '../weak.js';
-import { canRecognise, canRecord } from '../mic.js';
+import { canCheck, canRecord } from '../mic.js';
 import { speakStep } from './speak.js';
 import {
   el, target, button, statement, actions,
@@ -20,7 +20,7 @@ const spots = (n) => `${n} weak ${n === 1 ? 'spot' : 'spots'}`;
 /** The value of the Weak spots row, or null when there is nothing to work on. */
 export function weakValue(pack) {
   const progress = store.langProgress(pack.id);
-  if (!(canRecognise || canRecord) || weakItems(pack, progress).length === 0) return null;
+  if (!(canCheck(pack) || canRecord) || weakItems(pack, progress).length === 0) return null;
   const due = weakDue(pack, progress).length;
   return due ? `${due} to fix` : 'Back tomorrow';
 }

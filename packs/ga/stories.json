@@ -1,0 +1,263 @@
+{
+ "words": {
+  "atá": "is, are",
+  "ann": "there",
+  "is": "is (who, what, liking)",
+  "mise": "me, myself",
+  "niamh": "Niamh (a name)",
+  "liam": "Liam (a name)",
+  "máire": "Máire (a name)",
+  "a": "(part of “a deir”, says)",
+  "isteach": "in, inside",
+  "go": "(turns an adjective into how something is)",
+  "raibh": "may there be (in “go raibh maith agat”)",
+  "an": "the",
+  "sa": "in the",
+  "chaifé": "café",
+  "ní": "not",
+  "léi": "with her",
+  "t": "(joins “an” to a vowel)",
+  "úr": "fresh",
+  "deas": "nice",
+  "deir": "says",
+  "é": "it",
+  "ag": "at; -ing",
+  "chistin": "kitchen",
+  "bhfuil": "is (in questions)",
+  "mbord": "table",
+  "fanacht": "waiting",
+  "féach": "look",
+  "bhainne": "milk",
+  "téann": "goes",
+  "chuig": "to",
+  "fharraige": "sea",
+  "ciúin": "calm, quiet",
+  "itheann": "eats",
+  "na": "the (several)",
+  "páistí": "children",
+  "úlla": "apples",
+  "snámh": "swimming",
+  "mháthair": "mother",
+  "bhí": "was",
+  "acu": "they had (at them)",
+  "mhéad": "much, many",
+  "air": "on it",
+  "fiche": "twenty",
+  "euro": "euros",
+  "bhean": "woman",
+  "deich": "ten",
+  "leat": "with you",
+  "leabhair": "books",
+  "ól": "drinking",
+  "léim": "I read"
+ },
+ "stories": [
+  {
+   "id": "ga-s0",
+   "after": 25,
+   "title": "Cé atá ann?",
+   "titleTranslation": "Who's there?",
+   "lines": [
+    {
+     "text": "Haigh! Cé atá ann?",
+     "translation": "Hi! Who's there?"
+    },
+    {
+     "text": "Is mise Niamh.",
+     "translation": "I'm Niamh."
+    },
+    {
+     "text": "Conas atá tú, a Niamh?",
+     "translation": "How are you, Niamh?"
+    },
+    {
+     "text": "Tá mé fuar!",
+     "translation": "I'm cold!"
+    },
+    {
+     "text": "Tar isteach. Tá tae anseo.",
+     "translation": "Come in. There is tea here."
+    },
+    {
+     "text": "Go raibh maith agat!",
+     "translation": "Thank you!"
+    },
+    {
+     "text": "Tá an tae te. Tá mé sásta anois.",
+     "translation": "The tea is hot. I'm happy now."
+    }
+   ],
+   "words": {
+    "a": "(used when calling someone)",
+    "go": "(part of “go raibh maith agat”, thank you)"
+   }
+  },
+  {
+   "id": "ga-s1",
+   "after": 100,
+   "title": "Tae nó caife?",
+   "titleTranslation": "Tea or coffee?",
+   "lines": [
+    {
+     "text": "Tá Liam agus Máire sa chaifé.",
+     "translation": "Liam and Máire are in the café."
+    },
+    {
+     "text": "Is maith le Liam tae.",
+     "translation": "Liam likes tea."
+    },
+    {
+     "text": "Ní maith le Máire tae. Is maith léi caife.",
+     "translation": "Máire doesn't like tea. She likes coffee."
+    },
+    {
+     "text": "Tá an caife te agus tá an t-arán úr.",
+     "translation": "The coffee is hot and the bread is fresh."
+    },
+    {
+     "text": "“Tá sé go deas anseo,” a deir Máire.",
+     "translation": "“It's nice here,” says Máire."
+    },
+    {
+     "text": "Tá an bille beag freisin.",
+     "translation": "The bill is small too."
+    },
+    {
+     "text": "“Is lá maith é!” a deir Liam.",
+     "translation": "“It's a good day!” says Liam."
+    }
+   ]
+  },
+  {
+   "id": "ga-s2",
+   "after": 100,
+   "title": "Cá bhfuil an cat?",
+   "titleTranslation": "Where is the cat?",
+   "lines": [
+    {
+     "text": "Tá cat beag ag Niamh.",
+     "translation": "Niamh has a small cat."
+    },
+    {
+     "text": "Níl an cat sa chistin.",
+     "translation": "The cat is not in the kitchen."
+    },
+    {
+     "text": "Níl sé ar an leaba.",
+     "translation": "It is not on the bed."
+    },
+    {
+     "text": "Cá bhfuil sé?",
+     "translation": "Where is it?"
+    },
+    {
+     "text": "Tá bainne ar an mbord.",
+     "translation": "There is milk on the table."
+    },
+    {
+     "text": "Tá Niamh ag fanacht.",
+     "translation": "Niamh is waiting."
+    },
+    {
+     "text": "Féach! Tá an cat anseo anois.",
+     "translation": "Look! The cat is here now."
+    },
+    {
+     "text": "Tá sé ag ól an bhainne.",
+     "translation": "It is drinking the milk."
+    }
+   ]
+  },
+  {
+   "id": "ga-s3",
+   "after": 200,
+   "title": "Lá cois farraige",
+   "titleTranslation": "A day by the sea",
+   "lines": [
+    {
+     "text": "Tá sé te inniu.",
+     "translation": "It is hot today."
+    },
+    {
+     "text": "Téann an teaghlach chuig an trá.",
+     "translation": "The family goes to the beach."
+    },
+    {
+     "text": "Tá an fharraige gorm agus ciúin.",
+     "translation": "The sea is blue and calm."
+    },
+    {
+     "text": "Itheann na páistí úlla.",
+     "translation": "The children eat apples."
+    },
+    {
+     "text": "Tá an madra ag snámh.",
+     "translation": "The dog is swimming."
+    },
+    {
+     "text": "“Tá an t-uisce fuar!” a deir an mháthair.",
+     "translation": "“The water is cold!” says the mother."
+    },
+    {
+     "text": "Tráthnóna, tá siad tuirseach.",
+     "translation": "In the evening, they are tired."
+    },
+    {
+     "text": "Bhí lá iontach acu.",
+     "translation": "They had a wonderful day."
+    }
+   ]
+  },
+  {
+   "id": "ga-s4",
+   "after": 200,
+   "title": "An leabhar glas",
+   "titleTranslation": "The green book",
+   "lines": [
+    {
+     "text": "Tá leabhar glas sa siopa.",
+     "translation": "There is a green book in the shop."
+    },
+    {
+     "text": "Is maith le Liam an leabhar.",
+     "translation": "Liam likes the book."
+    },
+    {
+     "text": "“Cé mhéad atá air?”",
+     "translation": "“How much is it?”"
+    },
+    {
+     "text": "“Fiche euro,” a deir an bhean.",
+     "translation": "“Twenty euros,” says the woman."
+    },
+    {
+     "text": "Níl ach deich euro ag Liam.",
+     "translation": "Liam has only ten euros."
+    },
+    {
+     "text": "“An maith leat leabhair?” a deir sí.",
+     "translation": "“Do you like books?” she says."
+    },
+    {
+     "text": "“Is maith. Léim gach oíche.”",
+     "translation": "“Yes. I read every night.”"
+    },
+    {
+     "text": "“Deich euro, mar sin,” a deir an bhean.",
+     "translation": "“Ten euros, then,” says the woman."
+    },
+    {
+     "text": "Tá Liam an-sásta.",
+     "translation": "Liam is very happy."
+    }
+   ],
+   "words": {
+    "an": "the; starts a yes or no question",
+    "ach": "only (after “níl”)",
+    "sin": "then (in “mar sin”)",
+    "mar": "so (in “mar sin”)",
+    "ag": "at; Liam has"
+   }
+  }
+ ]
+}

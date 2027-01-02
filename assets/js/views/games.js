@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import * as srs from '../srs.js';
 import { canSpeak, speak } from '../speech.js';
-import { canRecognise, recognise } from '../mic.js';
+import { canCheck, recognise } from '../mic.js';
 import {
   GAME_MIN_WORDS, builderPoints, builderRounds, byStrength, chainTiles, chainWords, dealPairs, earOptions, matchChain,
   scramble,
@@ -369,7 +369,7 @@ function earsRound(ctx) {
 
 /* ---------- Chain ---------- */
 
-let hearing = canRecognise; // false once this browser refuses; words are then tapped after saying them
+let hearing = true; // false once this browser refuses; words are then tapped after saying them
 
 function chainRound(ctx) {
   const { pack, render } = ctx;
@@ -497,7 +497,7 @@ function chainRound(ctx) {
     );
   }, () => 'Tap and say the chain');
 
-  if (hearing) {
+  if (hearing && canCheck(pack)) {
     area.append(mic.node, el('p', { class: 'muted' }, 'An approximate check. This app keeps no recording, but Apple or Google may process your voice to recognize the words.'));
     bar.append(button('Tap the words instead', () => sayThenTap('Say the chain aloud first. Then tap the words in order.'), { class: 'quiet' }));
   } else sayThenTap('Say the chain aloud. Then tap the words in order.');

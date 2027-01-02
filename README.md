@@ -73,7 +73,8 @@ Optional files, named in `pack.json`:
 | Key | File | Holds |
 |---|---|---|
 | `cloze` | `cloze.json` | `{"<card id>": "form in the sentence"}`, or `null` for no gap. A card may carry `cloze` itself instead. |
-| `verbs` | `verbs.json` | `persons`, `verbs` (`{"<card id>": [forms]}`, `null` for unused forms) and optional `labels` such as `"future"` |
+| `verbs` | `verbs.json` | `persons`, `verbs` (`{"<card id>": [forms]}`, `null` for unused forms) and optional `labels` such as `"future"`. Where the person is part of the form, write whole forms, give `persons` in English with `personsLang: "en"`, and list other right answers in `also`, lined up with the persons. |
+| `readings` | `readings.json` | `words`: how each word sounds to an English speaker, for languages phones rarely speak. Shown with words, sentences, expressions and conversations; the check fails if any word is missing. |
 | `topics` | `topics.json` | `topics`: `id`, `name`, `cards` |
 | `script` | `alphabet.json` | `name`, `groups` and `letters` for the alphabet lessons. `"familiar": true` marks a script learners can already read, so words are not held back. `avoid` lists letters that share a sound. |
 | `stories` | `stories.json` | `stories` (`id`, `after` = words learned before it opens, `title`, `titleTranslation`, `lines`, `words` = meanings, optional `source`) and `words`, meanings shared by all of them. Words missing from both are looked up in the cards; the check fails if any word has no meaning. |
@@ -82,7 +83,7 @@ Optional files, named in `pack.json`:
 | `abilities` | `abilities.json` | `abilities`: `id`, `text` (completes "You can"), `cards`, `talk` (the conversation that proves it), and optional `topic`, which ties it to a goal in `assets/js/goals.js`. Reached when four in five of its cards are well remembered and the conversation is finished, which takes at least half its replies (three quarters from 75 words, and full phrases from 150) spoken without hints wherever speech can be checked. |
 | `songs` | `songs.json` | `songs`, public domain only (`id`, `title`, `titleTranslation`, `origin`, `lines` with `text` and `translation`; for a tune also `bpm` and `notes` on every line, such as `C4 F#4:.5`, where the number after the colon is beats) and `modern` (`title`, `artist`, `about`, `words`), which never includes lyrics. |
 
-`speechLang` picks the voice (`es-MX`). Set `hasArticles` to `false` for a language without articles.
+`speechLang` picks the voice (`es-MX`). Set `hasArticles` to `false` for a language without articles. Set `recognition` to `false` where phones cannot understand the language: learners then record themselves and compare. `audioLink` (with `{word}` in it) and `audioName` point to recordings of single words, offered when the phone has no voice.
 
 To add a language, create its folder and add one line to `packs/index.json`.
 

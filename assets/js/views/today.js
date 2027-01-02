@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import * as srs from '../srs.js';
 import { canSpeak } from '../speech.js';
-import { canRecognise, canRecord } from '../mic.js';
+import { canCheck, canRecord } from '../mic.js';
 import {
   countSteps, easyPlan, planMinutes, todayPlan,
 } from '../today.js';
@@ -54,7 +54,7 @@ function plan(pack) {
   return todayPlan(pack, progress, {
     newCount: lettersLeft(pack, progress) > 0 ? 0 : store.newRemaining(pack.id),
     canListen: canSpeak(pack),
-    canTalk: canRecognise || canRecord,
+    canTalk: canCheck(pack) || canRecord,
     expression: newExpression(pack),
     writing: store.typedModeFor(pack) !== 'off',
   });

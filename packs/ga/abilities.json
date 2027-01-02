@@ -1,0 +1,192 @@
+{
+ "abilities": [
+  {
+   "id": "greet",
+   "text": "say hello, please and thank you",
+   "cards": [
+    "ga-0001",
+    "ga-0002",
+    "ga-0003",
+    "ga-0004",
+    "ga-0007"
+   ],
+   "talk": "ga-t0"
+  },
+  {
+   "id": "people-words",
+   "text": "introduce yourself",
+   "cards": [
+    "ga-0018",
+    "ga-0011",
+    "ga-0012",
+    "ga-0024",
+    "ga-0026"
+   ],
+   "talk": "ga-t0"
+  },
+  {
+   "id": "ask",
+   "text": "ask simple questions",
+   "cards": [
+    "ga-0019",
+    "ga-0020",
+    "ga-0021",
+    "ga-0022",
+    "ga-0025",
+    "ga-0010"
+   ],
+   "talk": "ga-tickets"
+  },
+  {
+   "id": "count",
+   "text": "say how many you want",
+   "cards": [
+    "ga-0042",
+    "ga-0043",
+    "ga-0044",
+    "ga-0045",
+    "ga-0046",
+    "ga-0047",
+    "ga-0048",
+    "ga-0049",
+    "ga-0050",
+    "ga-0051"
+   ],
+   "talk": "ga-tickets"
+  },
+  {
+   "id": "food",
+   "text": "order food and drink",
+   "topic": "food",
+   "cards": [
+    "ga-0034",
+    "ga-0004",
+    "ga-0053",
+    "ga-0054",
+    "ga-0055",
+    "ga-0056",
+    "ga-0137",
+    "ga-0138"
+   ],
+   "talk": "ga-t1"
+  },
+  {
+   "id": "family",
+   "text": "talk about your family",
+   "topic": "people",
+   "cards": [
+    "ga-0068",
+    "ga-0069",
+    "ga-0071",
+    "ga-0072",
+    "ga-0073",
+    "ga-0074",
+    "ga-0067"
+   ],
+   "talk": "ga-family"
+  },
+  {
+   "id": "days",
+   "text": "make plans for the week",
+   "topic": "time",
+   "cards": [
+    "ga-0174",
+    "ga-0175",
+    "ga-0176",
+    "ga-0177",
+    "ga-0178",
+    "ga-0179",
+    "ga-0180"
+   ],
+   "talk": "ga-plans"
+  },
+  {
+   "id": "around",
+   "text": "ask for directions",
+   "topic": "travel",
+   "cards": [
+    "ga-0021",
+    "ga-0005",
+    "ga-0152",
+    "ga-0155",
+    "ga-0192",
+    "ga-0193",
+    "ga-0194"
+   ],
+   "talk": "ga-around"
+  },
+  {
+   "id": "shop",
+   "text": "go shopping",
+   "topic": "travel",
+   "cards": [
+    "ga-0061",
+    "ga-0025",
+    "ga-0162",
+    "ga-0190",
+    "ga-0191",
+    "ga-0182",
+    "ga-0185"
+   ],
+   "talk": "ga-shop"
+  },
+  {
+   "id": "home",
+   "text": "describe your home",
+   "topic": "home",
+   "cards": [
+    "ga-0059",
+    "ga-0103",
+    "ga-0141",
+    "ga-0147",
+    "ga-0142",
+    "ga-0079",
+    "ga-0080"
+   ],
+   "talk": "ga-home"
+  },
+  {
+   "id": "trip",
+   "text": "check in to a hotel",
+   "topic": "travel",
+   "cards": [
+    "ga-0155",
+    "ga-0141",
+    "ga-0148",
+    "ga-0171",
+    "ga-0130",
+    "ga-0139"
+   ],
+   "talk": "ga-trip"
+  },
+  {
+   "id": "help",
+   "text": "tell a doctor what is wrong",
+   "topic": "health",
+   "cards": [
+    "ga-0127",
+    "ga-0188",
+    "ga-0187",
+    "ga-0198",
+    "ga-0052",
+    "ga-0114"
+   ],
+   "talk": "ga-help"
+  },
+  {
+   "id": "work",
+   "text": "talk about work and school",
+   "topic": "work",
+   "cards": [
+    "ga-0163",
+    "ga-0062",
+    "ga-0164",
+    "ga-0105",
+    "ga-0112",
+    "ga-0023",
+    "ga-0040"
+   ],
+   "talk": "ga-work"
+  }
+ ]
+}

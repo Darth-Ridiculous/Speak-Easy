@@ -114,7 +114,7 @@ export function storyView({ pack, go, id }) {
     chosen = node;
     node.setAttribute('aria-pressed', 'true');
     const plain = text.replace(/['’]$/, '’');
-    meaning.replaceChildren(target(pack, 'strong', plain), ` ${pack.meaningOf(story, text)}`);
+    meaning.replaceChildren(target(pack, 'strong', plain), ` ${[pack.read(text), pack.meaningOf(story, text)].filter(Boolean).join(', ')}`);
     if (sound) speak(pack, plain);
   };
   const wordNode = ({ text, isWord }, line) => {

@@ -87,7 +87,7 @@ export function verbsView(ctx) {
     if (result.correct) session.correct += 1;
     holder.append(verdictView({
       result,
-      spoken: `${pack.persons[person]}, ${form}`,
+      spoken: pack.personsLang === pack.id ? `${pack.persons[person]}, ${form}` : form,
       body: [
         playButtons(pack, form, 'verb form'),
         verbTable(pack, card),
@@ -107,7 +107,7 @@ export function verbsView(ctx) {
   return [
     hero(
       heading(`Verbs, ${session.position + 1} of ${session.questions.length}`),
-      display(pack, [el('span', { 'data-person': '' }, pack.persons[person]), ' ', gap.node], {
+      display(pack, [el('span', { 'data-person': '', lang: pack.personsLang }, pack.persons[person]), pack.personsLang === pack.id ? ' ' : ': ', gap.node], {
         class: sizeClass(`${pack.persons[person]} ${form}`),
       }),
       el('p', { class: 'reading' }, target(pack, 'strong', card.word, { 'data-verb': '' }), `, ${card.translation}`,

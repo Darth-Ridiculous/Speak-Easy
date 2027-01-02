@@ -1,4 +1,4 @@
-import { meanings } from './stories.js';
+import { meanings, readingOf } from './stories.js';
 
 const requested = new Set();
 
@@ -28,7 +28,7 @@ async function optional(path, packUrl) {
 async function loadPack(entry) {
   const packUrl = new URL(entry.path, document.baseURI);
   const meta = await fetchJson(packUrl);
-  const [decks, cloze, verbs, topics, alphabet, reading, talks, spoken, skills, music] = await Promise.all([
+  const [decks, cloze, verbs, topics, alphabet, reading, talks, spoken, skills, music, sounds] = await Promise.all([
     Promise.all(meta.decks.map((path) => fetchJson(new URL(path, packUrl)))),
     optional(meta.cloze, packUrl),
     optional(meta.verbs, packUrl),
@@ -39,11 +39,14 @@ async function loadPack(entry) {
     optional(meta.expressions, packUrl),
     optional(meta.abilities, packUrl),
     optional(meta.songs, packUrl),
+    optional(meta.readings, packUrl),
   ]);
+  const read = (text) => (sounds && text ? readingOf(sounds.words, text) : null);
+  const withReading = (item, text) => (sounds && !item.romanization ? { ...item, romanization: read(text) } : item);
   const cards = decks
     .flatMap((deck) => deck.cards)
     .filter(isCard)
-    .map((card, index) => ({ ...card, cloze: cloze?.[card.id] ?? card.cloze ?? null, index }));
+    .map((card, index) => withReading({ ...card, cloze: cloze?.[card.id] ?? card.cloze ?? null, index }, card.word));
   if (cards.length === 0) throw new Error(`No cards in pack ${entry.id}`);
 
   const byId = new Map(cards.map((card) => [card.id, card]));
@@ -57,21 +60,30 @@ async function loadPack(entry) {
     bandSize: Number.isInteger(meta.bandSize) && meta.bandSize > 0 ? meta.bandSize : 50,
     hasArticles: meta.hasArticles !== false,
     speechLang: meta.speechLang || entry.id,
+    recognition: meta.recognition !== false, // false where no phone is known to understand the language
+    audioLink: meta.audioLink || null, // recordings of single words elsewhere, for languages without a voice
+    audioName: meta.audioName || '',
+    read, // how to say a text, for packs that list the sounds of their words
     course: cards, // what the pack teaches; cards also holds the learner's own words, see own.js
     cards,
     byId,
     persons: verbs?.persons || [],
+    personsLang: verbs?.personsLang || entry.id,
+    verbsAlso: verbs?.also || {}, // other right forms, in the same order
     verbs: verbs?.verbs || {},
     verbLabels: verbs?.labels || {},
     topics: (topics?.topics || [])
       .map((topic) => ({ ...topic, cards: topic.cards.filter((id) => byId.has(id)) }))
       .filter((topic) => topic.cards.length > 0),
-    alphabet: alphabet?.letters?.length ? alphabet : null,
+    alphabet: alphabet?.letters?.length ? {
+      ...alphabet,
+      letters: alphabet.letters.map((l) => (l.example ? { ...l, example: withReading(l.example, l.example.word) } : l)),
+    } : null,
     // True when learners cannot read the script yet, so letters come before words.
     newScript: Boolean(alphabet?.letters?.length) && !alphabet.familiar,
     stories: reading?.stories || [],
     conversations: talks?.conversations || [],
-    expressions: spoken?.expressions || [],
+    expressions: (spoken?.expressions || []).map((x) => withReading(x, x.text)),
     abilities: skills?.abilities || [],
     songs: music?.songs || [],
     modernSongs: music?.modern || [],

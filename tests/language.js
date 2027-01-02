@@ -65,12 +65,16 @@ suite(async ({ ids, seed, day, home, nav, main, btn, hear, ok, errs, fs, ROOT, r
       for (const turn of talk.turns) {
         if (!(await main(p)).includes(turn.text)) errs.push(`${talk.id} does not show "${turn.text}"`);
         await check(p, talk.id);
-        await hear(p, [turn.replies.at(-1).text]);
+        if (meta.recognition === false) {
+          await p.getByRole('button').filter({ hasText: turn.replies.at(-1).text }).last().click();
+          await p.waitForTimeout(50);
+          if (await btn(p, 'Continue').count()) await btn(p, 'Continue').click();
+        } else await hear(p, [turn.replies.at(-1).text]);
       }
-      await p.getByText(/without help/).waitFor();
+      await p.getByText(/without help|Conversation finished/).waitFor();
       done += 1;
     }
-    ok(true, `${done} conversations finished by speaking`);
+    ok(true, `${done} conversations finished`);
   };
 
   await Promise.all([

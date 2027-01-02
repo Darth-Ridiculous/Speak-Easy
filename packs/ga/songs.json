@@ -1,0 +1,99 @@
+{
+ "songs": [
+  {
+   "id": "ga-m1",
+   "title": "Óró, sé do bheatha 'bhaile",
+   "titleTranslation": "Oh, welcome home",
+   "origin": "Traditional. Petrie printed the tune in 1855. This is the chorus.",
+   "lines": [
+    {
+     "text": "Óró, sé do bheatha 'bhaile!",
+     "translation": "Oh, welcome home!"
+    },
+    {
+     "text": "Óró, sé do bheatha 'bhaile!",
+     "translation": "Oh, welcome home!"
+    },
+    {
+     "text": "Óró, sé do bheatha 'bhaile",
+     "translation": "Oh, welcome home"
+    },
+    {
+     "text": "anois ar theacht an tsamhraidh!",
+     "translation": "now that summer is coming!"
+    }
+   ]
+  },
+  {
+   "id": "ga-m2",
+   "title": "Dúlamán",
+   "titleTranslation": "Seaweed",
+   "origin": "Traditional, from Donegal. This is the chorus.",
+   "lines": [
+    {
+     "text": "Dúlamán na binne buí, dúlamán Gaelach,",
+     "translation": "Seaweed from the yellow cliff, Irish seaweed,"
+    },
+    {
+     "text": "dúlamán na farraige, b'fhearr a bhí in Éirinn.",
+     "translation": "seaweed from the ocean, the best in all of Ireland."
+    }
+   ]
+  }
+ ],
+ "modern": [
+  {
+   "title": "Theme from Harry's Game",
+   "artist": "Clannad",
+   "about": "1982 television theme that was a hit in Ireland and Britain",
+   "words": [
+    {
+     "text": "soir",
+     "meaning": "to the east"
+    },
+    {
+     "text": "siar",
+     "meaning": "to the west"
+    },
+    {
+     "text": "gealach",
+     "meaning": "moon"
+    },
+    {
+     "text": "grian",
+     "meaning": "sun"
+    }
+   ]
+  },
+  {
+   "title": "Tóg É Go Bog É",
+   "artist": "Kíla",
+   "about": "A lively song whose title means \"take it easy\"",
+   "words": [
+    {
+     "text": "tóg",
+     "meaning": "take"
+    },
+    {
+     "text": "bog",
+     "meaning": "soft"
+    }
+   ]
+  },
+  {
+   "title": "Ceol an Ghrá",
+   "artist": "Sandie Jones",
+   "about": "Ireland's 1972 Eurovision song, the only one it has sent in Irish",
+   "words": [
+    {
+     "text": "ceol",
+     "meaning": "music"
+    },
+    {
+     "text": "grá",
+     "meaning": "love"
+    }
+   ]
+  }
+ ]
+}

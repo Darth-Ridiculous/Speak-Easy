@@ -1,6 +1,7 @@
 // Makes one page with everything a language says, for a fluent speaker to check.
 // Run from the repository root: node scripts/review-sheet.mjs <language id> <file to write>
 import { readFileSync, writeFileSync } from 'node:fs';
+import { readingOf } from '../assets/js/stories.js';
 
 const [id, out] = process.argv.slice(2);
 if (!id || !out) {
@@ -23,21 +24,23 @@ const row = (key, text, meaning, more = '') => {
 const section = (title, ask, rows) => (rows.length
   ? `<details><summary>${title} (${rows.length})</summary><p>${ask}</p><table>${rows.join('')}</table></details>` : '');
 
+const sounds = load('readings')?.words;
+const say = (text) => (sounds && readingOf(sounds, text) ? `Sounds like: ${safe(readingOf(sounds, text))}<br>` : '');
 const cards = meta.decks.flatMap((deck) => read(deck).cards);
 const verbs = load('verbs');
 const verbOf = (card) => (verbs?.verbs[card.id]
-  ? `<br>${own(verbs.verbs[card.id].map((form, i) => form && `${verbs.persons[i]} ${form}`).filter(Boolean).join(', '))}` : '');
+  ? `<br>${own(verbs.verbs[card.id].map((form, i) => form && (verbs.personsLang ? form : `${verbs.persons[i]} ${form}`)).filter(Boolean).join(', '))}` : '');
 const talks = load('conversations');
 
 const body = [
   section('Words', 'Is this what people say today? Is the meaning right, and the sentence natural?', cards.map((c) => row(
     c.id, c.stressed || c.word, c.translation,
-    `${own(c.sentence)}<br>${safe(c.sentenceTranslation)}${c.trap ? `<br><i>${safe(c.trap)}</i>` : ''}${verbOf(c)}`,
+    `${say(c.word)}${own(c.sentence)}<br>${safe(c.sentenceTranslation)}${c.trap ? `<br><i>${safe(c.trap)}</i>` : ''}${verbOf(c)}`,
   ))),
   section('Alphabet', 'Is each sound described well for an English speaker?', (load('script')?.letters || [])
-    .map((l) => row(l.id, `${l.upper} ${l.lower}`, l.sound, safe(l.hint || l.note || '')))),
+    .map((l) => row(l.id, `${l.upper} ${l.lower}`, l.sound, `${l.example ? `${own(l.example.word)}: ${safe(l.example.translation)}<br>` : ''}${safe(l.hint || l.note || '')}`))),
   section('Expressions', 'Do people really say this? Is the note about who to say it to right?', (load('expressions')?.expressions || [])
-    .map((x) => row(x.id, x.text, x.meaning, `${safe(x.use)} ${x.who === 'friends' ? 'Only with friends.' : 'With anyone.'} ${safe(x.where)}<br>${own(x.example)}<br>${safe(x.exampleTranslation)}`))),
+    .map((x) => row(x.id, x.text, x.meaning, `${say(x.text)}${safe(x.use)} ${x.who === 'friends' ? 'Only with friends.' : 'With anyone.'} ${safe(x.where)}<br>${own(x.example)}<br>${safe(x.exampleTranslation)}`))),
   section('Conversations', 'Would a real person say these lines, and do the replies fit?', (talks?.conversations || [])
     .flatMap((t) => t.turns.map((turn, i) => row(
       `${t.id} line ${i + 1}`, turn.text, turn.translation,

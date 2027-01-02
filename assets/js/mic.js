@@ -3,6 +3,8 @@
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 export const canRecognise = Boolean(Recognition);
+/** Whether what is said in this language can be checked. */
+export const canCheck = (pack) => canRecognise && pack.recognition;
 export const canRecord = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 
 const MAX_MS = 12000;

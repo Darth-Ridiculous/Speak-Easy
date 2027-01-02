@@ -1,0 +1,277 @@
+{
+ "expressions": [
+  {
+   "id": "ga-x01",
+   "kind": "everyday",
+   "text": "Maith thú!",
+   "meaning": "Well done!",
+   "literal": "Good you!",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "Praise for anything done well, big or small.",
+   "example": "Tá an obair déanta? Maith thú!",
+   "exampleTranslation": "The work is done? Well done!",
+   "avoid": [
+    "ga-x09"
+   ]
+  },
+  {
+   "id": "ga-x02",
+   "kind": "everyday",
+   "text": "Fadhb ar bith",
+   "meaning": "No problem",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "The usual answer when someone thanks you or says sorry.",
+   "example": "Tá brón orm! Fadhb ar bith.",
+   "exampleTranslation": "I'm sorry! No problem.",
+   "avoid": [
+    "ga-x03"
+   ]
+  },
+  {
+   "id": "ga-x03",
+   "kind": "everyday",
+   "text": "Ceart go leor",
+   "meaning": "OK, all right",
+   "literal": "Right enough",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "Agrees to something, or says that something is fine but not special.",
+   "example": "Ar a hocht? Ceart go leor.",
+   "exampleTranslation": "At eight? OK.",
+   "avoid": [
+    "ga-x02"
+   ]
+  },
+  {
+   "id": "ga-x04",
+   "kind": "everyday",
+   "text": "Aon scéal?",
+   "meaning": "What's new?",
+   "literal": "Any story?",
+   "textbook": "Conas atá tú?",
+   "who": "friends",
+   "where": "Everywhere Irish is spoken",
+   "use": "How friends open a chat. You can answer \"scéal ar bith\", nothing new.",
+   "example": "Haigh, a Liam! Aon scéal?",
+   "exampleTranslation": "Hi, Liam! What's new?"
+  },
+  {
+   "id": "ga-x05",
+   "kind": "everyday",
+   "text": "Tóg go bog é",
+   "meaning": "Take it easy",
+   "literal": "Take it softly",
+   "who": "friends",
+   "where": "Everywhere Irish is spoken",
+   "use": "Calms someone down, or says goodbye to a friend.",
+   "example": "Slán, a Niamh. Tóg go bog é.",
+   "exampleTranslation": "Bye, Niamh. Take it easy.",
+   "avoid": [
+    "ga-x06"
+   ]
+  },
+  {
+   "id": "ga-x06",
+   "kind": "everyday",
+   "text": "Slán go fóill",
+   "meaning": "Bye for now",
+   "literal": "Safe for a while",
+   "textbook": "Slán",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "A lighter goodbye, for someone you will see again soon.",
+   "example": "Caithfidh mé imeacht. Slán go fóill!",
+   "exampleTranslation": "I have to leave. Bye for now!",
+   "avoid": [
+    "ga-x05",
+    "ga-x08"
+   ]
+  },
+  {
+   "id": "ga-x07",
+   "kind": "everyday",
+   "text": "Dia is Muire duit",
+   "meaning": "Hello to you too",
+   "literal": "God and Mary to you",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "The set answer to \"Dia duit\". Many people just say \"haigh\" now.",
+   "example": "Dia duit! Dia is Muire duit!",
+   "exampleTranslation": "Hello! Hello to you too!"
+  },
+  {
+   "id": "ga-x08",
+   "kind": "everyday",
+   "text": "Bíodh lá maith agat",
+   "meaning": "Have a good day",
+   "literal": "Let you have a good day",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "Said when leaving a shop or ending a call.",
+   "example": "Go raibh maith agat. Bíodh lá maith agat!",
+   "exampleTranslation": "Thank you. Have a good day!",
+   "avoid": [
+    "ga-x06"
+   ]
+  },
+  {
+   "id": "ga-x09",
+   "kind": "everyday",
+   "text": "Ar fheabhas",
+   "meaning": "Excellent",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "For food, music, news or how you feel.",
+   "example": "Bhí an bia ar fheabhas.",
+   "exampleTranslation": "The food was excellent.",
+   "avoid": [
+    "ga-x01"
+   ]
+  },
+  {
+   "id": "ga-x10",
+   "kind": "everyday",
+   "text": "Mar dhea",
+   "meaning": "Yeah, right",
+   "who": "friends",
+   "where": "Everywhere, and in Irish people's English too",
+   "use": "Put at the end to show you do not believe what was just said.",
+   "example": "Tá sé tinn, mar dhea.",
+   "exampleTranslation": "He's sick. Yeah, right."
+  },
+  {
+   "id": "ga-x11",
+   "kind": "culture",
+   "text": "Sláinte!",
+   "meaning": "Cheers!",
+   "literal": "Health!",
+   "who": "anyone",
+   "where": "Everywhere, in English too",
+   "use": "Said when people raise a glass of anything.",
+   "example": "Sláinte, a Mháire!",
+   "exampleTranslation": "Cheers, Máire!"
+  },
+  {
+   "id": "ga-x12",
+   "kind": "culture",
+   "text": "Céad míle fáilte",
+   "meaning": "A very warm welcome",
+   "literal": "A hundred thousand welcomes",
+   "who": "anyone",
+   "where": "On signs all over Ireland",
+   "use": "The best known Irish greeting. In a home, people simply say \"fáilte\".",
+   "example": "Céad míle fáilte go hÉirinn!",
+   "exampleTranslation": "A very warm welcome to Ireland!"
+  },
+  {
+   "id": "ga-x13",
+   "kind": "culture",
+   "text": "Is fearr Gaeilge bhriste ná Béarla cliste",
+   "meaning": "Just speak it, mistakes and all",
+   "literal": "Broken Irish is better than clever English",
+   "who": "anyone",
+   "where": "Schools and Irish classes",
+   "use": "The learner's motto. Use it when you are afraid of mistakes.",
+   "example": "Labhair liom! Is fearr Gaeilge bhriste ná Béarla cliste.",
+   "exampleTranslation": "Talk to me! Just speak it, mistakes and all.",
+   "avoid": [
+    "ga-x20"
+   ]
+  },
+  {
+   "id": "ga-x14",
+   "kind": "culture",
+   "text": "Níl aon tinteán mar do thinteán féin",
+   "meaning": "There's no place like home",
+   "literal": "There is no fireplace like your own fireplace",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "A proverb for coming home after a trip.",
+   "example": "Tá mé sa bhaile arís. Níl aon tinteán mar do thinteán féin.",
+   "exampleTranslation": "I'm home again. There's no place like home."
+  },
+  {
+   "id": "ga-x15",
+   "kind": "culture",
+   "text": "Ar scáth a chéile a mhaireann na daoine",
+   "meaning": "People need each other",
+   "literal": "People live in each other's shelter",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "A proverb about neighbors and helping out.",
+   "example": "Tá cabhair uaim. Ar scáth a chéile a mhaireann na daoine.",
+   "exampleTranslation": "I need help. People need each other."
+  },
+  {
+   "id": "ga-x16",
+   "kind": "culture",
+   "text": "Mol an óige agus tiocfaidh sí",
+   "meaning": "Praise children and they will do well",
+   "literal": "Praise youth and it will come",
+   "who": "anyone",
+   "where": "Schools and families",
+   "use": "A proverb about raising and teaching children.",
+   "example": "Maith thú, a Liam! Mol an óige agus tiocfaidh sí.",
+   "exampleTranslation": "Well done, Liam! Praise children and they will do well."
+  },
+  {
+   "id": "ga-x17",
+   "kind": "culture",
+   "text": "Go n-éirí leat",
+   "meaning": "Good luck",
+   "literal": "May it succeed with you",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "Before an exam, a trip or a game.",
+   "example": "Beidh cluiche ann amárach? Go n-éirí leat!",
+   "exampleTranslation": "There's a game tomorrow? Good luck!"
+  },
+  {
+   "id": "ga-x18",
+   "kind": "culture",
+   "text": "Nollaig shona duit",
+   "meaning": "Merry Christmas",
+   "literal": "Happy Christmas to you",
+   "who": "anyone",
+   "where": "Everywhere Irish is spoken",
+   "use": "To several people say \"Nollaig shona daoibh\".",
+   "example": "Nollaig shona duit, a Niamh!",
+   "exampleTranslation": "Merry Christmas, Niamh!",
+   "avoid": [
+    "ga-x19"
+   ]
+  },
+  {
+   "id": "ga-x19",
+   "kind": "culture",
+   "text": "Lá Fhéile Pádraig sona duit",
+   "meaning": "Happy Saint Patrick's Day",
+   "literal": "Happy feast day of Patrick to you",
+   "who": "anyone",
+   "where": "Everywhere, on March 17",
+   "use": "In English the short form is \"Paddy's Day\", never \"Patty's Day\".",
+   "example": "Lá Fhéile Pádraig sona duit, a Liam!",
+   "exampleTranslation": "Happy Saint Patrick's Day, Liam!",
+   "avoid": [
+    "ga-x18"
+   ]
+  },
+  {
+   "id": "ga-x20",
+   "kind": "culture",
+   "text": "Tír gan teanga, tír gan anam",
+   "meaning": "A country without its language has no soul",
+   "literal": "A country without a language, a country without a soul",
+   "who": "anyone",
+   "where": "Speeches, murals and T-shirts",
+   "use": "A motto of the movement to keep Irish alive.",
+   "example": "Labhraím Gaeilge gach lá. Tír gan teanga, tír gan anam.",
+   "exampleTranslation": "I speak Irish every day. A country without its language has no soul.",
+   "avoid": [
+    "ga-x13"
+   ]
+  }
+ ]
+}

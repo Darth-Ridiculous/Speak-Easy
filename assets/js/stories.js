@@ -19,6 +19,17 @@ export function splitLine(line) {
   return parts;
 }
 
+/** How to say a text, from a list of words and their sounds, or null if any word is not in it. */
+export function readingOf(list, text) {
+  let complete = true;
+  const sounds = splitLine(text).map((part) => {
+    if (!part.isWord) return part.text;
+    complete &&= Object.hasOwn(list, key(part.text));
+    return list[key(part.text)];
+  });
+  return complete ? sounds.join('') : null;
+}
+
 /**
  * Returns (story, word) => meaning or null. The story's own list wins, then the list
  * shared by the pack's stories, then the cards and their verb forms.

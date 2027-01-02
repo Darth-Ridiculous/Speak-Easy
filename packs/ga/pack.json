@@ -1,0 +1,28 @@
+{
+ "id": "ga",
+ "name": "Irish",
+ "nativeName": "Gaeilge",
+ "variant": "Standard",
+ "dir": "ltr",
+ "hasGender": true,
+ "hasArticles": false,
+ "script": "alphabet.json",
+ "speechLang": "ga-IE",
+ "recognition": false,
+ "audioLink": "https://www.teanglann.ie/en/fuaim/{word}",
+ "audioName": "Teanglann",
+ "accent": "#B84300",
+ "bandSize": 50,
+ "decks": [
+  "deck-01.json",
+  "deck-02.json"
+ ],
+ "readings": "readings.json",
+ "verbs": "verbs.json",
+ "topics": "topics.json",
+ "stories": "stories.json",
+ "conversations": "conversations.json",
+ "expressions": "expressions.json",
+ "abilities": "abilities.json",
+ "songs": "songs.json"
+}

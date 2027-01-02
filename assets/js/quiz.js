@@ -206,7 +206,8 @@ export function checkVerb(input, pack, card, person) {
   const form = verbForms(pack, card)[person];
   const pronouns = pack.persons[person].split(' / ');
   const elided = pronouns.filter((p) => p.endsWith('e')).map((p) => `${p.slice(0, -1)}'${form}`);
-  return checkForm(input, [form, ...pronouns.map((p) => `${p} ${form}`), ...elided], pack.id);
+  const also = pack.verbsAlso[card.id]?.[person] || [];
+  return checkForm(input, [form, ...also, ...pronouns.map((p) => `${p} ${form}`), ...elided], pack.id);
 }
 
 /* ---------- Letters ---------- */

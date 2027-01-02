@@ -5,7 +5,7 @@ import { shuffle } from '../util.js';
 import { optionsView } from './question.js';
 import {
   el, target, button, hero, heading, display, statement, actions, row, playButtons, autoplay, announce,
-  pageTitle,
+  pageTitle, soundsLike,
 } from './dom.js';
 
 const QUIZ_MIN = 4;
@@ -73,6 +73,7 @@ export function expressionStep(pack, x, { title, label, onNext }) {
       el('dl', { class: 'facts' }, facts.map(([name, value]) => el('div', {}, el('dt', {}, name), el('dd', {}, value)))),
       el('div', { class: 'sentence' },
         target(pack, 'p', x.example, { class: 'lead' }),
+        soundsLike(pack, x.example),
         el('p', { class: 'muted' }, x.exampleTranslation),
         playButtons(pack, x.example, 'example'))),
     actions(button(label, onNext, { class: 'primary' })),

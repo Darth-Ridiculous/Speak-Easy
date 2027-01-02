@@ -5,17 +5,17 @@ import * as srs from '../srs.js';
 import { replyKey } from '../weak.js';
 import { abilities, wordsToGo } from '../abilities.js';
 import { speak, stopSpeaking } from '../speech.js';
-import { canRecognise, recognise } from '../mic.js';
+import { canCheck, recognise } from '../mic.js';
 import { matchReply } from '../talk.js';
 import { words } from '../spoken.js';
 import { micControl } from './speak.js';
 import {
   el, target, button, hero, heading, statement, actions, row, display, announce, playButtons,
-  pageTitle,
+  pageTitle, soundsLike,
 } from './dom.js';
 
 let session = null; // { id, turn, before, unaided, said: [{ reply, turn }], feedback }
-let speechBlocked = !canRecognise;
+let refused = false; // this browser has turned speech checking down
 
 export function leaveTalk(route, id) {
   if (route !== 'talk' || session?.id !== id) session = null;
@@ -58,7 +58,7 @@ export function talksView({ pack, go }) {
     el('span', { class: 'sub' }, talk.titleTranslation),
   ];
   return [
-    pageTitle('Conversations', el('p', {}, `Listen, then answer aloud in your own words. ${levelFor(pack).full ? 'You know enough to use full phrases now.' : 'One key word is enough to be understood.'} Each one opens once you have learned its words.`)),
+    pageTitle('Conversations', el('p', {}, `${canCheck(pack) ? `Listen, then answer aloud in your own words. ${levelFor(pack).full ? 'You know enough to use full phrases now.' : 'One key word is enough to be understood.'}` : 'Read each line, then say your reply aloud.'} Each one opens once you have learned its words.`)),
     el('ul', { class: 'rows' }, pack.conversations.map((talk) => (toGo(pack, talk) === 0
       ? row(label(talk), isDone(pack, talk) ? 'Done' : 'To do', () => go(`talk/${talk.id}`))
       : el('li', { class: 'row' }, el('span', { class: 'muted' }, label(talk)),
@@ -78,6 +78,7 @@ export function talkView(ctx) {
 }
 
 function introView({ pack, render }, talk) {
+  const speechBlocked = refused || !canCheck(pack);
   return [
     hero(
       heading(target(pack, 'span', talk.title), { class: 'display display-m' }),
@@ -86,7 +87,7 @@ function introView({ pack, render }, talk) {
     el('p', {}, talk.setting),
     speechBlocked ? null : el('p', {}, `To finish it, say at least ${unaidedNeeded(talk)} of ${talk.turns.length} replies without opening the hints.${session.level.full ? ' Use full phrases, not single words.' : ''}`),
     el('p', { class: 'muted' }, speechBlocked
-      ? 'This browser cannot check speech. Say each reply aloud, then tap what you said.'
+      ? `${pack.recognition ? 'This browser cannot check speech' : `Phones cannot check spoken ${pack.name} yet`}. Say each reply aloud, then tap what you said.`
       : 'This app keeps no recording, but Apple or Google may process your voice to recognize the words.'),
     el('p', { class: 'muted' }, 'Written for Speak-Easy. A fluent speaker has not checked it.'),
     actions(button('Start', () => { session.turn = 0; render(); }, { class: 'primary' })),
@@ -94,6 +95,8 @@ function introView({ pack, render }, talk) {
 }
 
 function turnView({ pack, render }, talk) {
+  const isBlocked = () => refused || !canCheck(pack);
+  const speechBlocked = isBlocked();
   const turn = talk.turns[session.turn];
   const previous = session.said.at(-1);
   // The partner reacts to the last reply, then goes on.
@@ -115,7 +118,7 @@ function turnView({ pack, render }, talk) {
     session.said.push({ reply, turn });
     if (!helped) session.unaided += 1;
     // Without speech checking every reply is tapped, which says nothing about what is hard.
-    if (!speechBlocked && !reply.personal) {
+    if (!isBlocked() && !reply.personal) {
       store.noteSaid(pack.id, replyKey(talk, turn, reply), !helped);
       if (helped) session.weak += 1;
     }
@@ -126,7 +129,7 @@ function turnView({ pack, render }, talk) {
     if (session.turn === talk.turns.length) {
       session.first = !isDone(pack, talk);
       // Where speech cannot be checked, reaching the end has to be enough.
-      session.counts = speechBlocked || session.unaided >= unaidedNeeded(talk);
+      session.counts = isBlocked() || session.unaided >= unaidedNeeded(talk);
       if (session.counts) store.finishTalk(pack.id, talk.id);
     }
     store.save();
@@ -136,7 +139,9 @@ function turnView({ pack, render }, talk) {
   const replies = el('div', { class: 'stack', hidden: true },
     el('p', {}, speechBlocked ? 'Say one of these aloud, then tap it.' : 'Say one of these, or tap it.'),
     el('div', { class: 'options replies' }, turn.replies.map((reply) => button([
-      target(pack, 'span', reply.text), el('span', { class: 'sub' }, reply.translation),
+      target(pack, 'span', reply.text),
+      pack.read(reply.text) ? el('span', { class: 'sub' }, `Sounds like: ${pack.read(reply.text)}`) : null,
+      el('span', { class: 'sub' }, reply.translation),
     ], () => answer(reply)))));
   const help = button('Show possible replies', () => showReplies(), { class: 'quiet' });
   const showReplies = () => {
@@ -155,7 +160,7 @@ function turnView({ pack, render }, talk) {
     if (!said || current !== take || !mic.node.isConnected) return;
     mic.idle();
     if (said.blocked) {
-      speechBlocked = true;
+      refused = true;
       mic.node.hidden = true;
       result.replaceChildren(el('p', {}, said.blocked === 'not-allowed'
         ? 'The microphone is not allowed here. Say your reply aloud, then tap it.'
@@ -201,6 +206,7 @@ function turnView({ pack, render }, talk) {
     hero(
       heading(`${talk.partner}, ${session.turn + 1} of ${talk.turns.length}`),
       display(pack, text),
+      soundsLike(pack, text),
       english,
       playButtons(pack, text, 'line'),
       translate,
@@ -240,7 +246,8 @@ function endView({ pack, go, render }, talk) {
   const last = said.at(-1).reply;
   if (store.getState().settings.autoplay && last.answer) speak(pack, last.answer);
   return [
-    statement(`${unaided} of ${said.length} without help`, el('p', {}, endText(unaided === said.length, counts, missing))),
+    canCheck(pack) ? statement(`${unaided} of ${said.length} without help`, el('p', {}, endText(unaided === said.length, counts, missing)))
+      : statement('Conversation finished', el('p', {}, 'Say it all again without looking at the sounds and see how much stays with you.')),
     counts || !session.first ? abilityNotes(pack, talk) : null,
     session.weak ? el('p', {}, `${session.weak} ${session.weak === 1 ? 'reply was' : 'replies were'} hard. ${session.weak === 1 ? 'It is' : 'They are'} saved in Weak spots and will come back in your daily sessions.`) : null,
     session.weak ? button('Practice weak spots', () => go('weak')) : null,

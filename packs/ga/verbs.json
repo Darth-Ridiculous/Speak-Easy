@@ -1,0 +1,399 @@
+{
+ "persons": [
+  "I",
+  "you",
+  "he",
+  "we",
+  "you (several)",
+  "they"
+ ],
+ "personsLang": "en",
+ "verbs": {
+  "ga-0008": [
+   "tá mé",
+   "tá tú",
+   "tá sé",
+   "táimid",
+   "tá sibh",
+   "tá siad"
+  ],
+  "ga-0009": [
+   "níl mé",
+   "níl tú",
+   "níl sé",
+   "nílimid",
+   "níl sibh",
+   "níl siad"
+  ],
+  "ga-0093": [
+   "ithim",
+   "itheann tú",
+   "itheann sé",
+   "ithimid",
+   "itheann sibh",
+   "itheann siad"
+  ],
+  "ga-0094": [
+   "ólaim",
+   "ólann tú",
+   "ólann sé",
+   "ólaimid",
+   "ólann sibh",
+   "ólann siad"
+  ],
+  "ga-0095": [
+   "téim",
+   "téann tú",
+   "téann sé",
+   "téimid",
+   "téann sibh",
+   "téann siad"
+  ],
+  "ga-0096": [
+   "tagaim",
+   "tagann tú",
+   "tagann sé",
+   "tagaimid",
+   "tagann sibh",
+   "tagann siad"
+  ],
+  "ga-0097": [
+   "déanaim",
+   "déanann tú",
+   "déanann sé",
+   "déanaimid",
+   "déanann sibh",
+   "déanann siad"
+  ],
+  "ga-0098": [
+   "feicim",
+   "feiceann tú",
+   "feiceann sé",
+   "feicimid",
+   "feiceann sibh",
+   "feiceann siad"
+  ],
+  "ga-0101": [
+   "labhraím",
+   "labhraíonn tú",
+   "labhraíonn sé",
+   "labhraímid",
+   "labhraíonn sibh",
+   "labhraíonn siad"
+  ],
+  "ga-0102": [
+   "oibrím",
+   "oibríonn tú",
+   "oibríonn sé",
+   "oibrímid",
+   "oibríonn sibh",
+   "oibríonn siad"
+  ],
+  "ga-0104": [
+   "éistim",
+   "éisteann tú",
+   "éisteann sé",
+   "éistimid",
+   "éisteann sibh",
+   "éisteann siad"
+  ],
+  "ga-0105": [
+   "léim",
+   "léann tú",
+   "léann sé",
+   "léimid",
+   "léann sibh",
+   "léann siad"
+  ],
+  "ga-0106": [
+   "scríobhaim",
+   "scríobhann tú",
+   "scríobhann sé",
+   "scríobhaimid",
+   "scríobhann sibh",
+   "scríobhann siad"
+  ],
+  "ga-0107": [
+   "ceannaím",
+   "ceannaíonn tú",
+   "ceannaíonn sé",
+   "ceannaímid",
+   "ceannaíonn sibh",
+   "ceannaíonn siad"
+  ],
+  "ga-0108": [
+   "fanaim",
+   "fanann tú",
+   "fanann sé",
+   "fanaimid",
+   "fanann sibh",
+   "fanann siad"
+  ],
+  "ga-0109": [
+   "tugaim",
+   "tugann tú",
+   "tugann sé",
+   "tugaimid",
+   "tugann sibh",
+   "tugann siad"
+  ],
+  "ga-0110": [
+   "faighim",
+   "faigheann tú",
+   "faigheann sé",
+   "faighimid",
+   "faigheann sibh",
+   "faigheann siad"
+  ],
+  "ga-0111": [
+   "tuigim",
+   "tuigeann tú",
+   "tuigeann sé",
+   "tuigimid",
+   "tuigeann sibh",
+   "tuigeann siad"
+  ],
+  "ga-0112": [
+   "foghlaimím",
+   "foghlaimíonn tú",
+   "foghlaimíonn sé",
+   "foghlaimímid",
+   "foghlaimíonn sibh",
+   "foghlaimíonn siad"
+  ]
+ },
+ "also": {
+  "ga-0008": [
+   [
+    "táim"
+   ],
+   [],
+   [
+    "tá sí"
+   ],
+   [
+    "tá muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0009": [
+   [
+    "nílim"
+   ],
+   [],
+   [
+    "níl sí"
+   ],
+   [
+    "níl muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0093": [
+   [],
+   [],
+   [
+    "itheann sí"
+   ],
+   [
+    "itheann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0094": [
+   [],
+   [],
+   [
+    "ólann sí"
+   ],
+   [
+    "ólann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0095": [
+   [],
+   [],
+   [
+    "téann sí"
+   ],
+   [
+    "téann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0096": [
+   [],
+   [],
+   [
+    "tagann sí"
+   ],
+   [
+    "tagann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0097": [
+   [],
+   [],
+   [
+    "déanann sí"
+   ],
+   [
+    "déanann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0098": [
+   [],
+   [],
+   [
+    "feiceann sí"
+   ],
+   [
+    "feiceann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0101": [
+   [],
+   [],
+   [
+    "labhraíonn sí"
+   ],
+   [
+    "labhraíonn muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0102": [
+   [],
+   [],
+   [
+    "oibríonn sí"
+   ],
+   [
+    "oibríonn muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0104": [
+   [],
+   [],
+   [
+    "éisteann sí"
+   ],
+   [
+    "éisteann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0105": [
+   [],
+   [],
+   [
+    "léann sí"
+   ],
+   [
+    "léann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0106": [
+   [],
+   [],
+   [
+    "scríobhann sí"
+   ],
+   [
+    "scríobhann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0107": [
+   [],
+   [],
+   [
+    "ceannaíonn sí"
+   ],
+   [
+    "ceannaíonn muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0108": [
+   [],
+   [],
+   [
+    "fanann sí"
+   ],
+   [
+    "fanann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0109": [
+   [],
+   [],
+   [
+    "tugann sí"
+   ],
+   [
+    "tugann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0110": [
+   [],
+   [],
+   [
+    "faigheann sí"
+   ],
+   [
+    "faigheann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0111": [
+   [],
+   [],
+   [
+    "tuigeann sí"
+   ],
+   [
+    "tuigeann muid"
+   ],
+   [],
+   []
+  ],
+  "ga-0112": [
+   [],
+   [],
+   [
+    "foghlaimíonn sí"
+   ],
+   [
+    "foghlaimíonn muid"
+   ],
+   [],
+   []
+  ]
+ }
+}

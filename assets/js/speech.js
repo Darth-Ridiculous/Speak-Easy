@@ -23,7 +23,9 @@ function voiceFor(lang) {
 
 /** False once the voice list is known to have nothing for this language. */
 export function canSpeak(pack) {
-  return Boolean(synth) && (synth.getVoices().length === 0 || Boolean(voiceFor(pack.speechLang)));
+  if (!synth) return false;
+  // Until the list arrives, expect a voice, except for a language phones rarely have.
+  return Boolean(voiceFor(pack.speechLang)) || (synth.getVoices().length === 0 && !pack.audioLink);
 }
 
 let run = 0; // identifies the latest request, so replaced ones stop reporting

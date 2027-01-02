@@ -4,16 +4,16 @@ import * as store from '../store.js';
 import * as srs from '../srs.js';
 import { canSpeak, speak, stopSpeaking } from '../speech.js';
 import {
-  canRecognise, canRecord, finishTake, recognise, record, stopMic,
+  canCheck, canRecognise, canRecord, finishTake, recognise, record, stopMic,
 } from '../mic.js';
 import { sentenceKey, wordKey } from '../weak.js';
 import { bestVerdict, judgeSentence, judgeWord, speakSession } from '../spoken.js';
 import {
-  el, target, button, hero, heading, statement, display, actions, announce, playButtons, posLabel, micIcon,
+  el, target, button, hero, heading, statement, display, actions, announce, playButtons, posLabel, micIcon, soundsLike,
 } from './dom.js';
 
 let session = null; // { langId, items, position, right, again }
-let mode = canRecognise ? 'check' : 'record'; // falls back to recording when checking is blocked
+let chosen = canRecognise ? 'check' : 'record'; // falls back to recording when checking is blocked
 let player = null; // the learner's own take, while it plays
 
 function dropPlayer() {
@@ -117,6 +117,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
   let judging = !test; // a test asks for a recording before the learner judges it
   let outcome = null; // 'right', 'close' or 'wrong' from the latest take
   let peeked = false; // repeating an answer just read is not the same as knowing it
+  let mode = canCheck(pack) ? chosen : 'record';
   const move = (right, tried = true) => {
     // Hearing it first is easier, so only saying it from the English clears a weak spot.
     if (tried && (!right || (recall && !peeked))) {
@@ -130,6 +131,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
   const answer = el('div', { hidden: recall },
     recall ? target(pack, 'p', sentence ? text : card.stressed || card.word, { class: 'answer' }) : null,
     recall && !sentence && card.romanization ? el('p', { class: 'muted' }, card.romanization) : null,
+    recall && sentence ? soundsLike(pack, text) : null,
     recall ? playButtons(pack, text, sentence ? 'sentence' : 'word') : null);
   const reveal = button('Show the answer', () => {
     peeked = true;
@@ -210,12 +212,14 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
   const showBlocked = (reason) => {
     if (mode === 'check' && canRecord && reason !== 'not-allowed') {
       mode = 'record';
+      chosen = mode;
       outcome = null;
       result.replaceChildren(el('p', {}, 'Speech checking does not work in this browser. Record yourself and compare instead.'));
       switcher.hidden = true;
       explain();
     } else {
       mode = 'record';
+      chosen = mode;
       result.replaceChildren(el('p', {}, BLOCKED_TEXT[reason] || BLOCKED_TEXT['audio-capture']));
       showAnswer();
       judging = true;
@@ -249,9 +253,9 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
       : 'Your recording stays on this device and is gone when you move on.';
   };
   const switcher = button('', () => {
-    mode = mode === 'check' ? 'record' : 'check';
+    chosen = mode === 'check' ? 'record' : 'check';
     render();
-  }, { class: 'quiet', hidden: !(canRecognise && canRecord) });
+  }, { class: 'quiet', hidden: !(canCheck(pack) && canRecord) });
   switcher.textContent = mode === 'check' ? 'Record and compare instead' : 'Check what I say instead';
 
   explain();
@@ -262,10 +266,12 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
     hero(
       heading(title),
       recall ? display(null, sentence ? card.sentenceTranslation : card.translation) : display(pack, sentence ? text : card.stressed || card.word),
+      recall || sentence || !card.romanization ? null : el('p', { class: 'reading' }, card.romanization),
       recall ? null : playButtons(pack, text, sentence ? 'sentence' : 'word'),
       el('p', {}, recall ? `${sentence ? '' : `${posLabel(card)}. `}Say it in ${pack.name}.`
         : (canSpeak(pack) ? 'Listen first, then say it.' : 'Say it aloud.')),
     ),
+    recall || !sentence ? null : soundsLike(pack, text),
     recall ? null : el('p', { class: 'muted' }, sentence ? card.sentenceTranslation : card.translation),
     usable ? mic.node : el('p', {}, BLOCKED_TEXT['audio-capture']),
     result,

@@ -1,0 +1,1233 @@
+{
+ "again": {
+  "text": "Gabh mo leithscéal, ní thuigim. Abair é arís, le do thoil.",
+  "translation": "Excuse me, I don't understand. Say it again, please."
+ },
+ "conversations": [
+  {
+   "id": "ga-t0",
+   "after": 20,
+   "title": "Comharsa nua",
+   "titleTranslation": "A new neighbor",
+   "partner": "Niamh, your neighbor",
+   "setting": "You meet your new neighbor one morning.",
+   "turns": [
+    {
+     "text": "Dia duit! Conas atá tú?",
+     "translation": "Hello! How are you?",
+     "goal": "Say how you are.",
+     "replies": [
+      {
+       "text": "Níl mé go maith.",
+       "translation": "I'm not well.",
+       "keys": [
+        "níl",
+        "dona"
+       ],
+       "answer": "Ó, is trua sin.",
+       "answerTranslation": "Oh, that's a pity."
+      },
+      {
+       "text": "Tá mé go maith, go raibh maith agat.",
+       "translation": "I'm well, thank you.",
+       "keys": [
+        "tá mé",
+        "go maith",
+        "maith"
+       ],
+       "answer": "Go hiontach!",
+       "answerTranslation": "Great!"
+      }
+     ]
+    },
+    {
+     "text": "Is mise Niamh. Cad is ainm duit?",
+     "translation": "I'm Niamh. What's your name?",
+     "goal": "Say “Is mise” and your name.",
+     "replies": [
+      {
+       "text": "Is mise Alex.",
+       "translation": "I'm Alex.",
+       "keys": [
+        "is mise",
+        "mise",
+        "ainm"
+       ],
+       "answer": "Deas bualadh leat.",
+       "answerTranslation": "Nice to meet you.",
+       "personal": true
+      }
+     ]
+    },
+    {
+     "text": "Ar mhaith leat tae?",
+     "translation": "Would you like tea?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Níor mhaith, go raibh maith agat.",
+       "translation": "No, thank you.",
+       "keys": [
+        "níor"
+       ],
+       "answer": "Ceart go leor.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "Ba mhaith, le do thoil.",
+       "translation": "Yes, please.",
+       "keys": [
+        "ba",
+        "le do thoil"
+       ],
+       "answer": "Seo duit.",
+       "answerTranslation": "Here you are."
+      }
+     ]
+    },
+    {
+     "text": "Slán! Feicfidh mé amárach thú.",
+     "translation": "Goodbye! I'll see you tomorrow.",
+     "goal": "Say goodbye.",
+     "replies": [
+      {
+       "text": "Slán go fóill!",
+       "translation": "Bye for now!",
+       "keys": [
+        "slán"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ga-t1",
+   "after": 50,
+   "title": "Sa chaifé",
+   "titleTranslation": "At the café",
+   "partner": "Waiter",
+   "setting": "You sit down in a café at lunchtime.",
+   "turns": [
+    {
+     "text": "Dia duit! Cad ba mhaith leat?",
+     "translation": "Hello! What would you like?",
+     "goal": "Order tea or coffee.",
+     "replies": [
+      {
+       "text": "Ba mhaith liom tae.",
+       "translation": "I would like tea.",
+       "keys": [
+        "tae"
+       ],
+       "answer": "Tae, cinnte.",
+       "answerTranslation": "Tea, of course."
+      },
+      {
+       "text": "Ba mhaith liom caife.",
+       "translation": "I would like coffee.",
+       "keys": [
+        "caife"
+       ],
+       "answer": "Caife, cinnte.",
+       "answerTranslation": "Coffee, of course."
+      }
+     ]
+    },
+    {
+     "text": "Bainne agus siúcra?",
+     "translation": "Milk and sugar?",
+     "goal": "Say what you want in it.",
+     "replies": [
+      {
+       "text": "Bainne, gan siúcra.",
+       "translation": "Milk, no sugar.",
+       "keys": [
+        "gan siúcra",
+        "gan"
+       ],
+       "answer": "Ceart go leor.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "Bainne agus siúcra, le do thoil.",
+       "translation": "Milk and sugar, please.",
+       "keys": [
+        "bainne",
+        "siúcra"
+       ],
+       "answer": "Ceart go leor.",
+       "answerTranslation": "All right."
+      }
+     ]
+    },
+    {
+     "text": "An bhfuil ocras ort?",
+     "translation": "Are you hungry?",
+     "goal": "Say no, or order some food.",
+     "replies": [
+      {
+       "text": "Níl, go raibh maith agat.",
+       "translation": "No, thank you.",
+       "keys": [
+        "níl"
+       ],
+       "answer": "Fadhb ar bith.",
+       "answerTranslation": "No problem."
+      },
+      {
+       "text": "Tá. Arán agus cáis, le do thoil.",
+       "translation": "Yes. Bread and cheese, please.",
+       "keys": [
+        "tá",
+        "arán",
+        "cáis"
+       ],
+       "answer": "Ar fheabhas.",
+       "answerTranslation": "Excellent."
+      }
+     ]
+    },
+    {
+     "text": "Ceithre euro, le do thoil.",
+     "translation": "Four euros, please.",
+     "goal": "Pay, or ask how much it was.",
+     "replies": [
+      {
+       "text": "Gabh mo leithscéal, cé mhéad?",
+       "translation": "Excuse me, how much?",
+       "keys": [
+        "cé mhéad",
+        "arís"
+       ],
+       "answer": "Ceithre euro.",
+       "answerTranslation": "Four euros."
+      },
+      {
+       "text": "Seo duit. Slán!",
+       "translation": "Here you are. Goodbye!",
+       "keys": [
+        "seo",
+        "slán"
+       ],
+       "answer": "Go raibh maith agat. Slán!",
+       "answerTranslation": "Thank you. Goodbye!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ga-tickets",
+   "title": "Ag an bpictiúrlann",
+   "titleTranslation": "At the movies",
+   "partner": "Ticket seller",
+   "setting": "You want to see a film this evening.",
+   "turns": [
+    {
+     "text": "Dia duit! Cé mhéad ticéad?",
+     "translation": "Hello! How many tickets?",
+     "goal": "Say one or two tickets.",
+     "replies": [
+      {
+       "text": "Dhá thicéad, le do thoil.",
+       "translation": "Two tickets, please.",
+       "keys": [
+        "dhá",
+        "a dó"
+       ],
+       "answer": "Dhá thicéad. Go maith.",
+       "answerTranslation": "Two tickets. Good."
+      },
+      {
+       "text": "Ticéad amháin, le do thoil.",
+       "translation": "One ticket, please.",
+       "keys": [
+        "amháin",
+        "a haon"
+       ],
+       "answer": "Ticéad amháin. Go maith.",
+       "answerTranslation": "One ticket. Good."
+      }
+     ]
+    },
+    {
+     "text": "Cathain? Ar a seacht nó ar a naoi?",
+     "translation": "When? At seven or at nine?",
+     "goal": "Choose a time.",
+     "replies": [
+      {
+       "text": "Ar a seacht, le do thoil.",
+       "translation": "At seven, please.",
+       "keys": [
+        "seacht"
+       ],
+       "answer": "Ar a seacht. Ceart go leor.",
+       "answerTranslation": "At seven. All right."
+      },
+      {
+       "text": "Ar a naoi, le do thoil.",
+       "translation": "At nine, please.",
+       "keys": [
+        "naoi"
+       ],
+       "answer": "Ar a naoi. Ceart go leor.",
+       "answerTranslation": "At nine. All right."
+      }
+     ]
+    },
+    {
+     "text": "Deich euro, le do thoil.",
+     "translation": "Ten euros, please.",
+     "goal": "Pay, or say that it is expensive.",
+     "replies": [
+      {
+       "text": "Tá sé daor!",
+       "translation": "It's expensive!",
+       "keys": [
+        "daor"
+       ],
+       "answer": "Tá brón orm!",
+       "answerTranslation": "I'm sorry!"
+      },
+      {
+       "text": "Seo duit.",
+       "translation": "Here you are.",
+       "keys": [
+        "seo"
+       ],
+       "answer": "Go raibh maith agat.",
+       "answerTranslation": "Thank you."
+      }
+     ]
+    },
+    {
+     "text": "An bhfuil ceist agat?",
+     "translation": "Do you have a question?",
+     "goal": "Say no, or ask where the toilet is.",
+     "replies": [
+      {
+       "text": "Níl, go raibh maith agat.",
+       "translation": "No, thank you.",
+       "keys": [
+        "níl"
+       ],
+       "answer": "Bain sult as!",
+       "answerTranslation": "Enjoy it!"
+      },
+      {
+       "text": "Cá bhfuil an leithreas?",
+       "translation": "Where is the toilet?",
+       "keys": [
+        "cá",
+        "leithreas"
+       ],
+       "answer": "Ansin, ar chlé.",
+       "answerTranslation": "There, on the left."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ga-family",
+   "title": "Teaghlach Liam",
+   "titleTranslation": "Liam's family",
+   "partner": "Liam, a friend",
+   "setting": "You are at Liam's house for the first time.",
+   "turns": [
+    {
+     "text": "An bhfuil deartháir nó deirfiúr agat?",
+     "translation": "Do you have a brother or a sister?",
+     "goal": "Say who you have.",
+     "replies": [
+      {
+       "text": "Níl deartháir ná deirfiúr agam.",
+       "translation": "I have no brother or sister.",
+       "keys": [
+        "níl"
+       ],
+       "answer": "Tuigim.",
+       "answerTranslation": "I see."
+      },
+      {
+       "text": "Tá deartháir agam.",
+       "translation": "I have a brother.",
+       "keys": [
+        "deartháir"
+       ],
+       "answer": "Go deas!",
+       "answerTranslation": "Nice!"
+      },
+      {
+       "text": "Tá deirfiúr agam.",
+       "translation": "I have a sister.",
+       "keys": [
+        "deirfiúr"
+       ],
+       "answer": "Go deas!",
+       "answerTranslation": "Nice!"
+      }
+     ]
+    },
+    {
+     "text": "Seo í mo mháthair. Is múinteoir í.",
+     "translation": "This is my mother. She is a teacher.",
+     "goal": "Greet her.",
+     "replies": [
+      {
+       "text": "Deas bualadh leat.",
+       "translation": "Nice to meet you.",
+       "keys": [
+        "deas",
+        "bualadh"
+       ],
+       "answer": "Fáilte!",
+       "answerTranslation": "Welcome!"
+      },
+      {
+       "text": "Dia duit.",
+       "translation": "Hello.",
+       "keys": [
+        "dia duit",
+        "dia"
+       ],
+       "answer": "Dia is Muire duit!",
+       "answerTranslation": "Hello to you too!"
+      }
+     ]
+    },
+    {
+     "text": "Cá bhfuil do theaghlach ina gcónaí?",
+     "translation": "Where does your family live?",
+     "goal": "Say where they live.",
+     "replies": [
+      {
+       "text": "Tá siad ina gcónaí i Meiriceá.",
+       "translation": "They live in America.",
+       "keys": [
+        "ina gcónaí",
+        "tá siad",
+        "i"
+       ],
+       "answer": "Is áit mhór í!",
+       "answerTranslation": "It's a big place!",
+       "personal": true
+      }
+     ]
+    },
+    {
+     "text": "An bhfuil páistí agat?",
+     "translation": "Do you have children?",
+     "goal": "Say no, or say who you have.",
+     "replies": [
+      {
+       "text": "Níl páistí agam.",
+       "translation": "I don't have children.",
+       "keys": [
+        "níl"
+       ],
+       "answer": "Tuigim.",
+       "answerTranslation": "I see."
+      },
+      {
+       "text": "Tá mac agam.",
+       "translation": "I have a son.",
+       "keys": [
+        "mac"
+       ],
+       "answer": "Go hálainn!",
+       "answerTranslation": "Lovely!"
+      },
+      {
+       "text": "Tá iníon agam.",
+       "translation": "I have a daughter.",
+       "keys": [
+        "iníon"
+       ],
+       "answer": "Go hálainn!",
+       "answerTranslation": "Lovely!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ga-plans",
+   "title": "Pleananna don tseachtain",
+   "titleTranslation": "Plans for the week",
+   "partner": "Máire, a friend",
+   "setting": "Máire calls to make plans.",
+   "turns": [
+    {
+     "text": "An bhfuil tú saor Dé hAoine?",
+     "translation": "Are you free on Friday?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Níl, beidh mé ag obair.",
+       "translation": "No, I'll be working.",
+       "keys": [
+        "níl",
+        "ag obair"
+       ],
+       "answer": "Ó, is trua sin.",
+       "answerTranslation": "Oh, that's a pity."
+      },
+      {
+       "text": "Tá, tá mé saor.",
+       "translation": "Yes, I'm free.",
+       "keys": [
+        "tá",
+        "saor"
+       ],
+       "answer": "Go hiontach!",
+       "answerTranslation": "Great!"
+      }
+     ]
+    },
+    {
+     "text": "Beidh ceol ann Dé Sathairn freisin. Ar mhaith leat dul?",
+     "translation": "There will be music on Saturday too. Would you like to go?",
+     "goal": "Say yes or no, and why.",
+     "replies": [
+      {
+       "text": "Níor mhaith, tá mé tuirseach.",
+       "translation": "No, I'm tired.",
+       "keys": [
+        "níor",
+        "tuirseach"
+       ],
+       "answer": "Ceart go leor.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "Ba mhaith, is maith liom ceol.",
+       "translation": "Yes, I like music.",
+       "keys": [
+        "ba mhaith",
+        "ba",
+        "maith liom"
+       ],
+       "answer": "Mise freisin!",
+       "answerTranslation": "Me too!"
+      }
+     ]
+    },
+    {
+     "text": "Cén t-am?",
+     "translation": "What time?",
+     "goal": "Suggest a time.",
+     "replies": [
+      {
+       "text": "Ar a seacht.",
+       "translation": "At seven.",
+       "keys": [
+        "seacht"
+       ],
+       "answer": "Ar a seacht. Go maith.",
+       "answerTranslation": "At seven. Good."
+      },
+      {
+       "text": "Ar a hocht.",
+       "translation": "At eight.",
+       "keys": [
+        "hocht"
+       ],
+       "answer": "Ar a hocht. Go maith.",
+       "answerTranslation": "At eight. Good."
+      }
+     ]
+    },
+    {
+     "text": "Feicfidh mé an tseachtain seo thú!",
+     "translation": "I'll see you this week!",
+     "goal": "Say goodbye.",
+     "replies": [
+      {
+       "text": "Slán go fóill!",
+       "translation": "Bye for now!",
+       "keys": [
+        "slán"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ga-around",
+   "title": "Ar an tsráid",
+   "titleTranslation": "On the street",
+   "partner": "A passer-by",
+   "setting": "You are lost in a town you do not know.",
+   "turns": [
+    {
+     "text": "Dia duit. An bhfuil tú ceart go leor?",
+     "translation": "Hello. Are you all right?",
+     "goal": "Ask where the station or the hotel is.",
+     "replies": [
+      {
+       "text": "Gabh mo leithscéal, cá bhfuil an stáisiún?",
+       "translation": "Excuse me, where is the station?",
+       "keys": [
+        "stáisiún"
+       ],
+       "answer": "An stáisiún? Tá sé in aice láimhe.",
+       "answerTranslation": "The station? It's nearby."
+      },
+      {
+       "text": "Gabh mo leithscéal, cá bhfuil an t-óstán?",
+       "translation": "Excuse me, where is the hotel?",
+       "keys": [
+        "óstán"
+       ],
+       "answer": "An t-óstán? Tá sé in aice láimhe.",
+       "answerTranslation": "The hotel? It's nearby."
+      }
+     ]
+    },
+    {
+     "text": "Téigh díreach ar aghaidh, ansin ar chlé.",
+     "translation": "Go straight ahead, then left.",
+     "goal": "Check that you understood, or ask again.",
+     "replies": [
+      {
+       "text": "Arís, le do thoil.",
+       "translation": "Again, please.",
+       "keys": [
+        "arís"
+       ],
+       "answer": "Díreach ar aghaidh, ansin ar chlé.",
+       "answerTranslation": "Straight ahead, then left."
+      },
+      {
+       "text": "Ar chlé. Tuigim.",
+       "translation": "Left. I understand.",
+       "keys": [
+        "chlé",
+        "tuigim"
+       ],
+       "answer": "Sin é!",
+       "answerTranslation": "That's it!"
+      }
+     ]
+    },
+    {
+     "text": "An bhfuil tú ag siúl?",
+     "translation": "Are you walking?",
+     "goal": "Say yes, or say you have a car.",
+     "replies": [
+      {
+       "text": "Níl, tá carr agam.",
+       "translation": "No, I have a car.",
+       "keys": [
+        "níl",
+        "carr"
+       ],
+       "answer": "Go maith.",
+       "answerTranslation": "Good."
+      },
+      {
+       "text": "Tá, tá mé ag siúl.",
+       "translation": "Yes, I'm walking.",
+       "keys": [
+        "tá",
+        "siúl"
+       ],
+       "answer": "Níl sé i bhfad.",
+       "answerTranslation": "It isn't far."
+      }
+     ]
+    },
+    {
+     "text": "Bíodh lá maith agat!",
+     "translation": "Have a good day!",
+     "goal": "Thank the person and say goodbye.",
+     "replies": [
+      {
+       "text": "Go raibh maith agat. Slán!",
+       "translation": "Thank you. Goodbye!",
+       "keys": [
+        "maith agat",
+        "slán"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ga-shop",
+   "title": "Sa siopa",
+   "titleTranslation": "At the store",
+   "partner": "Shop assistant",
+   "setting": "You are looking for something new to wear.",
+   "turns": [
+    {
+     "text": "Dia duit. Cad atá uait?",
+     "translation": "Hello. What do you need?",
+     "goal": "Say you would like a coat or a bag.",
+     "replies": [
+      {
+       "text": "Ba mhaith liom cóta.",
+       "translation": "I would like a coat.",
+       "keys": [
+        "cóta"
+       ],
+       "answer": "Cinnte. Seo cóta deas.",
+       "answerTranslation": "Of course. Here's a nice coat."
+      },
+      {
+       "text": "Ba mhaith liom mála.",
+       "translation": "I would like a bag.",
+       "keys": [
+        "mála"
+       ],
+       "answer": "Cinnte. Seo mála deas.",
+       "answerTranslation": "Of course. Here's a nice bag."
+      }
+     ]
+    },
+    {
+     "text": "An maith leat an dath gorm?",
+     "translation": "Do you like the blue color?",
+     "goal": "Say yes, or ask for a black one.",
+     "replies": [
+      {
+       "text": "Ní maith. An bhfuil ceann dubh agat?",
+       "translation": "No. Do you have a black one?",
+       "keys": [
+        "ní",
+        "dubh"
+       ],
+       "answer": "Tá. Seo duit.",
+       "answerTranslation": "Yes. Here you are."
+      },
+      {
+       "text": "Is maith, tá sé go deas.",
+       "translation": "Yes, it's nice.",
+       "keys": [
+        "is maith",
+        "deas"
+       ],
+       "answer": "Tá sé go hálainn.",
+       "answerTranslation": "It's lovely."
+      }
+     ]
+    },
+    {
+     "text": "Fiche euro, le do thoil.",
+     "translation": "Twenty euros, please.",
+     "goal": "Pay, or say that it is expensive.",
+     "replies": [
+      {
+       "text": "Tá sé daor.",
+       "translation": "It's expensive.",
+       "keys": [
+        "daor"
+       ],
+       "answer": "Deich euro, mar sin.",
+       "answerTranslation": "Ten euros, then."
+      },
+      {
+       "text": "Ceart go leor, seo duit.",
+       "translation": "All right, here you are.",
+       "keys": [
+        "ceart",
+        "seo"
+       ],
+       "answer": "Go raibh maith agat.",
+       "answerTranslation": "Thank you."
+      }
+     ]
+    },
+    {
+     "text": "An bhfuil aon rud eile uait?",
+     "translation": "Do you need anything else?",
+     "goal": "Say no, or ask for a bag to carry it in.",
+     "replies": [
+      {
+       "text": "Níl, sin é.",
+       "translation": "No, that's it.",
+       "keys": [
+        "níl"
+       ],
+       "answer": "Slán!",
+       "answerTranslation": "Goodbye!"
+      },
+      {
+       "text": "Tá, mála beag, le do thoil.",
+       "translation": "Yes, a small bag, please.",
+       "keys": [
+        "tá",
+        "mála"
+       ],
+       "answer": "Seo duit. Slán!",
+       "answerTranslation": "Here you are. Goodbye!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ga-home",
+   "title": "An teach nua",
+   "titleTranslation": "The new house",
+   "partner": "Liam, a friend",
+   "setting": "You have just moved. Liam asks about it.",
+   "turns": [
+    {
+     "text": "Cá bhfuil tú i do chónaí anois?",
+     "translation": "Where do you live now?",
+     "goal": "Say in the city or by the sea.",
+     "replies": [
+      {
+       "text": "Tá mé i mo chónaí sa chathair.",
+       "translation": "I live in the city.",
+       "keys": [
+        "chathair",
+        "cathair"
+       ],
+       "answer": "Go deas!",
+       "answerTranslation": "Nice!"
+      },
+      {
+       "text": "Tá mé i mo chónaí cois farraige.",
+       "translation": "I live by the sea.",
+       "keys": [
+        "farraige"
+       ],
+       "answer": "Go hálainn!",
+       "answerTranslation": "Lovely!"
+      }
+     ]
+    },
+    {
+     "text": "An bhfuil an teach mór?",
+     "translation": "Is the house big?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Níl, tá sé beag.",
+       "translation": "No, it's small.",
+       "keys": [
+        "níl",
+        "beag"
+       ],
+       "answer": "Is maith liom teach beag.",
+       "answerTranslation": "I like a small house."
+      },
+      {
+       "text": "Tá, tá sé mór.",
+       "translation": "Yes, it's big.",
+       "keys": [
+        "tá",
+        "mór"
+       ],
+       "answer": "Go hiontach!",
+       "answerTranslation": "Great!"
+      }
+     ]
+    },
+    {
+     "text": "Cé mhéad seomra atá ann?",
+     "translation": "How many rooms are there?",
+     "goal": "Say three or five.",
+     "replies": [
+      {
+       "text": "Tá trí sheomra ann.",
+       "translation": "There are three rooms.",
+       "keys": [
+        "trí"
+       ],
+       "answer": "Tuigim.",
+       "answerTranslation": "I see."
+      },
+      {
+       "text": "Tá cúig sheomra ann.",
+       "translation": "There are five rooms.",
+       "keys": [
+        "cúig"
+       ],
+       "answer": "Tuigim.",
+       "answerTranslation": "I see."
+      }
+     ]
+    },
+    {
+     "text": "An bhfuil leaba agat?",
+     "translation": "Do you have a bed?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Níl leaba agam fós.",
+       "translation": "I don't have a bed yet.",
+       "keys": [
+        "níl"
+       ],
+       "answer": "Tá leaba agamsa duit!",
+       "answerTranslation": "I have a bed for you!"
+      },
+      {
+       "text": "Tá, tá leaba agam.",
+       "translation": "Yes, I have a bed.",
+       "keys": [
+        "tá",
+        "leaba"
+       ],
+       "answer": "Go maith!",
+       "answerTranslation": "Good!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ga-trip",
+   "title": "San óstán",
+   "titleTranslation": "At the hotel",
+   "partner": "Receptionist",
+   "setting": "You arrive at a hotel by the sea.",
+   "turns": [
+    {
+     "text": "Fáilte! An bhfuil seomra uait?",
+     "translation": "Welcome! Do you need a room?",
+     "goal": "Say how many rooms you need.",
+     "replies": [
+      {
+       "text": "Tá, dhá sheomra, le do thoil.",
+       "translation": "Yes, two rooms, please.",
+       "keys": [
+        "dhá"
+       ],
+       "answer": "Cinnte.",
+       "answerTranslation": "Of course."
+      },
+      {
+       "text": "Tá, seomra amháin, le do thoil.",
+       "translation": "Yes, one room, please.",
+       "keys": [
+        "amháin",
+        "seomra",
+        "tá"
+       ],
+       "answer": "Cinnte.",
+       "answerTranslation": "Of course."
+      }
+     ]
+    },
+    {
+     "text": "Cé mhéad oíche?",
+     "translation": "How many nights?",
+     "goal": "Say one or three nights.",
+     "replies": [
+      {
+       "text": "Oíche amháin.",
+       "translation": "One night.",
+       "keys": [
+        "amháin"
+       ],
+       "answer": "Oíche amháin. Go maith.",
+       "answerTranslation": "One night. Good."
+      },
+      {
+       "text": "Trí oíche.",
+       "translation": "Three nights.",
+       "keys": [
+        "trí"
+       ],
+       "answer": "Trí oíche. Go maith.",
+       "answerTranslation": "Three nights. Good."
+      }
+     ]
+    },
+    {
+     "text": "Seo an eochair. Tá an seomra thuas staighre.",
+     "translation": "Here is the key. The room is upstairs.",
+     "goal": "Say thank you, or ask for the restaurant.",
+     "replies": [
+      {
+       "text": "Cá bhfuil an bhialann?",
+       "translation": "Where is the restaurant?",
+       "keys": [
+        "cá",
+        "bhialann",
+        "bialann"
+       ],
+       "answer": "Ansin, ar dheis.",
+       "answerTranslation": "There, on the right."
+      },
+      {
+       "text": "Go raibh maith agat.",
+       "translation": "Thank you.",
+       "keys": [
+        "maith agat"
+       ],
+       "answer": "Fáilte romhat.",
+       "answerTranslation": "You're welcome."
+      }
+     ]
+    },
+    {
+     "text": "Bíonn bricfeasta ann ar a hocht.",
+     "translation": "Breakfast is at eight.",
+     "goal": "Say good night, or ask when again.",
+     "replies": [
+      {
+       "text": "Gabh mo leithscéal, cathain?",
+       "translation": "Excuse me, when?",
+       "keys": [
+        "cathain",
+        "arís"
+       ],
+       "answer": "Ar a hocht.",
+       "answerTranslation": "At eight."
+      },
+      {
+       "text": "Go maith. Oíche mhaith!",
+       "translation": "Good. Good night!",
+       "keys": [
+        "oíche",
+        "maith"
+       ],
+       "answer": "Oíche mhaith!",
+       "answerTranslation": "Good night!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ga-help",
+   "title": "Ag an dochtúir",
+   "titleTranslation": "At the doctor's",
+   "partner": "Doctor",
+   "setting": "You do not feel well.",
+   "turns": [
+    {
+     "text": "Dia duit. Cad atá ort?",
+     "translation": "Hello. What's wrong?",
+     "goal": "Say you are sick or your head hurts.",
+     "replies": [
+      {
+       "text": "Tá mo cheann tinn.",
+       "translation": "My head is sore.",
+       "keys": [
+        "cheann",
+        "ceann"
+       ],
+       "answer": "Ó, is trua sin.",
+       "answerTranslation": "Oh, that's a pity."
+      },
+      {
+       "text": "Tá mé tinn.",
+       "translation": "I'm sick.",
+       "keys": [
+        "tinn"
+       ],
+       "answer": "Ó, is trua sin.",
+       "answerTranslation": "Oh, that's a pity."
+      }
+     ]
+    },
+    {
+     "text": "An bhfuil tú tuirseach?",
+     "translation": "Are you tired?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Níl mé tuirseach.",
+       "translation": "I'm not tired.",
+       "keys": [
+        "níl"
+       ],
+       "answer": "Go maith.",
+       "answerTranslation": "Good."
+      },
+      {
+       "text": "Tá, tá mé an-tuirseach.",
+       "translation": "Yes, I'm very tired.",
+       "keys": [
+        "tá",
+        "tuirseach"
+       ],
+       "answer": "Tuigim.",
+       "answerTranslation": "I see."
+      }
+     ]
+    },
+    {
+     "text": "An ólann tú uisce gach lá?",
+     "translation": "Do you drink water every day?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Ní ólaim uisce.",
+       "translation": "I don't drink water.",
+       "keys": [
+        "ní"
+       ],
+       "answer": "Caithfidh tú uisce a ól.",
+       "answerTranslation": "You have to drink water."
+      },
+      {
+       "text": "Ólaim uisce gach lá.",
+       "translation": "I drink water every day.",
+       "keys": [
+        "ólaim",
+        "uisce"
+       ],
+       "answer": "Ar fheabhas.",
+       "answerTranslation": "Excellent."
+      }
+     ]
+    },
+    {
+     "text": "Fan sa leaba inniu.",
+     "translation": "Stay in bed today.",
+     "goal": "Agree, or say you have to work.",
+     "replies": [
+      {
+       "text": "Caithfidh mé dul ag obair.",
+       "translation": "I have to go to work.",
+       "keys": [
+        "caithfidh",
+        "obair"
+       ],
+       "answer": "Amárach, mar sin.",
+       "answerTranslation": "Tomorrow, then."
+      },
+      {
+       "text": "Ceart go leor. Go raibh maith agat.",
+       "translation": "All right. Thank you.",
+       "keys": [
+        "ceart",
+        "maith agat"
+       ],
+       "answer": "Slán, agus tabhair aire!",
+       "answerTranslation": "Goodbye, and take care!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ga-work",
+   "title": "Obair agus scoil",
+   "titleTranslation": "Work and school",
+   "partner": "Máire, someone you just met",
+   "setting": "You start talking after an Irish class.",
+   "turns": [
+    {
+     "text": "An bhfuil tú ag obair?",
+     "translation": "Do you work?",
+     "goal": "Say whether you work or study.",
+     "replies": [
+      {
+       "text": "Níl, tá mé ar scoil.",
+       "translation": "No, I'm in school.",
+       "keys": [
+        "níl",
+        "scoil"
+       ],
+       "answer": "Tuigim.",
+       "answerTranslation": "I see."
+      },
+      {
+       "text": "Tá, tá mé ag obair.",
+       "translation": "Yes, I work.",
+       "keys": [
+        "tá",
+        "ag obair"
+       ],
+       "answer": "Go maith!",
+       "answerTranslation": "Good!"
+      }
+     ]
+    },
+    {
+     "text": "An maith leat leabhair?",
+     "translation": "Do you like books?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Ní maith, is maith liom ceol.",
+       "translation": "No, I like music.",
+       "keys": [
+        "ní",
+        "ceol"
+       ],
+       "answer": "Ceol! Go hiontach.",
+       "answerTranslation": "Music! Great."
+      },
+      {
+       "text": "Is maith, léim gach oíche.",
+       "translation": "Yes, I read every night.",
+       "keys": [
+        "is maith",
+        "léim"
+       ],
+       "answer": "Mise freisin!",
+       "answerTranslation": "Me too!"
+      }
+     ]
+    },
+    {
+     "text": "Cén fáth a bhfuil tú ag foghlaim Gaeilge?",
+     "translation": "Why are you learning Irish?",
+     "goal": "Say you like it, or that your family is Irish.",
+     "replies": [
+      {
+       "text": "Is maith liom an teanga.",
+       "translation": "I like the language.",
+       "keys": [
+        "maith liom",
+        "teanga"
+       ],
+       "answer": "Is teanga álainn í.",
+       "answerTranslation": "It's a beautiful language."
+      },
+      {
+       "text": "Tá mo theaghlach as Éirinn.",
+       "translation": "My family is from Ireland.",
+       "keys": [
+        "as éirinn",
+        "theaghlach",
+        "teaghlach"
+       ],
+       "answer": "Go hiontach!",
+       "answerTranslation": "Great!"
+      }
+     ]
+    },
+    {
+     "text": "Tá do chuid Gaeilge go maith!",
+     "translation": "Your Irish is good!",
+     "goal": "Say thank you, or be modest.",
+     "replies": [
+      {
+       "text": "Níl agam ach beagán.",
+       "translation": "I only have a little.",
+       "keys": [
+        "níl",
+        "beagán"
+       ],
+       "answer": "Ach tá sí go maith!",
+       "answerTranslation": "But it's good!"
+      },
+      {
+       "text": "Go raibh maith agat!",
+       "translation": "Thank you!",
+       "keys": [
+        "maith agat"
+       ],
+       "answer": "Fáilte romhat.",
+       "answerTranslation": "You're welcome."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

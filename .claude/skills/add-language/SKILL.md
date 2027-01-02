@@ -11,6 +11,7 @@ A language is a folder in `packs/`. The file formats are in `README.md` under "A
 
 - **Which variety.** Spanish here is Latin American. Words, voice (`speechLang`), expressions and verb persons all follow from it. Ask if it was not said.
 - **Whether the app can show it.** See "What the app cannot do yet". Say so before starting, not after.
+- **Whether phones speak and understand it.** Look it up for iPhone and Android. If there may be no voice, write `readings.json` and find a site with native recordings for `audioLink`. If speech cannot be checked, set `recognition: false`. `packs/ga/` does all three.
 - **Colour.** White text on `accent` needs a contrast of 4.5:1 or more, and it must be easy to tell from the other languages.
 
 ## 2. Size of a first version
@@ -25,7 +26,7 @@ A language is a folder in `packs/`. The file formats are in `README.md` under "A
 | Stories | 5 |
 | Songs | 2 to sing, 3 modern |
 
-Write in this order, because each part uses the one before: words, verbs, topics, alphabet, abilities with conversations, stories, expressions, songs. Run `node scripts/validate-packs.mjs` after each part.
+Write in this order, because each part uses the one before: words, verbs, topics, alphabet, abilities with conversations, stories, expressions, songs, readings. Run `node scripts/validate-packs.mjs` after each part.
 
 ## 3. Words
 
@@ -35,6 +36,7 @@ Write in this order, because each part uses the one before: words, verbs, topics
 - Every word and every translation is unique in the pack. Tell similar ones apart in the translation: "to know (a fact)".
 - List near-synonyms in `avoid`, or a right answer will be marked wrong.
 - Use `trap` for false friends, unexpected genders, and words that are rude in some countries. Leave it `null` otherwise.
+- In a language where the start of a word changes (Irish), give the changed form in `cloze`, in the stories' `words` and in `readings`.
 - The gap in `cloze` is the form in the sentence, which often differs from `word`.
 
 ## 4. Everyday speech

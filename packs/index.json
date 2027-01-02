@@ -2,6 +2,7 @@
   "packs": [
     { "id": "es", "path": "packs/es/pack.json" },
     { "id": "fr", "path": "packs/fr/pack.json" },
-    { "id": "ru", "path": "packs/ru/pack.json" }
+    { "id": "ru", "path": "packs/ru/pack.json" },
+    { "id": "ga", "path": "packs/ga/pack.json" }
   ]
 }

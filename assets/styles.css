@@ -296,6 +296,12 @@ h1:focus {
   font-size: var(--text-lg);
 }
 
+.hear {
+  display: inline-block;
+  padding-block: var(--space-3);
+  color: inherit;
+}
+
 /* ---------- Page body ---------- */
 
 main {
@@ -339,6 +345,10 @@ h2 {
 .muted,
 .sentence .muted {
   color: var(--color-muted);
+}
+
+.hero .muted {
+  color: inherit;
 }
 
 .sentence .lead + .muted {

@@ -1,0 +1,757 @@
+{
+ "name": "Irish",
+ "familiar": true,
+ "intro": "Irish uses 18 letters, and the spelling follows rules. The hints here are close to the speech of Connacht, in the west. Other regions differ. In the hints, kh is the ch of Scottish loch, gh is a soft g, and ow is as in cow. Stress the first part of a word, unless another part is in capitals.",
+ "groups": [
+  {
+   "id": "familiar",
+   "title": "Close to English",
+   "intro": "Close to sounds you already make."
+  },
+  {
+   "id": "short",
+   "title": "Short vowels",
+   "intro": "Without an accent, a vowel is short. At the end of a word it is often a weak \"uh\"."
+  },
+  {
+   "id": "long",
+   "title": "Long vowels",
+   "intro": "The accent is called a \"fada\", which means long. It can change the word: \"fear\" is man, \"féar\" is grass."
+  },
+  {
+   "id": "rules",
+   "title": "Two ways to say a letter",
+   "intro": "Next to a, o or u a consonant is \"broad\". Next to e or i it is \"slender\", with the tongue nearer the teeth."
+  },
+  {
+   "id": "vowelpairs",
+   "title": "Vowels together",
+   "intro": "Two vowels together usually make one sound."
+  },
+  {
+   "id": "haitch",
+   "title": "Letters softened by h",
+   "intro": "An h after a consonant softens it. This often happens after words like \"mo\" and \"an\"."
+  },
+  {
+   "id": "eclipsis",
+   "title": "A new letter in front",
+   "intro": "After words like \"i\" and \"ar an\", a word can get a new first letter. Say only the new one."
+  }
+ ],
+ "letters": [
+  {
+   "id": "ga-l-b",
+   "group": "familiar",
+   "upper": "B",
+   "lower": "b",
+   "sound": "like b in \"boat\"",
+   "note": null,
+   "order": 1,
+   "example": {
+    "word": "beag",
+    "translation": "small"
+   },
+   "avoid": [
+    "ga-l-bp"
+   ]
+  },
+  {
+   "id": "ga-l-f",
+   "group": "familiar",
+   "upper": "F",
+   "lower": "f",
+   "sound": "like f in \"food\"",
+   "note": null,
+   "order": 2,
+   "example": {
+    "word": "fuar",
+    "translation": "cold"
+   },
+   "avoid": [
+    "ga-l-ph"
+   ]
+  },
+  {
+   "id": "ga-l-l",
+   "group": "familiar",
+   "upper": "L",
+   "lower": "l",
+   "sound": "like l in \"leaf\"",
+   "note": null,
+   "order": 3,
+   "example": {
+    "word": "lá",
+    "translation": "day"
+   }
+  },
+  {
+   "id": "ga-l-m",
+   "group": "familiar",
+   "upper": "M",
+   "lower": "m",
+   "sound": "like m in \"moon\"",
+   "note": null,
+   "order": 4,
+   "example": {
+    "word": "maith",
+    "translation": "good"
+   },
+   "avoid": [
+    "ga-l-mb"
+   ]
+  },
+  {
+   "id": "ga-l-n",
+   "group": "familiar",
+   "upper": "N",
+   "lower": "n",
+   "sound": "like n in \"noon\"",
+   "note": null,
+   "order": 5,
+   "example": {
+    "word": "nua",
+    "translation": "new"
+   },
+   "avoid": [
+    "ga-l-nd"
+   ]
+  },
+  {
+   "id": "ga-l-p",
+   "group": "familiar",
+   "upper": "P",
+   "lower": "p",
+   "sound": "like p in \"pot\"",
+   "note": null,
+   "order": 6,
+   "example": {
+    "word": "páiste",
+    "translation": "child"
+   }
+  },
+  {
+   "id": "ga-l-h",
+   "group": "familiar",
+   "upper": "H",
+   "lower": "h",
+   "sound": "like h in \"hat\"",
+   "note": "Mostly seen after another letter, which it changes. Those pairs come later.",
+   "order": 7,
+   "example": {
+    "word": "haigh",
+    "translation": "hi"
+   },
+   "avoid": [
+    "ga-l-sh",
+    "ga-l-th"
+   ]
+  },
+  {
+   "id": "ga-l-a",
+   "group": "short",
+   "upper": "A",
+   "lower": "a",
+   "sound": "like o in \"hot\", or a in \"cat\"",
+   "note": null,
+   "order": 8,
+   "example": {
+    "word": "arán",
+    "translation": "bread"
+   },
+   "avoid": [
+    "ga-l-ea",
+    "ga-l-á"
+   ]
+  },
+  {
+   "id": "ga-l-e",
+   "group": "short",
+   "upper": "E",
+   "lower": "e",
+   "sound": "like e in \"bed\"",
+   "note": null,
+   "order": 9,
+   "example": {
+    "word": "te",
+    "translation": "hot; warm"
+   }
+  },
+  {
+   "id": "ga-l-i",
+   "group": "short",
+   "upper": "I",
+   "lower": "i",
+   "sound": "like i in \"sit\"",
+   "note": "Next to another vowel it is often silent and only changes the consonant beside it.",
+   "order": 10,
+   "example": {
+    "word": "inniu",
+    "translation": "today"
+   },
+   "avoid": [
+    "ga-l-ao",
+    "ga-l-ia",
+    "ga-l-í"
+   ]
+  },
+  {
+   "id": "ga-l-o",
+   "group": "short",
+   "upper": "O",
+   "lower": "o",
+   "sound": "like u in \"cut\"",
+   "note": null,
+   "order": 11,
+   "example": {
+    "word": "ocras",
+    "translation": "hunger"
+   },
+   "avoid": [
+    "ga-l-eo",
+    "ga-l-ó"
+   ]
+  },
+  {
+   "id": "ga-l-u",
+   "group": "short",
+   "upper": "U",
+   "lower": "u",
+   "sound": "like u in \"put\"",
+   "note": null,
+   "order": 12,
+   "example": {
+    "word": "uisce",
+    "translation": "water"
+   },
+   "avoid": [
+    "ga-l-ua",
+    "ga-l-ú"
+   ]
+  },
+  {
+   "id": "ga-l-á",
+   "group": "long",
+   "upper": "Á",
+   "lower": "á",
+   "sound": "like aw in \"law\"",
+   "note": null,
+   "order": 13,
+   "example": {
+    "word": "lá",
+    "translation": "day"
+   },
+   "avoid": [
+    "ga-l-a",
+    "ga-l-ea"
+   ]
+  },
+  {
+   "id": "ga-l-é",
+   "group": "long",
+   "upper": "É",
+   "lower": "é",
+   "sound": "like ay in \"day\"",
+   "note": null,
+   "order": 14,
+   "example": {
+    "word": "mé",
+    "translation": "I; me"
+   }
+  },
+  {
+   "id": "ga-l-í",
+   "group": "long",
+   "upper": "Í",
+   "lower": "í",
+   "sound": "like ee in \"see\"",
+   "note": null,
+   "order": 15,
+   "example": {
+    "word": "sí",
+    "translation": "she"
+   },
+   "avoid": [
+    "ga-l-ao",
+    "ga-l-i",
+    "ga-l-ia"
+   ]
+  },
+  {
+   "id": "ga-l-ó",
+   "group": "long",
+   "upper": "Ó",
+   "lower": "ó",
+   "sound": "like oa in \"boat\"",
+   "note": null,
+   "order": 16,
+   "example": {
+    "word": "ól",
+    "translation": "to drink"
+   },
+   "avoid": [
+    "ga-l-eo",
+    "ga-l-o"
+   ]
+  },
+  {
+   "id": "ga-l-ú",
+   "group": "long",
+   "upper": "Ú",
+   "lower": "ú",
+   "sound": "like oo in \"moon\"",
+   "note": null,
+   "order": 17,
+   "example": {
+    "word": "úll",
+    "translation": "apple"
+   },
+   "avoid": [
+    "ga-l-u",
+    "ga-l-ua"
+   ]
+  },
+  {
+   "id": "ga-l-c",
+   "group": "rules",
+   "upper": "C",
+   "lower": "c",
+   "sound": "always k, never s",
+   "note": null,
+   "order": 18,
+   "example": {
+    "word": "cara",
+    "translation": "friend"
+   }
+  },
+  {
+   "id": "ga-l-g",
+   "group": "rules",
+   "upper": "G",
+   "lower": "g",
+   "sound": "like g in \"go\", never as in \"gem\"",
+   "note": null,
+   "order": 19,
+   "example": {
+    "word": "glas",
+    "translation": "green"
+   },
+   "avoid": [
+    "ga-l-gc"
+   ]
+  },
+  {
+   "id": "ga-l-r",
+   "group": "rules",
+   "upper": "R",
+   "lower": "r",
+   "sound": "a light tap of the tongue",
+   "note": null,
+   "order": 20,
+   "example": {
+    "word": "rua",
+    "translation": "red (hair)"
+   }
+  },
+  {
+   "id": "ga-l-s",
+   "group": "rules",
+   "upper": "S",
+   "lower": "s",
+   "sound": "s, but \"sh\" next to e or i",
+   "note": "\"Sásta\" starts with s, \"sé\" sounds like \"shay\".",
+   "order": 21,
+   "example": {
+    "word": "sé",
+    "translation": "he; it"
+   }
+  },
+  {
+   "id": "ga-l-t",
+   "group": "rules",
+   "upper": "T",
+   "lower": "t",
+   "sound": "t, but close to \"ch\" next to e or i",
+   "note": "The \"ch\" of \"cheese\". In the south it stays a clear t.",
+   "order": 22,
+   "example": {
+    "word": "te",
+    "translation": "hot; warm"
+   },
+   "avoid": [
+    "ga-l-ts"
+   ]
+  },
+  {
+   "id": "ga-l-d",
+   "group": "rules",
+   "upper": "D",
+   "lower": "d",
+   "sound": "d, but close to \"j\" next to e or i",
+   "note": "The \"j\" of \"jeep\". In the south it stays a clear d.",
+   "order": 23,
+   "example": {
+    "word": "deich",
+    "translation": "ten (of something)"
+   },
+   "avoid": [
+    "ga-l-dt"
+   ]
+  },
+  {
+   "id": "ga-l-ia",
+   "group": "vowelpairs",
+   "upper": "ia",
+   "lower": "ia",
+   "sound": "like ee-uh",
+   "note": null,
+   "order": 24,
+   "example": {
+    "word": "siad",
+    "translation": "they"
+   },
+   "avoid": [
+    "ga-l-ao",
+    "ga-l-i",
+    "ga-l-í"
+   ]
+  },
+  {
+   "id": "ga-l-ua",
+   "group": "vowelpairs",
+   "upper": "ua",
+   "lower": "ua",
+   "sound": "like oo-uh",
+   "note": null,
+   "order": 25,
+   "example": {
+    "word": "fuar",
+    "translation": "cold"
+   },
+   "avoid": [
+    "ga-l-u",
+    "ga-l-ú"
+   ]
+  },
+  {
+   "id": "ga-l-ao",
+   "group": "vowelpairs",
+   "upper": "ao",
+   "lower": "ao",
+   "sound": "like ee in \"queen\"",
+   "note": "In the south it is more like \"ay\".",
+   "order": 26,
+   "example": {
+    "word": "saor",
+    "translation": "cheap; free"
+   },
+   "avoid": [
+    "ga-l-i",
+    "ga-l-ia",
+    "ga-l-í"
+   ]
+  },
+  {
+   "id": "ga-l-ea",
+   "group": "vowelpairs",
+   "upper": "ea",
+   "lower": "ea",
+   "sound": "like a in \"cat\", short",
+   "note": null,
+   "order": 27,
+   "example": {
+    "word": "fear",
+    "translation": "man"
+   },
+   "avoid": [
+    "ga-l-a",
+    "ga-l-á"
+   ]
+  },
+  {
+   "id": "ga-l-eo",
+   "group": "vowelpairs",
+   "upper": "eo",
+   "lower": "eo",
+   "sound": "like yo in \"yoga\"",
+   "note": null,
+   "order": 28,
+   "example": {
+    "word": "ceol",
+    "translation": "music"
+   },
+   "avoid": [
+    "ga-l-o",
+    "ga-l-ó"
+   ]
+  },
+  {
+   "id": "ga-l-bh",
+   "group": "haitch",
+   "upper": "bh",
+   "lower": "bh",
+   "sound": "v or w, from b",
+   "note": "Sounds like \"mh\".",
+   "order": 29,
+   "example": {
+    "word": "bhí",
+    "translation": "was"
+   },
+   "avoid": [
+    "ga-l-bhf",
+    "ga-l-mh"
+   ]
+  },
+  {
+   "id": "ga-l-mh",
+   "group": "haitch",
+   "upper": "mh",
+   "lower": "mh",
+   "sound": "v or w, from m",
+   "note": "Sounds like \"bh\".",
+   "order": 30,
+   "example": {
+    "word": "mhaith",
+    "translation": "good (softened)"
+   },
+   "avoid": [
+    "ga-l-bh",
+    "ga-l-bhf"
+   ]
+  },
+  {
+   "id": "ga-l-ch",
+   "group": "haitch",
+   "upper": "ch",
+   "lower": "ch",
+   "sound": "like ch in Scottish \"loch\"",
+   "note": null,
+   "order": 31,
+   "example": {
+    "word": "amach",
+    "translation": "out"
+   }
+  },
+  {
+   "id": "ga-l-dh",
+   "group": "haitch",
+   "upper": "dh",
+   "lower": "dh",
+   "sound": "a soft y or g, from d",
+   "note": null,
+   "order": 32,
+   "example": {
+    "word": "dhá",
+    "translation": "two (things)"
+   },
+   "avoid": [
+    "ga-l-gh"
+   ]
+  },
+  {
+   "id": "ga-l-gh",
+   "group": "haitch",
+   "upper": "gh",
+   "lower": "gh",
+   "sound": "a soft y or g, from g",
+   "note": "Silent in the middle of many words.",
+   "order": 33,
+   "example": {
+    "word": "ghairdín",
+    "translation": "garden (softened)"
+   },
+   "avoid": [
+    "ga-l-dh"
+   ]
+  },
+  {
+   "id": "ga-l-fh",
+   "group": "haitch",
+   "upper": "fh",
+   "lower": "fh",
+   "sound": "silent",
+   "note": null,
+   "order": 34,
+   "example": {
+    "word": "fharraige",
+    "translation": "sea (softened)"
+   }
+  },
+  {
+   "id": "ga-l-ph",
+   "group": "haitch",
+   "upper": "ph",
+   "lower": "ph",
+   "sound": "f, from p",
+   "note": null,
+   "order": 35,
+   "example": {
+    "word": "pháiste",
+    "translation": "child (softened)"
+   },
+   "avoid": [
+    "ga-l-f"
+   ]
+  },
+  {
+   "id": "ga-l-sh",
+   "group": "haitch",
+   "upper": "sh",
+   "lower": "sh",
+   "sound": "h, from s",
+   "note": "Never the \"sh\" of \"ship\".",
+   "order": 36,
+   "example": {
+    "word": "sheomra",
+    "translation": "room (softened)"
+   },
+   "avoid": [
+    "ga-l-h",
+    "ga-l-th"
+   ]
+  },
+  {
+   "id": "ga-l-th",
+   "group": "haitch",
+   "upper": "th",
+   "lower": "th",
+   "sound": "h, from t",
+   "note": "Never the \"th\" of \"thin\".",
+   "order": 37,
+   "example": {
+    "word": "athair",
+    "translation": "father"
+   },
+   "avoid": [
+    "ga-l-h",
+    "ga-l-sh"
+   ]
+  },
+  {
+   "id": "ga-l-mb",
+   "group": "eclipsis",
+   "upper": "mb",
+   "lower": "mb",
+   "sound": "m, and the b is silent",
+   "note": null,
+   "order": 38,
+   "example": {
+    "word": "mbord",
+    "translation": "table (after \"ar an\")"
+   },
+   "avoid": [
+    "ga-l-m"
+   ]
+  },
+  {
+   "id": "ga-l-gc",
+   "group": "eclipsis",
+   "upper": "gc",
+   "lower": "gc",
+   "sound": "g, and the c is silent",
+   "note": null,
+   "order": 39,
+   "example": {
+    "word": "gcathair",
+    "translation": "city (after \"i\")"
+   },
+   "avoid": [
+    "ga-l-g"
+   ]
+  },
+  {
+   "id": "ga-l-nd",
+   "group": "eclipsis",
+   "upper": "nd",
+   "lower": "nd",
+   "sound": "n, and the d is silent",
+   "note": null,
+   "order": 40,
+   "example": {
+    "word": "ndoras",
+    "translation": "door (after \"ár\", our)"
+   },
+   "avoid": [
+    "ga-l-n"
+   ]
+  },
+  {
+   "id": "ga-l-bhf",
+   "group": "eclipsis",
+   "upper": "bhf",
+   "lower": "bhf",
+   "sound": "v or w, and the f is silent",
+   "note": null,
+   "order": 41,
+   "example": {
+    "word": "bhfuil",
+    "translation": "is, are (in questions)"
+   },
+   "avoid": [
+    "ga-l-bh",
+    "ga-l-mh"
+   ]
+  },
+  {
+   "id": "ga-l-bp",
+   "group": "eclipsis",
+   "upper": "bp",
+   "lower": "bp",
+   "sound": "b, and the p is silent",
+   "note": null,
+   "order": 42,
+   "example": {
+    "word": "bpáiste",
+    "translation": "child (after \"leis an\")"
+   },
+   "avoid": [
+    "ga-l-b"
+   ]
+  },
+  {
+   "id": "ga-l-dt",
+   "group": "eclipsis",
+   "upper": "dt",
+   "lower": "dt",
+   "sound": "d, and the t is silent",
+   "note": null,
+   "order": 43,
+   "example": {
+    "word": "dteach",
+    "translation": "house (after \"i\")"
+   },
+   "avoid": [
+    "ga-l-d"
+   ]
+  },
+  {
+   "id": "ga-l-ng",
+   "group": "eclipsis",
+   "upper": "ng",
+   "lower": "ng",
+   "sound": "like ng in \"sing\"",
+   "note": null,
+   "order": 44,
+   "example": {
+    "word": "ngairdín",
+    "translation": "garden (after \"i\")"
+   }
+  },
+  {
+   "id": "ga-l-ts",
+   "group": "eclipsis",
+   "upper": "ts",
+   "lower": "ts",
+   "sound": "t, and the s is silent",
+   "note": null,
+   "order": 45,
+   "example": {
+    "word": "tsráid",
+    "translation": "street (after \"an\")"
+   },
+   "avoid": [
+    "ga-l-t"
+   ]
+  }
+ ]
+}

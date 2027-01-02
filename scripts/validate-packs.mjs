@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { matchReply } from '../assets/js/talk.js';
 import { parseNotes } from '../assets/js/tune.js';
-import { meanings, splitLine } from '../assets/js/stories.js';
+import { meanings, readingOf, splitLine } from '../assets/js/stories.js';
 
 const POS = new Set(['noun', 'verb', 'adj', 'adv', 'pron', 'prep', 'conj', 'det', 'num', 'interj', 'phrase']);
 const GENDERS = new Set(['m', 'f', 'n', 'pl']);
@@ -83,6 +83,12 @@ function checkPack(entry) {
     }
   }
 
+  for (const [id, lists] of Object.entries(verbs?.also || {})) {
+    if (lists.length !== verbs.verbs[id]?.length) fail(id, 'other verb forms do not line up with the persons');
+  }
+  if (meta.audioLink && !(meta.audioLink.startsWith('https://') && meta.audioLink.includes('{word}') && isText(meta.audioName))) {
+    fail(entry.path, 'audioLink needs https, {word} and an audioName');
+  }
   for (const topic of load(meta.topics)?.topics || []) {
     if (!isText(topic.id) || !isText(topic.name)) fail(entry.id, 'a topic has no id or name');
     for (const id of topic.cards) if (!ids.has(id)) fail(`${entry.id} topic ${topic.id}`, `unknown card ${id}`);
@@ -163,6 +169,18 @@ function checkPack(entry) {
     if (t.after === undefined && !abilities.some((a) => a.talk === t.id)) fail(t.id, 'needs after, or an ability that opens it');
   }
   unique(abilities, (a) => a.id, `${entry.id} ability ids`);
+  const sounds = load(meta.readings)?.words;
+  if (sounds) {
+    const texts = [
+      ...cards.flatMap((c) => [c.word, c.sentence]),
+      ...(letters || []).map((l) => l.example?.word),
+      ...expressions.flatMap((x) => [x.text, x.example]),
+      ...(reading?.stories || []).flatMap((s) => [s.title, ...s.lines.map((l) => l.text)]),
+      ...(talks?.conversations || []).flatMap((t) => t.turns)
+        .flatMap((turn) => [turn.text, ...turn.replies.flatMap((r) => [r.text, r.answer])]),
+    ].filter(Boolean);
+    for (const text of texts) if (readingOf(sounds, text) === null) fail(meta.readings, `a word has no sound in "${text}"`);
+  }
   const music = load(meta.songs);
   for (const song of music?.songs || []) {
     for (const key of ['id', 'title', 'titleTranslation', 'origin']) if (!isText(song[key])) fail(song.id, `${key} is missing`);
