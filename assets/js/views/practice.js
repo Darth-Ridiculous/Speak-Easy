@@ -8,7 +8,7 @@ import {
   el, target, button, heading, playButtons, autoplay, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
   inlineEdit, announce,
 } from './dom.js';
-import { abilities } from '../abilities.js';
+import { abilities, wordsToGo } from '../abilities.js';
 import { goalOf } from '../goals.js';
 import { SPEAK_SESSION, testSession } from '../spoken.js';
 import { expressionsValue } from './expressions.js';
@@ -328,14 +328,17 @@ const shortDate = (date) => new Date(`${date}T12:00`)
   .toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
 export function progressView(ctx) {
-  const { pack } = ctx;
+  const { pack, go } = ctx;
   const { cards, tests, listening } = store.langProgress(pack.id);
   const learned = srs.learnedCards(pack, cards);
   const { right, wrong } = store.reviewTotals(pack.id, RETENTION_DAYS);
   const asked = right + wrong;
   const all = abilities(pack, store.langProgress(pack.id));
   const done = all.filter((x) => x.done);
-  const open = all.filter((x) => !x.done && x.known > 0);
+  const open = all.filter((x) => !x.done && (x.known > 0 || x.talked));
+  const talkOpen = (x) => !x.talked && wordsToGo(pack, store.langProgress(pack.id), pack.conversations.find((t) => t.id === x.talk)) === 0;
+  const wordsLeft = (x) => (x.known < x.need ? `${x.known} of ${x.need} words remembered` : 'Words remembered');
+  const label = (x) => [el('span', {}, x.text), el('span', { class: 'sub' }, `${wordsLeft(x)}${x.talked ? ', conversation done' : ''}`)];
   const inBoxes = (from, to) => learned
     .filter((c) => cards[c.id].box >= from && cards[c.id].box <= to).length;
 
@@ -344,7 +347,12 @@ export function progressView(ctx) {
       ? `You remembered ${Math.round((right / asked) * 100)}% of ${asked} scheduled reviews in the last ${RETENTION_DAYS} days.`
       : 'Finish a review to see how much you remember.')),
     done.length ? el('section', {}, el('h2', {}, 'You can'), el('ul', { class: 'words' }, done.map((x) => el('li', {}, x.text)))) : null,
-    open.length ? table('Working on', open.map((x) => [x.text, `${x.known} of ${x.of} words`])) : null,
+    open.length ? el('section', { class: 'stack' },
+      el('h2', {}, 'Working on'),
+      el('p', {}, 'Remember the words and finish the conversation.'),
+      el('ul', { class: 'rows' }, open.map((x) => (talkOpen(x)
+        ? row(label(x), 'Talk', () => go(`talk/${x.talk}`))
+        : el('li', { class: 'row' }, el('span', {}, label(x))))))) : null,
     table('Words', [
       ['New or relearning', inBoxes(1, 2)],
       ['Getting familiar', inBoxes(3, 4)],

@@ -1,7 +1,7 @@
 // Conversations: a scripted partner who understands several replies to each line.
 // Views take ctx: { pack, go, render, id }, where id is the conversation in the address.
 import * as store from '../store.js';
-import * as srs from '../srs.js';
+import { abilities, wordsToGo } from '../abilities.js';
 import { speak, stopSpeaking } from '../speech.js';
 import { canRecognise, recognise } from '../mic.js';
 import { matchReply } from '../talk.js';
@@ -18,41 +18,41 @@ export function leaveTalk(route, id) {
   if (route !== 'talk' || session?.id !== id) session = null;
 }
 
-const learnedCount = (pack) => srs.learnedCards(pack, store.langProgress(pack.id).cards).length;
+const toGo = (pack, talk) => wordsToGo(pack, store.langProgress(pack.id), talk);
 const isDone = (pack, talk) => Object.hasOwn(store.langProgress(pack.id).talks, talk.id);
 
 /** The first open conversation not finished yet, or null. */
 export const freshTalk = (pack) => pack.conversations
-  .find((t) => learnedCount(pack) >= t.after && !isDone(pack, t)) || null;
+  .find((t) => toGo(pack, t) === 0 && !isDone(pack, t)) || null;
+
+const wordsText = (n) => `${n} ${n === 1 ? 'word' : 'words'}`;
 
 /** The value of the Conversations row. */
 export function talksValue(pack) {
-  const learned = learnedCount(pack);
-  const fresh = pack.conversations.filter((t) => learned >= t.after && !isDone(pack, t)).length;
+  const fresh = pack.conversations.filter((t) => toGo(pack, t) === 0 && !isDone(pack, t)).length;
   if (fresh > 0) return `${fresh} to try`;
-  const next = pack.conversations.find((t) => learned < t.after);
-  return next ? `Next at ${next.after} words` : 'All done';
+  const waits = pack.conversations.map((t) => toGo(pack, t)).filter(Boolean);
+  return waits.length ? `Next in ${wordsText(Math.min(...waits))}` : 'All done';
 }
 
 export function talksView({ pack, go }) {
-  const learned = learnedCount(pack);
   const label = (talk) => [
     target(pack, 'span', talk.title),
     el('span', { class: 'sub' }, talk.titleTranslation),
   ];
   return [
-    statement('Conversations', el('p', {}, 'Listen, then answer aloud in your own words. One key word is enough to be understood.')),
-    el('ul', { class: 'rows' }, pack.conversations.map((talk) => (learned >= talk.after
+    statement('Conversations', el('p', {}, 'Listen, then answer aloud in your own words. One key word is enough to be understood. Each one opens once you have learned its words.')),
+    el('ul', { class: 'rows' }, pack.conversations.map((talk) => (toGo(pack, talk) === 0
       ? row(label(talk), isDone(pack, talk) ? 'Done' : 'New', () => go(`talk/${talk.id}`))
       : el('li', { class: 'row' }, el('span', { class: 'muted' }, label(talk)),
-        el('span', { class: 'value' }, `At ${talk.after} words`))))),
+        el('span', { class: 'value' }, `${wordsText(toGo(pack, talk))} to go`))))),
   ];
 }
 
 export function talkView(ctx) {
   const { pack, id } = ctx;
   const talk = pack.conversations.find((t) => t.id === id);
-  if (!talk || learnedCount(pack) < talk.after) return null;
+  if (!talk || toGo(pack, talk) > 0) return null;
   session ??= { id, turn: -1, said: [], unaided: 0 };
   if (session.turn < 0) return introView(ctx, talk);
   return session.turn < talk.turns.length ? turnView(ctx, talk) : endView(ctx, talk);
@@ -97,7 +97,10 @@ function turnView({ pack, render }, talk) {
       ? { heard, fuller: words(heard).join() === words(reply.text).join() ? null : reply.text } : null;
     session.turn += 1;
     store.recordActivity();
-    if (session.turn === talk.turns.length) store.finishTalk(pack.id, talk.id);
+    if (session.turn === talk.turns.length) {
+      session.first = !isDone(pack, talk);
+      store.finishTalk(pack.id, talk.id);
+    }
     store.save();
     render();
   };
@@ -177,6 +180,15 @@ function turnView({ pack, render }, talk) {
   ];
 }
 
+/** What finishing this conversation means for the learner's abilities. */
+function abilityNotes(pack, talk) {
+  const linked = abilities(pack, store.langProgress(pack.id)).filter((a) => a.talk === talk.id);
+  return linked.map((a) => {
+    if (a.done) return session.first ? el('p', { class: 'answer' }, `Now you can ${a.text}.`) : null;
+    return el('p', {}, `Remember ${a.need - a.known} more ${a.need - a.known === 1 ? 'word' : 'words'} in reviews to reach “You can ${a.text}”.`);
+  });
+}
+
 function endView({ pack, go, render }, talk) {
   const { said, unaided } = session;
   const line = (who, item) => el('li', {},
@@ -187,6 +199,7 @@ function endView({ pack, go, render }, talk) {
   return [
     statement(`${unaided} of ${said.length} without help`, el('p', {}, unaided === said.length
       ? 'You held the whole conversation on your own.' : 'Try it again and use fewer hints.')),
+    abilityNotes(pack, talk),
     el('ul', { class: 'script' }, said.flatMap(({ turn, reply }) => [
       line(talk.partner, turn),
       line('You', reply),

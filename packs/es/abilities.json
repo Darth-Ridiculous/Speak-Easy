@@ -10,11 +10,12 @@
     "es-0006",
     "es-0007",
     "es-0009"
-   ]
+   ],
+   "talk": "es-t0"
   },
   {
    "id": "people-words",
-   "text": "talk about yourself and others",
+   "text": "introduce yourself",
    "cards": [
     "es-0011",
     "es-0012",
@@ -25,11 +26,12 @@
     "es-0019",
     "es-0020",
     "es-0021"
-   ]
+   ],
+   "talk": "es-t0"
   },
   {
    "id": "ask",
-   "text": "ask who, what, where and when",
+   "text": "ask simple questions",
    "cards": [
     "es-0024",
     "es-0025",
@@ -38,11 +40,12 @@
     "es-0028",
     "es-0029",
     "es-0040"
-   ]
+   ],
+   "talk": "es-tickets"
   },
   {
    "id": "count",
-   "text": "count to ten",
+   "text": "say how many you want",
    "cards": [
     "es-0030",
     "es-0031",
@@ -54,7 +57,8 @@
     "es-0037",
     "es-0038",
     "es-0039"
-   ]
+   ],
+   "talk": "es-tickets"
   },
   {
    "id": "food",
@@ -70,7 +74,8 @@
     "es-0149",
     "es-0151",
     "es-0155"
-   ]
+   ],
+   "talk": "es-t1"
   },
   {
    "id": "family",
@@ -84,11 +89,12 @@
     "es-0131",
     "es-0132",
     "es-0133"
-   ]
+   ],
+   "talk": "es-family"
   },
   {
    "id": "days",
-   "text": "name the days of the week",
+   "text": "make plans for the week",
    "topic": "time",
    "cards": [
     "es-0192",
@@ -98,7 +104,8 @@
     "es-0196",
     "es-0197",
     "es-0198"
-   ]
+   ],
+   "talk": "es-plans"
   },
   {
    "id": "around",
@@ -114,7 +121,8 @@
     "es-0282",
     "es-0280",
     "es-0279"
-   ]
+   ],
+   "talk": "es-around"
   },
   {
    "id": "shop",
@@ -128,7 +136,8 @@
     "es-0240",
     "es-0271",
     "es-0272"
-   ]
+   ],
+   "talk": "es-shop"
   },
   {
    "id": "home",
@@ -141,11 +150,12 @@
     "es-0163",
     "es-0164",
     "es-0168"
-   ]
+   ],
+   "talk": "es-home"
   },
   {
    "id": "trip",
-   "text": "handle a trip",
+   "text": "check in to a hotel",
    "topic": "travel",
    "cards": [
     "es-0249",
@@ -155,11 +165,12 @@
     "es-0245",
     "es-0251",
     "es-0261"
-   ]
+   ],
+   "talk": "es-trip"
   },
   {
    "id": "help",
-   "text": "get help when you are ill",
+   "text": "tell a doctor what is wrong",
    "topic": "health",
    "cards": [
     "es-0223",
@@ -169,7 +180,8 @@
     "es-0212",
     "es-0094",
     "es-0228"
-   ]
+   ],
+   "talk": "es-help"
   },
   {
    "id": "work",
@@ -182,7 +194,8 @@
     "es-0170",
     "es-0171",
     "es-0174"
-   ]
+   ],
+   "talk": "es-work"
   },
   {
    "id": "feel",
@@ -195,7 +208,8 @@
     "es-0095",
     "es-0070",
     "es-0071"
-   ]
+   ],
+   "talk": "es-feel"
   }
  ]
 }

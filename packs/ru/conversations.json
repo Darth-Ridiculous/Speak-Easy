@@ -357,6 +357,1258 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ru-tickets",
+   "title": "В кино",
+   "titleTranslation": "At the movies",
+   "partner": "Clerk",
+   "setting": "You are buying tickets for a movie with friends.",
+   "turns": [
+    {
+     "text": "Здравствуйте! Сколько билетов вы хотите?",
+     "translation": "Hello! How many tickets would you like?",
+     "goal": "Ask for five, six or seven tickets.",
+     "replies": [
+      {
+       "text": "Пять билетов, пожалуйста.",
+       "translation": "Five tickets, please.",
+       "keys": [
+        "пять",
+        "5"
+       ],
+       "answer": "Пять билетов, хорошо.",
+       "answerTranslation": "Five tickets, all right."
+      },
+      {
+       "text": "Шесть билетов, пожалуйста.",
+       "translation": "Six tickets, please.",
+       "keys": [
+        "шесть",
+        "6"
+       ],
+       "answer": "Шесть билетов, хорошо.",
+       "answerTranslation": "Six tickets, all right."
+      },
+      {
+       "text": "Семь билетов, пожалуйста.",
+       "translation": "Seven tickets, please.",
+       "keys": [
+        "семь",
+        "7"
+       ],
+       "answer": "Семь билетов, хорошо.",
+       "answerTranslation": "Seven tickets, all right."
+      }
+     ]
+    },
+    {
+     "text": "Фильм есть в восемь, в девять и в десять.",
+     "translation": "There is a movie at eight, at nine and at ten.",
+     "goal": "Choose a time.",
+     "replies": [
+      {
+       "text": "В восемь.",
+       "translation": "At eight.",
+       "keys": [
+        "восемь",
+        "8",
+        "8:00"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "В девять.",
+       "translation": "At nine.",
+       "keys": [
+        "девять",
+        "9",
+        "9:00"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "В десять.",
+       "translation": "At ten.",
+       "keys": [
+        "десять",
+        "10",
+        "10:00"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      }
+     ]
+    },
+    {
+     "text": "У вас есть вопрос?",
+     "translation": "Do you have a question?",
+     "goal": "Ask where the room is, or how much it costs.",
+     "replies": [
+      {
+       "text": "Где зал?",
+       "translation": "Where is the room?",
+       "keys": [
+        "где"
+       ],
+       "answer": "Зал там.",
+       "answerTranslation": "The room is there."
+      },
+      {
+       "text": "Сколько стоит билет?",
+       "translation": "How much is a ticket?",
+       "keys": [
+        "сколько"
+       ],
+       "answer": "Пятьсот рублей.",
+       "answerTranslation": "Five hundred rubles."
+      }
+     ]
+    },
+    {
+     "text": "Ещё вопрос?",
+     "translation": "Another question?",
+     "goal": "Ask who is in the movie or what it is called, or say no.",
+     "replies": [
+      {
+       "text": "Нет, спасибо.",
+       "translation": "No, thank you.",
+       "keys": [
+        "нет"
+       ],
+       "answer": "Хорошо. До свидания!",
+       "answerTranslation": "All right. Goodbye!"
+      },
+      {
+       "text": "Кто играет в фильме?",
+       "translation": "Who is in the movie?",
+       "keys": [
+        "кто"
+       ],
+       "answer": "Новый актёр.",
+       "answerTranslation": "A new actor."
+      },
+      {
+       "text": "Как называется фильм?",
+       "translation": "What is the movie called?",
+       "keys": [
+        "как"
+       ],
+       "answer": "«Москва ночью».",
+       "answerTranslation": "“Moscow at Night.”"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ru-family",
+   "title": "Семья Ивана",
+   "titleTranslation": "Ivan's family",
+   "partner": "Ivan, a coworker",
+   "setting": "You are having lunch with a coworker.",
+   "turns": [
+    {
+     "text": "У тебя есть братья или сёстры?",
+     "translation": "Do you have brothers or sisters?",
+     "goal": "Say whether you have any.",
+     "replies": [
+      {
+       "text": "Нет, у меня нет.",
+       "translation": "No, I don't.",
+       "keys": [
+        "нет"
+       ],
+       "answer": "А у меня есть сестра.",
+       "answerTranslation": "I have a sister."
+      },
+      {
+       "text": "У меня есть брат.",
+       "translation": "I have a brother.",
+       "keys": [
+        "брат"
+       ],
+       "answer": "А у меня есть сестра.",
+       "answerTranslation": "I have a sister."
+      },
+      {
+       "text": "У меня есть сестра.",
+       "translation": "I have a sister.",
+       "keys": [
+        "сестра"
+       ],
+       "answer": "У меня тоже.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "Да, у меня два брата.",
+       "translation": "Yes, I have two brothers.",
+       "keys": [
+        "брата",
+        "братья",
+        "сестры",
+        "сёстры",
+        "да"
+       ],
+       "answer": "А у меня есть сестра.",
+       "answerTranslation": "I have a sister."
+      }
+     ]
+    },
+    {
+     "text": "Где живёт твоя семья?",
+     "translation": "Where does your family live?",
+     "goal": "Say whether they live far away or nearby.",
+     "replies": [
+      {
+       "text": "Далеко.",
+       "translation": "Far away.",
+       "keys": [
+        "далеко"
+       ],
+       "answer": "Моя семья тоже.",
+       "answerTranslation": "My family too."
+      },
+      {
+       "text": "Рядом.",
+       "translation": "Nearby.",
+       "keys": [
+        "рядом",
+        "близко",
+        "недалеко",
+        "здесь",
+        "со мной"
+       ],
+       "answer": "Это хорошо.",
+       "answerTranslation": "That's good."
+      }
+     ]
+    },
+    {
+     "text": "С кем ты часто говоришь?",
+     "translation": "Who do you often talk to?",
+     "goal": "Name one person in your family.",
+     "replies": [
+      {
+       "text": "С мамой.",
+       "translation": "With my mom.",
+       "keys": [
+        "мамой",
+        "мама"
+       ],
+       "answer": "Это хорошо.",
+       "answerTranslation": "That's nice."
+      },
+      {
+       "text": "С папой.",
+       "translation": "With my dad.",
+       "keys": [
+        "папой",
+        "папа"
+       ],
+       "answer": "Это хорошо.",
+       "answerTranslation": "That's nice."
+      },
+      {
+       "text": "С сыном.",
+       "translation": "With my son.",
+       "keys": [
+        "сыном",
+        "сын"
+       ],
+       "answer": "Это хорошо.",
+       "answerTranslation": "That's nice."
+      },
+      {
+       "text": "С дочерью.",
+       "translation": "With my daughter.",
+       "keys": [
+        "дочерью",
+        "дочкой",
+        "дочь"
+       ],
+       "answer": "Это хорошо.",
+       "answerTranslation": "That's nice."
+      }
+     ]
+    },
+    {
+     "text": "Хочешь посмотреть фото моего сына?",
+     "translation": "Do you want to see a photo of my son?",
+     "goal": "Say yes, or not now.",
+     "replies": [
+      {
+       "text": "Не сейчас, спасибо.",
+       "translation": "Not now, thank you.",
+       "keys": [
+        "не",
+        "нет"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "Да, конечно.",
+       "translation": "Yes, of course.",
+       "keys": [
+        "да",
+        "конечно",
+        "хочу"
+       ],
+       "answer": "Смотри, ему пять лет.",
+       "answerTranslation": "Look, he is five years old."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ru-plans",
+   "title": "Планы на неделю",
+   "titleTranslation": "Plans for the week",
+   "partner": "Anna, a friend",
+   "setting": "A friend wants to see you this week.",
+   "turns": [
+    {
+     "text": "Хочешь пообедать вместе на этой неделе?",
+     "translation": "Do you want to have lunch together this week?",
+     "goal": "Say yes, or ask when.",
+     "replies": [
+      {
+       "text": "Когда?",
+       "translation": "When?",
+       "keys": [
+        "когда",
+        "какой день"
+       ],
+       "answer": "Давай посмотрим.",
+       "answerTranslation": "Let's see."
+      },
+      {
+       "text": "Да, хочу.",
+       "translation": "Yes, I do.",
+       "keys": [
+        "да",
+        "хочу",
+        "конечно",
+        "хорошо"
+       ],
+       "answer": "Отлично!",
+       "answerTranslation": "Great!"
+      }
+     ]
+    },
+    {
+     "text": "В какой день?",
+     "translation": "On which day?",
+     "goal": "Choose Monday, Wednesday or Friday.",
+     "replies": [
+      {
+       "text": "В понедельник.",
+       "translation": "On Monday.",
+       "keys": [
+        "понедельник"
+       ],
+       "answer": "В понедельник, отлично.",
+       "answerTranslation": "On Monday, great."
+      },
+      {
+       "text": "В среду.",
+       "translation": "On Wednesday.",
+       "keys": [
+        "среду",
+        "среда"
+       ],
+       "answer": "В среду, отлично.",
+       "answerTranslation": "On Wednesday, great."
+      },
+      {
+       "text": "В пятницу.",
+       "translation": "On Friday.",
+       "keys": [
+        "пятницу",
+        "пятница"
+       ],
+       "answer": "В пятницу, отлично.",
+       "answerTranslation": "On Friday, great."
+      }
+     ]
+    },
+    {
+     "text": "В час или в два?",
+     "translation": "At one or at two?",
+     "goal": "Choose a time.",
+     "replies": [
+      {
+       "text": "В час.",
+       "translation": "At one.",
+       "keys": [
+        "час",
+        "1",
+        "13:00"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "В два.",
+       "translation": "At two.",
+       "keys": [
+        "два",
+        "2",
+        "14:00"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      }
+     ]
+    },
+    {
+     "text": "А что ты делаешь в выходные?",
+     "translation": "And what are you doing on the weekend?",
+     "goal": "Say you work on Saturday, or that you are home on Sunday.",
+     "replies": [
+      {
+       "text": "В субботу я работаю.",
+       "translation": "On Saturday I work.",
+       "keys": [
+        "субботу",
+        "суббота"
+       ],
+       "answer": "Я тоже.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "В воскресенье я дома.",
+       "translation": "On Sunday I'm at home.",
+       "keys": [
+        "воскресенье"
+       ],
+       "answer": "Я тоже.",
+       "answerTranslation": "Me too."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ru-around",
+   "title": "На улице",
+   "titleTranslation": "On the street",
+   "partner": "Woman on the street",
+   "setting": "You are lost and someone offers to help.",
+   "turns": [
+    {
+     "text": "Здравствуйте! Вам помочь?",
+     "translation": "Hello! Can I help you?",
+     "goal": "Ask where the metro or the bus is.",
+     "replies": [
+      {
+       "text": "Где метро?",
+       "translation": "Where is the metro?",
+       "keys": [
+        "метро"
+       ],
+       "answer": "Метро на этой улице.",
+       "answerTranslation": "The metro is on this street."
+      },
+      {
+       "text": "Где автобус?",
+       "translation": "Where is the bus?",
+       "keys": [
+        "автобус"
+       ],
+       "answer": "Автобус на этой улице.",
+       "answerTranslation": "The bus is on this street."
+      }
+     ]
+    },
+    {
+     "text": "Вот магазин. Потом направо.",
+     "translation": "There is the store. Then to the right.",
+     "goal": "Check the direction, or say you don't understand.",
+     "replies": [
+      {
+       "text": "Направо?",
+       "translation": "To the right?",
+       "keys": [
+        "направо"
+       ],
+       "answer": "Да, направо.",
+       "answerTranslation": "Yes, to the right."
+      },
+      {
+       "text": "Налево?",
+       "translation": "To the left?",
+       "keys": [
+        "налево"
+       ],
+       "answer": "Нет, направо.",
+       "answerTranslation": "No, to the right."
+      },
+      {
+       "text": "Извините, я не понимаю.",
+       "translation": "Sorry, I don't understand.",
+       "keys": [
+        "не понимаю",
+        "повторите",
+        "извините"
+       ],
+       "answer": "Магазин, потом направо.",
+       "answerTranslation": "The store, then to the right."
+      }
+     ]
+    },
+    {
+     "text": "У вас есть ещё вопрос?",
+     "translation": "Do you have another question?",
+     "goal": "Ask if it is far or nearby.",
+     "replies": [
+      {
+       "text": "Это далеко?",
+       "translation": "Is it far?",
+       "keys": [
+        "далеко"
+       ],
+       "answer": "Нет, пять минут.",
+       "answerTranslation": "No, five minutes."
+      },
+      {
+       "text": "Это рядом?",
+       "translation": "Is it nearby?",
+       "keys": [
+        "рядом",
+        "близко"
+       ],
+       "answer": "Да, пять минут.",
+       "answerTranslation": "Yes, five minutes."
+      }
+     ]
+    },
+    {
+     "text": "Вы знаете город?",
+     "translation": "Do you know the city?",
+     "goal": "Say no, or a little.",
+     "replies": [
+      {
+       "text": "Нет, я здесь первый раз.",
+       "translation": "No, it's my first time here.",
+       "keys": [
+        "нет",
+        "первый",
+        "не знаю"
+       ],
+       "answer": "Это красивый город.",
+       "answerTranslation": "It's a beautiful city."
+      },
+      {
+       "text": "Да, немного.",
+       "translation": "Yes, a little.",
+       "keys": [
+        "да",
+        "немного"
+       ],
+       "answer": "Хорошо. До свидания!",
+       "answerTranslation": "Good. Goodbye!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ru-shop",
+   "title": "В магазине",
+   "titleTranslation": "At the store",
+   "partner": "Clerk",
+   "setting": "You walk into a store.",
+   "turns": [
+    {
+     "text": "Здравствуйте! Что вы хотите купить?",
+     "translation": "Hello! What would you like to buy?",
+     "goal": "Choose a book, tea or cheese.",
+     "replies": [
+      {
+       "text": "Я хочу купить книгу.",
+       "translation": "I want to buy a book.",
+       "keys": [
+        "книгу",
+        "книга"
+       ],
+       "answer": "Вот хорошая книга.",
+       "answerTranslation": "Here is a good book."
+      },
+      {
+       "text": "Я хочу купить чай.",
+       "translation": "I want to buy tea.",
+       "keys": [
+        "чай"
+       ],
+       "answer": "Вот хороший чай.",
+       "answerTranslation": "Here is a good tea."
+      },
+      {
+       "text": "Я хочу купить сыр.",
+       "translation": "I want to buy cheese.",
+       "keys": [
+        "сыр"
+       ],
+       "answer": "Вот хороший сыр.",
+       "answerTranslation": "Here is a good cheese."
+      }
+     ]
+    },
+    {
+     "text": "Вы это берёте?",
+     "translation": "Will you take it?",
+     "goal": "Ask how much it costs, or say yes.",
+     "replies": [
+      {
+       "text": "Сколько это стоит?",
+       "translation": "How much does it cost?",
+       "keys": [
+        "сколько"
+       ],
+       "answer": "Это стоит триста рублей.",
+       "answerTranslation": "It costs three hundred rubles."
+      },
+      {
+       "text": "Да, хорошо.",
+       "translation": "Yes, all right.",
+       "keys": [
+        "да",
+        "хорошо"
+       ],
+       "answer": "Это стоит триста рублей.",
+       "answerTranslation": "It costs three hundred rubles."
+      }
+     ]
+    },
+    {
+     "text": "Это дорого или нормально?",
+     "translation": "Is that expensive or all right?",
+     "goal": "Say what you think of the price.",
+     "replies": [
+      {
+       "text": "Это дорого.",
+       "translation": "That's expensive.",
+       "keys": [
+        "дорого"
+       ],
+       "answer": "Хорошо, двести рублей.",
+       "answerTranslation": "All right, two hundred rubles."
+      },
+      {
+       "text": "Нормально.",
+       "translation": "It's all right.",
+       "keys": [
+        "нормально",
+        "недорого",
+        "хорошо"
+       ],
+       "answer": "Отлично.",
+       "answerTranslation": "Great."
+      }
+     ]
+    },
+    {
+     "text": "Картой или наличными?",
+     "translation": "By card or in cash?",
+     "goal": "Say how you are paying.",
+     "replies": [
+      {
+       "text": "Картой.",
+       "translation": "By card.",
+       "keys": [
+        "картой",
+        "карта",
+        "карточкой"
+       ],
+       "answer": "Спасибо! До свидания!",
+       "answerTranslation": "Thank you! Goodbye!"
+      },
+      {
+       "text": "Наличными.",
+       "translation": "In cash.",
+       "keys": [
+        "наличными",
+        "наличные",
+        "деньги"
+       ],
+       "answer": "Спасибо! До свидания!",
+       "answerTranslation": "Thank you! Goodbye!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ru-home",
+   "title": "Новая квартира",
+   "titleTranslation": "The new apartment",
+   "partner": "Anna, your neighbor",
+   "setting": "Your neighbor asks about your new home.",
+   "turns": [
+    {
+     "text": "Какая у вас квартира?",
+     "translation": "What is your apartment like?",
+     "goal": "Say whether it is big or small.",
+     "replies": [
+      {
+       "text": "Большая.",
+       "translation": "It's big.",
+       "keys": [
+        "большая"
+       ],
+       "answer": "Это хорошо.",
+       "answerTranslation": "That's good."
+      },
+      {
+       "text": "Маленькая.",
+       "translation": "It's small.",
+       "keys": [
+        "маленькая"
+       ],
+       "answer": "Моя тоже маленькая.",
+       "answerTranslation": "Mine is small too."
+      }
+     ]
+    },
+    {
+     "text": "Сколько у вас комнат?",
+     "translation": "How many rooms do you have?",
+     "goal": "Say one, two or three.",
+     "replies": [
+      {
+       "text": "Одна комната.",
+       "translation": "One room.",
+       "keys": [
+        "одна",
+        "1"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "Good."
+      },
+      {
+       "text": "Две комнаты.",
+       "translation": "Two rooms.",
+       "keys": [
+        "две",
+        "2"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "Good."
+      },
+      {
+       "text": "Три комнаты.",
+       "translation": "Three rooms.",
+       "keys": [
+        "три",
+        "3"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "Good."
+      }
+     ]
+    },
+    {
+     "text": "Где вы пьёте чай?",
+     "translation": "Where do you drink tea?",
+     "goal": "Say in the kitchen, in the room or by the window.",
+     "replies": [
+      {
+       "text": "На кухне.",
+       "translation": "In the kitchen.",
+       "keys": [
+        "кухне",
+        "кухня"
+       ],
+       "answer": "Я тоже.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "В комнате.",
+       "translation": "In the room.",
+       "keys": [
+        "комнате",
+        "комната"
+       ],
+       "answer": "Понятно.",
+       "answerTranslation": "I see."
+      },
+      {
+       "text": "У окна.",
+       "translation": "By the window.",
+       "keys": [
+        "окна",
+        "окно"
+       ],
+       "answer": "Это красиво.",
+       "answerTranslation": "That's lovely."
+      }
+     ]
+    },
+    {
+     "text": "Вам что-нибудь нужно для дома?",
+     "translation": "Do you need anything for the home?",
+     "goal": "Say you need a bed or a table, or say no.",
+     "replies": [
+      {
+       "text": "Нет, ничего.",
+       "translation": "No, nothing.",
+       "keys": [
+        "нет",
+        "ничего"
+       ],
+       "answer": "Хорошо. До свидания!",
+       "answerTranslation": "Good. Goodbye!"
+      },
+      {
+       "text": "Мне нужна кровать.",
+       "translation": "I need a bed.",
+       "keys": [
+        "кровать"
+       ],
+       "answer": "Магазин рядом.",
+       "answerTranslation": "There is a store nearby."
+      },
+      {
+       "text": "Мне нужен стол.",
+       "translation": "I need a table.",
+       "keys": [
+        "стол"
+       ],
+       "answer": "Магазин рядом.",
+       "answerTranslation": "There is a store nearby."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ru-trip",
+   "title": "В гостинице",
+   "titleTranslation": "At the hotel",
+   "partner": "Receptionist",
+   "setting": "You arrive at a hotel in the evening.",
+   "turns": [
+    {
+     "text": "Добрый вечер! У вас есть бронь?",
+     "translation": "Good evening! Do you have a reservation?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Нет, у меня нет брони.",
+       "translation": "No, I don't have a reservation.",
+       "keys": [
+        "нет"
+       ],
+       "answer": "Ничего. У нас есть номер.",
+       "answerTranslation": "That's all right. We have a room."
+      },
+      {
+       "text": "Да, есть.",
+       "translation": "Yes, I do.",
+       "keys": [
+        "да",
+        "есть"
+       ],
+       "answer": "Отлично.",
+       "answerTranslation": "Great."
+      }
+     ]
+    },
+    {
+     "text": "На сколько ночей?",
+     "translation": "For how many nights?",
+     "goal": "Say one, two or three.",
+     "replies": [
+      {
+       "text": "На одну ночь.",
+       "translation": "For one night.",
+       "keys": [
+        "одну",
+        "одна",
+        "1"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "На две ночи.",
+       "translation": "For two nights.",
+       "keys": [
+        "две",
+        "2"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "На три ночи.",
+       "translation": "For three nights.",
+       "keys": [
+        "три",
+        "3"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      }
+     ]
+    },
+    {
+     "text": "Ваш паспорт, пожалуйста.",
+     "translation": "Your passport, please.",
+     "goal": "Hand it over, or ask for a minute.",
+     "replies": [
+      {
+       "text": "Вот паспорт.",
+       "translation": "Here is the passport.",
+       "keys": [
+        "вот",
+        "паспорт",
+        "да"
+       ],
+       "answer": "Спасибо.",
+       "answerTranslation": "Thank you."
+      },
+      {
+       "text": "Одну минуту, пожалуйста.",
+       "translation": "One minute, please.",
+       "keys": [
+        "минуту",
+        "минутку"
+       ],
+       "answer": "Конечно.",
+       "answerTranslation": "Of course."
+      }
+     ]
+    },
+    {
+     "text": "Вот ключ. Вам что-нибудь нужно?",
+     "translation": "Here is the key. Do you need anything?",
+     "goal": "Ask for a taxi to the airport, ask where the train station is, or say no.",
+     "replies": [
+      {
+       "text": "Нет, спасибо.",
+       "translation": "No, thank you.",
+       "keys": [
+        "нет",
+        "ничего"
+       ],
+       "answer": "Спокойной ночи!",
+       "answerTranslation": "Good night!"
+      },
+      {
+       "text": "Мне нужно такси в аэропорт.",
+       "translation": "I need a taxi to the airport.",
+       "keys": [
+        "такси",
+        "аэропорт"
+       ],
+       "answer": "Хорошо. Завтра утром.",
+       "answerTranslation": "All right. Tomorrow morning."
+      },
+      {
+       "text": "Где вокзал?",
+       "translation": "Where is the train station?",
+       "keys": [
+        "вокзал"
+       ],
+       "answer": "Вокзал рядом.",
+       "answerTranslation": "The train station is nearby."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ru-help",
+   "title": "У врача",
+   "titleTranslation": "At the doctor's",
+   "partner": "Doctor",
+   "setting": "You feel ill and go to a doctor.",
+   "turns": [
+    {
+     "text": "Здравствуйте! Что случилось?",
+     "translation": "Hello! What happened?",
+     "goal": "Say that your head or stomach hurts, or that you feel bad.",
+     "replies": [
+      {
+       "text": "У меня болит голова.",
+       "translation": "My head hurts.",
+       "keys": [
+        "голова"
+       ],
+       "answer": "Понятно.",
+       "answerTranslation": "I see."
+      },
+      {
+       "text": "У меня болит живот.",
+       "translation": "My stomach hurts.",
+       "keys": [
+        "живот"
+       ],
+       "answer": "Понятно.",
+       "answerTranslation": "I see."
+      },
+      {
+       "text": "Мне плохо.",
+       "translation": "I feel bad.",
+       "keys": [
+        "плохо"
+       ],
+       "answer": "Понятно.",
+       "answerTranslation": "I see."
+      }
+     ]
+    },
+    {
+     "text": "Когда это началось?",
+     "translation": "When did it start?",
+     "goal": "Say today, yesterday or on Monday.",
+     "replies": [
+      {
+       "text": "Сегодня.",
+       "translation": "Today.",
+       "keys": [
+        "сегодня"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "Вчера.",
+       "translation": "Yesterday.",
+       "keys": [
+        "вчера"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "В понедельник.",
+       "translation": "On Monday.",
+       "keys": [
+        "понедельник"
+       ],
+       "answer": "Хорошо.",
+       "answerTranslation": "All right."
+      }
+     ]
+    },
+    {
+     "text": "У вас есть температура?",
+     "translation": "Do you have a fever?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Нет.",
+       "translation": "No.",
+       "keys": [
+        "нет"
+       ],
+       "answer": "Это хорошо.",
+       "answerTranslation": "That's good."
+      },
+      {
+       "text": "Да, есть.",
+       "translation": "Yes, I do.",
+       "keys": [
+        "да",
+        "есть",
+        "немного"
+       ],
+       "answer": "Понятно.",
+       "answerTranslation": "I see."
+      }
+     ]
+    },
+    {
+     "text": "Вам нужно спать и пить воду.",
+     "translation": "You need to sleep and drink water.",
+     "goal": "Ask where the pharmacy is, say you don't understand, or thank the doctor.",
+     "replies": [
+      {
+       "text": "Где аптека?",
+       "translation": "Where is the pharmacy?",
+       "keys": [
+        "аптека"
+       ],
+       "answer": "Аптека рядом, направо.",
+       "answerTranslation": "The pharmacy is nearby, to the right."
+      },
+      {
+       "text": "Извините, я не понимаю.",
+       "translation": "Sorry, I don't understand.",
+       "keys": [
+        "не понимаю",
+        "повторите"
+       ],
+       "answer": "Много спите и пейте воду.",
+       "answerTranslation": "Sleep a lot and drink water."
+      },
+      {
+       "text": "Спасибо, доктор.",
+       "translation": "Thank you, doctor.",
+       "keys": [
+        "спасибо",
+        "да",
+        "хорошо",
+        "понятно"
+       ],
+       "answer": "Выздоравливайте!",
+       "answerTranslation": "Get well soon!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ru-work",
+   "title": "В гостях",
+   "titleTranslation": "At a friend's house",
+   "partner": "Ivan, a guest",
+   "setting": "You meet someone at a friend's house.",
+   "turns": [
+    {
+     "text": "Ты работаешь или учишься?",
+     "translation": "Do you work or study?",
+     "goal": "Say what you do.",
+     "replies": [
+      {
+       "text": "Я сейчас не работаю.",
+       "translation": "I'm not working now.",
+       "keys": [
+        "не",
+        "нет"
+       ],
+       "answer": "Понятно.",
+       "answerTranslation": "I see."
+      },
+      {
+       "text": "Я работаю.",
+       "translation": "I work.",
+       "keys": [
+        "работаю"
+       ],
+       "answer": "Я тоже.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "Я учусь.",
+       "translation": "I study.",
+       "keys": [
+        "учусь"
+       ],
+       "answer": "Это хорошо.",
+       "answerTranslation": "That's good."
+      }
+     ]
+    },
+    {
+     "text": "Днём ты дома или в офисе?",
+     "translation": "During the day, are you at home or in an office?",
+     "goal": "Say where you spend the day.",
+     "replies": [
+      {
+       "text": "Дома.",
+       "translation": "At home.",
+       "keys": [
+        "дома"
+       ],
+       "answer": "Это хорошо.",
+       "answerTranslation": "That's good."
+      },
+      {
+       "text": "В офисе.",
+       "translation": "In an office.",
+       "keys": [
+        "офисе",
+        "офис"
+       ],
+       "answer": "Я тоже.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "В школе.",
+       "translation": "At a school.",
+       "keys": [
+        "школе",
+        "школа",
+        "университете"
+       ],
+       "answer": "Это интересно.",
+       "answerTranslation": "That's interesting."
+      }
+     ]
+    },
+    {
+     "text": "Ты много читаешь?",
+     "translation": "Do you read a lot?",
+     "goal": "Say yes, or say you mostly write or talk.",
+     "replies": [
+      {
+       "text": "Я много говорю.",
+       "translation": "I talk a lot.",
+       "keys": [
+        "говорю"
+       ],
+       "answer": "Я тоже.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "Я много пишу.",
+       "translation": "I write a lot.",
+       "keys": [
+        "пишу"
+       ],
+       "answer": "Понятно.",
+       "answerTranslation": "I see."
+      },
+      {
+       "text": "Да, много.",
+       "translation": "Yes, a lot.",
+       "keys": [
+        "да",
+        "много",
+        "читаю"
+       ],
+       "answer": "Я тоже.",
+       "answerTranslation": "Me too."
+      }
+     ]
+    },
+    {
+     "text": "Тебе это нравится?",
+     "translation": "Do you like it?",
+     "goal": "Say yes, or not much.",
+     "replies": [
+      {
+       "text": "Не очень.",
+       "translation": "Not much.",
+       "keys": [
+        "не",
+        "нет"
+       ],
+       "answer": "Понимаю.",
+       "answerTranslation": "I understand."
+      },
+      {
+       "text": "Да, нравится.",
+       "translation": "Yes, I like it.",
+       "keys": [
+        "да",
+        "нравится",
+        "очень"
+       ],
+       "answer": "Отлично!",
+       "answerTranslation": "Great!"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -337,6 +337,1435 @@
      ]
     }
    ]
+  },
+  {
+   "id": "fr-tickets",
+   "title": "Au cinéma",
+   "titleTranslation": "At the movies",
+   "partner": "Clerk",
+   "setting": "You are buying tickets for a movie with friends.",
+   "turns": [
+    {
+     "text": "Bonjour ! Vous voulez combien de billets ?",
+     "translation": "Hello! How many tickets would you like?",
+     "goal": "Ask for five, six or seven tickets.",
+     "replies": [
+      {
+       "text": "Cinq billets, s'il vous plaît.",
+       "translation": "Five tickets, please.",
+       "keys": [
+        "cinq",
+        "5"
+       ],
+       "answer": "Cinq billets, très bien.",
+       "answerTranslation": "Five tickets, very good."
+      },
+      {
+       "text": "Six billets, s'il vous plaît.",
+       "translation": "Six tickets, please.",
+       "keys": [
+        "six",
+        "6"
+       ],
+       "answer": "Six billets, très bien.",
+       "answerTranslation": "Six tickets, very good."
+      },
+      {
+       "text": "Sept billets, s'il vous plaît.",
+       "translation": "Seven tickets, please.",
+       "keys": [
+        "sept",
+        "7"
+       ],
+       "answer": "Sept billets, très bien.",
+       "answerTranslation": "Seven tickets, very good."
+      }
+     ]
+    },
+    {
+     "text": "Il y a un film à huit heures, à neuf heures et à dix heures.",
+     "translation": "There is a movie at eight, at nine and at ten.",
+     "goal": "Choose a time.",
+     "replies": [
+      {
+       "text": "À huit heures.",
+       "translation": "At eight.",
+       "keys": [
+        "huit",
+        "8",
+        "8h"
+       ],
+       "answer": "D'accord.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "À neuf heures.",
+       "translation": "At nine.",
+       "keys": [
+        "neuf",
+        "9",
+        "9h"
+       ],
+       "answer": "D'accord.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "À dix heures.",
+       "translation": "At ten.",
+       "keys": [
+        "dix",
+        "10",
+        "10h"
+       ],
+       "answer": "D'accord.",
+       "answerTranslation": "All right."
+      }
+     ]
+    },
+    {
+     "text": "Vous avez une question ?",
+     "translation": "Do you have a question?",
+     "goal": "Ask where the room is, or how much it is.",
+     "replies": [
+      {
+       "text": "Où est la salle ?",
+       "translation": "Where is the room?",
+       "keys": [
+        "où"
+       ],
+       "answer": "La salle est là.",
+       "answerTranslation": "The room is there."
+      },
+      {
+       "text": "C'est combien ?",
+       "translation": "How much is it?",
+       "keys": [
+        "combien"
+       ],
+       "answer": "Dix euros par personne.",
+       "answerTranslation": "Ten euros per person."
+      }
+     ]
+    },
+    {
+     "text": "Vous avez une autre question ?",
+     "translation": "Do you have another question?",
+     "goal": "Ask who the actor is or what the movie is called, or say no.",
+     "replies": [
+      {
+       "text": "Non, merci.",
+       "translation": "No, thank you.",
+       "keys": [
+        "non"
+       ],
+       "answer": "Bon film !",
+       "answerTranslation": "Enjoy the movie!"
+      },
+      {
+       "text": "Qui est l'acteur ?",
+       "translation": "Who is the actor?",
+       "keys": [
+        "qui"
+       ],
+       "answer": "C'est un nouvel acteur.",
+       "answerTranslation": "He is a new actor."
+      },
+      {
+       "text": "Comment s'appelle le film ?",
+       "translation": "What is the movie called?",
+       "keys": [
+        "comment",
+        "quel"
+       ],
+       "answer": "Il s'appelle « Paris la nuit ».",
+       "answerTranslation": "It's called “Paris at Night.”"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr-family",
+   "title": "La famille d'Hugo",
+   "titleTranslation": "Hugo's family",
+   "partner": "Hugo, a coworker",
+   "setting": "You are having lunch with a coworker.",
+   "turns": [
+    {
+     "text": "Tu as des frères et sœurs ?",
+     "translation": "Do you have brothers and sisters?",
+     "goal": "Say whether you have any.",
+     "replies": [
+      {
+       "text": "Non, je n'ai pas de frères et sœurs.",
+       "translation": "No, I don't have brothers or sisters.",
+       "keys": [
+        "non",
+        "pas"
+       ],
+       "answer": "Moi, j'ai une sœur.",
+       "answerTranslation": "I have a sister."
+      },
+      {
+       "text": "J'ai un frère.",
+       "translation": "I have a brother.",
+       "keys": [
+        "frère"
+       ],
+       "answer": "Moi, j'ai une sœur.",
+       "answerTranslation": "I have a sister."
+      },
+      {
+       "text": "J'ai une sœur.",
+       "translation": "I have a sister.",
+       "keys": [
+        "sœur"
+       ],
+       "answer": "Moi aussi.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "Oui, j'ai deux frères.",
+       "translation": "Yes, I have two brothers.",
+       "keys": [
+        "frères",
+        "sœurs",
+        "oui"
+       ],
+       "answer": "Moi, j'ai une sœur.",
+       "answerTranslation": "I have a sister."
+      }
+     ]
+    },
+    {
+     "text": "Ta famille habite où ?",
+     "translation": "Where does your family live?",
+     "goal": "Say whether they live far away or nearby.",
+     "replies": [
+      {
+       "text": "Elle habite loin.",
+       "translation": "They live far away.",
+       "keys": [
+        "loin",
+        "pays"
+       ],
+       "answer": "La mienne aussi.",
+       "answerTranslation": "Mine too."
+      },
+      {
+       "text": "Elle habite près d'ici.",
+       "translation": "They live near here.",
+       "keys": [
+        "près",
+        "ici",
+        "avec moi"
+       ],
+       "answer": "C'est bien.",
+       "answerTranslation": "That's good."
+      }
+     ]
+    },
+    {
+     "text": "Tu parles souvent avec qui ?",
+     "translation": "Who do you often talk to?",
+     "goal": "Name one person in your family.",
+     "replies": [
+      {
+       "text": "Avec ma mère.",
+       "translation": "With my mother.",
+       "keys": [
+        "mère",
+        "maman"
+       ],
+       "answer": "C'est bien.",
+       "answerTranslation": "That's nice."
+      },
+      {
+       "text": "Avec mon père.",
+       "translation": "With my father.",
+       "keys": [
+        "père",
+        "papa"
+       ],
+       "answer": "C'est bien.",
+       "answerTranslation": "That's nice."
+      },
+      {
+       "text": "Avec mon fils.",
+       "translation": "With my son.",
+       "keys": [
+        "fils"
+       ],
+       "answer": "C'est bien.",
+       "answerTranslation": "That's nice."
+      },
+      {
+       "text": "Avec ma fille.",
+       "translation": "With my daughter.",
+       "keys": [
+        "fille"
+       ],
+       "answer": "C'est bien.",
+       "answerTranslation": "That's nice."
+      }
+     ]
+    },
+    {
+     "text": "Tu veux voir une photo de mon fils ?",
+     "translation": "Do you want to see a photo of my son?",
+     "goal": "Say yes, or not now.",
+     "replies": [
+      {
+       "text": "Pas maintenant, merci.",
+       "translation": "Not now, thank you.",
+       "keys": [
+        "pas",
+        "non"
+       ],
+       "answer": "D'accord.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "Oui, bien sûr.",
+       "translation": "Yes, of course.",
+       "keys": [
+        "oui",
+        "bien sûr",
+        "je veux"
+       ],
+       "answer": "Regarde, il a cinq ans.",
+       "answerTranslation": "Look, he is five years old."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr-plans",
+   "title": "Une semaine avec Léa",
+   "titleTranslation": "A week with Léa",
+   "partner": "Léa, a friend",
+   "setting": "A friend wants to see you this week.",
+   "turns": [
+    {
+     "text": "Tu veux manger avec moi cette semaine ?",
+     "translation": "Do you want to eat with me this week?",
+     "goal": "Say yes, or ask which day.",
+     "replies": [
+      {
+       "text": "Quel jour ?",
+       "translation": "Which day?",
+       "keys": [
+        "quel jour",
+        "quand"
+       ],
+       "answer": "On va voir.",
+       "answerTranslation": "Let's see."
+      },
+      {
+       "text": "Oui, bien sûr.",
+       "translation": "Yes, of course.",
+       "keys": [
+        "oui",
+        "bien sûr",
+        "d'accord",
+        "je veux"
+       ],
+       "answer": "Super !",
+       "answerTranslation": "Great!"
+      }
+     ]
+    },
+    {
+     "text": "Tu es libre quel jour ?",
+     "translation": "Which day are you free?",
+     "goal": "Choose Monday, Wednesday or Friday.",
+     "replies": [
+      {
+       "text": "Lundi.",
+       "translation": "Monday.",
+       "keys": [
+        "lundi"
+       ],
+       "answer": "Lundi, parfait.",
+       "answerTranslation": "Monday, perfect."
+      },
+      {
+       "text": "Mercredi.",
+       "translation": "Wednesday.",
+       "keys": [
+        "mercredi"
+       ],
+       "answer": "Mercredi, parfait.",
+       "answerTranslation": "Wednesday, perfect."
+      },
+      {
+       "text": "Vendredi.",
+       "translation": "Friday.",
+       "keys": [
+        "vendredi"
+       ],
+       "answer": "Vendredi, parfait.",
+       "answerTranslation": "Friday, perfect."
+      }
+     ]
+    },
+    {
+     "text": "À midi ou le soir ?",
+     "translation": "At noon or in the evening?",
+     "goal": "Choose one.",
+     "replies": [
+      {
+       "text": "À midi.",
+       "translation": "At noon.",
+       "keys": [
+        "midi"
+       ],
+       "answer": "Très bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Le soir.",
+       "translation": "In the evening.",
+       "keys": [
+        "soir"
+       ],
+       "answer": "Très bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "Et le week-end, tu fais quoi ?",
+     "translation": "And what are you doing on the weekend?",
+     "goal": "Say you work on Saturday, or that you rest on Sunday.",
+     "replies": [
+      {
+       "text": "Samedi, je travaille.",
+       "translation": "On Saturday I work.",
+       "keys": [
+        "samedi"
+       ],
+       "answer": "Moi aussi.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "Dimanche, je me repose.",
+       "translation": "On Sunday I rest.",
+       "keys": [
+        "dimanche"
+       ],
+       "answer": "Moi aussi.",
+       "answerTranslation": "Me too."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr-around",
+   "title": "Dans la rue",
+   "titleTranslation": "On the street",
+   "partner": "Woman on the street",
+   "setting": "You are lost and someone offers to help.",
+   "turns": [
+    {
+     "text": "Bonjour. Je peux vous aider ?",
+     "translation": "Hello. Can I help you?",
+     "goal": "Ask where the train station or the hotel is.",
+     "replies": [
+      {
+       "text": "Où est la gare ?",
+       "translation": "Where is the train station?",
+       "keys": [
+        "gare"
+       ],
+       "answer": "La gare est près d'ici.",
+       "answerTranslation": "The station is near here."
+      },
+      {
+       "text": "Où est l'hôtel ?",
+       "translation": "Where is the hotel?",
+       "keys": [
+        "hôtel"
+       ],
+       "answer": "L'hôtel est près d'ici.",
+       "answerTranslation": "The hotel is near here."
+      }
+     ]
+    },
+    {
+     "text": "Après le magasin, tournez à droite.",
+     "translation": "After the store, turn right.",
+     "goal": "Check the direction, or say you don't understand.",
+     "replies": [
+      {
+       "text": "À droite ?",
+       "translation": "To the right?",
+       "keys": [
+        "droite"
+       ],
+       "answer": "Oui, à droite.",
+       "answerTranslation": "Yes, to the right."
+      },
+      {
+       "text": "À gauche ?",
+       "translation": "To the left?",
+       "keys": [
+        "gauche"
+       ],
+       "answer": "Non, à droite.",
+       "answerTranslation": "No, to the right."
+      },
+      {
+       "text": "Pardon, je ne comprends pas.",
+       "translation": "Sorry, I don't understand.",
+       "keys": [
+        "comprends pas",
+        "répéter",
+        "pardon"
+       ],
+       "answer": "Le magasin, et après, à droite.",
+       "answerTranslation": "The store, and then to the right."
+      }
+     ]
+    },
+    {
+     "text": "Ensuite, c'est tout droit.",
+     "translation": "Then it's straight ahead.",
+     "goal": "Ask if it is far, or how many minutes it takes.",
+     "replies": [
+      {
+       "text": "C'est loin ?",
+       "translation": "Is it far?",
+       "keys": [
+        "loin"
+       ],
+       "answer": "Non, cinq minutes à pied.",
+       "answerTranslation": "No, five minutes on foot."
+      },
+      {
+       "text": "Combien de minutes ?",
+       "translation": "How many minutes?",
+       "keys": [
+        "combien",
+        "minutes"
+       ],
+       "answer": "Cinq minutes à pied.",
+       "answerTranslation": "Five minutes on foot."
+      }
+     ]
+    },
+    {
+     "text": "Vous connaissez la ville ?",
+     "translation": "Do you know the city?",
+     "goal": "Say no, or a little.",
+     "replies": [
+      {
+       "text": "Non, c'est la première fois.",
+       "translation": "No, it's the first time.",
+       "keys": [
+        "non",
+        "première"
+       ],
+       "answer": "C'est une belle ville.",
+       "answerTranslation": "It's a beautiful city."
+      },
+      {
+       "text": "Oui, un peu.",
+       "translation": "Yes, a little.",
+       "keys": [
+        "oui",
+        "peu"
+       ],
+       "answer": "Très bien. Au revoir !",
+       "answerTranslation": "Very good. Goodbye!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr-shop",
+   "title": "Au magasin",
+   "titleTranslation": "At the store",
+   "partner": "Clerk",
+   "setting": "You walk into a store.",
+   "turns": [
+    {
+     "text": "Bonjour. Vous cherchez quelque chose ?",
+     "translation": "Hello. Are you looking for something?",
+     "goal": "Choose a shirt, shoes or a bag.",
+     "replies": [
+      {
+       "text": "Je cherche une chemise.",
+       "translation": "I'm looking for a shirt.",
+       "keys": [
+        "chemise"
+       ],
+       "answer": "J'ai cette chemise bleue.",
+       "answerTranslation": "I have this blue shirt."
+      },
+      {
+       "text": "Je cherche des chaussures.",
+       "translation": "I'm looking for shoes.",
+       "keys": [
+        "chaussures",
+        "chaussure"
+       ],
+       "answer": "J'ai ces chaussures noires.",
+       "answerTranslation": "I have these black shoes."
+      },
+      {
+       "text": "Je voudrais acheter un sac.",
+       "translation": "I'd like to buy a bag.",
+       "keys": [
+        "sac"
+       ],
+       "answer": "J'ai ce sac rouge.",
+       "answerTranslation": "I have this red bag."
+      }
+     ]
+    },
+    {
+     "text": "Qu'est-ce que vous en pensez ?",
+     "translation": "What do you think?",
+     "goal": "Ask the price, or say it is nice.",
+     "replies": [
+      {
+       "text": "C'est combien ?",
+       "translation": "How much is it?",
+       "keys": [
+        "combien",
+        "prix"
+       ],
+       "answer": "C'est vingt euros.",
+       "answerTranslation": "It's twenty euros."
+      },
+      {
+       "text": "C'est très joli.",
+       "translation": "It's very pretty.",
+       "keys": [
+        "joli",
+        "jolie",
+        "jolies",
+        "beau",
+        "belle",
+        "belles",
+        "j'aime",
+        "oui",
+        "bien"
+       ],
+       "answer": "Merci ! C'est vingt euros.",
+       "answerTranslation": "Thank you! It's twenty euros."
+      }
+     ]
+    },
+    {
+     "text": "Ça vous va ?",
+     "translation": "Does that work for you?",
+     "goal": "Say it is too expensive, or that it is fine.",
+     "replies": [
+      {
+       "text": "C'est trop cher.",
+       "translation": "It's too expensive.",
+       "keys": [
+        "cher",
+        "chère",
+        "non",
+        "trop"
+       ],
+       "answer": "Alors, quinze euros.",
+       "answerTranslation": "Then fifteen euros."
+      },
+      {
+       "text": "Oui, ça va.",
+       "translation": "Yes, that's fine.",
+       "keys": [
+        "oui",
+        "ça va",
+        "d'accord",
+        "bien"
+       ],
+       "answer": "Très bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "Vous payez comment ?",
+     "translation": "How are you paying?",
+     "goal": "Pay by card or in cash.",
+     "replies": [
+      {
+       "text": "Par carte.",
+       "translation": "By card.",
+       "keys": [
+        "carte"
+       ],
+       "answer": "Merci, au revoir !",
+       "answerTranslation": "Thank you, goodbye!"
+      },
+      {
+       "text": "En espèces.",
+       "translation": "In cash.",
+       "keys": [
+        "espèces",
+        "liquide"
+       ],
+       "answer": "Merci, au revoir !",
+       "answerTranslation": "Thank you, goodbye!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr-home",
+   "title": "La nouvelle maison",
+   "titleTranslation": "The new house",
+   "partner": "Léa, your neighbor",
+   "setting": "Your neighbor asks about your new home.",
+   "turns": [
+    {
+     "text": "Elle est comment, votre maison ?",
+     "translation": "What is your house like?",
+     "goal": "Say whether it is big or small.",
+     "replies": [
+      {
+       "text": "Elle est grande.",
+       "translation": "It's big.",
+       "keys": [
+        "grande",
+        "grand"
+       ],
+       "answer": "C'est bien.",
+       "answerTranslation": "That's good."
+      },
+      {
+       "text": "Elle est petite.",
+       "translation": "It's small.",
+       "keys": [
+        "petite",
+        "petit"
+       ],
+       "answer": "J'aime les petites maisons.",
+       "answerTranslation": "I like small houses."
+      }
+     ]
+    },
+    {
+     "text": "Il y a combien de chambres ?",
+     "translation": "How many bedrooms are there?",
+     "goal": "Say one, two or three.",
+     "replies": [
+      {
+       "text": "Il y a une chambre.",
+       "translation": "There is one bedroom.",
+       "keys": [
+        "une",
+        "1"
+       ],
+       "answer": "Très bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Il y a deux chambres.",
+       "translation": "There are two bedrooms.",
+       "keys": [
+        "deux",
+        "2"
+       ],
+       "answer": "Très bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Il y a trois chambres.",
+       "translation": "There are three bedrooms.",
+       "keys": [
+        "trois",
+        "3"
+       ],
+       "answer": "Très bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "Quelle pièce aimez-vous le plus ?",
+     "translation": "Which room do you like most?",
+     "goal": "Choose the kitchen, the bathroom or the bedroom.",
+     "replies": [
+      {
+       "text": "J'aime la cuisine.",
+       "translation": "I like the kitchen.",
+       "keys": [
+        "cuisine"
+       ],
+       "answer": "Moi, j'aime cuisiner.",
+       "answerTranslation": "I like cooking."
+      },
+      {
+       "text": "J'aime la salle de bains.",
+       "translation": "I like the bathroom.",
+       "keys": [
+        "salle de bains",
+        "salle de bain"
+       ],
+       "answer": "C'est bien.",
+       "answerTranslation": "That's good."
+      },
+      {
+       "text": "J'aime ma chambre.",
+       "translation": "I like my bedroom.",
+       "keys": [
+        "chambre"
+       ],
+       "answer": "Bien dormir, c'est important.",
+       "answerTranslation": "Sleeping well is important."
+      }
+     ]
+    },
+    {
+     "text": "Vous cherchez quelque chose pour la maison ?",
+     "translation": "Are you looking for something for the house?",
+     "goal": "Say you need a bed or a table, or say no.",
+     "replies": [
+      {
+       "text": "Non, rien.",
+       "translation": "No, nothing.",
+       "keys": [
+        "non",
+        "rien"
+       ],
+       "answer": "Très bien. Bonne journée !",
+       "answerTranslation": "Very good. Have a nice day!"
+      },
+      {
+       "text": "Oui, un lit.",
+       "translation": "Yes, a bed.",
+       "keys": [
+        "lit"
+       ],
+       "answer": "Il y a un magasin près d'ici.",
+       "answerTranslation": "There is a store near here."
+      },
+      {
+       "text": "Oui, une table.",
+       "translation": "Yes, a table.",
+       "keys": [
+        "table"
+       ],
+       "answer": "Il y a un magasin près d'ici.",
+       "answerTranslation": "There is a store near here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr-trip",
+   "title": "À l'hôtel",
+   "titleTranslation": "At the hotel",
+   "partner": "Receptionist",
+   "setting": "You arrive at a hotel in the evening.",
+   "turns": [
+    {
+     "text": "Bonsoir. Vous avez une réservation ?",
+     "translation": "Good evening. Do you have a reservation?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Non, je n'ai pas de réservation.",
+       "translation": "No, I don't have a reservation.",
+       "keys": [
+        "non",
+        "pas"
+       ],
+       "answer": "Ce n'est pas grave. Il y a une chambre.",
+       "answerTranslation": "That's all right. There is a room."
+      },
+      {
+       "text": "Oui, j'ai une réservation.",
+       "translation": "Yes, I have a reservation.",
+       "keys": [
+        "oui",
+        "j'ai",
+        "réservé"
+       ],
+       "answer": "Parfait.",
+       "answerTranslation": "Perfect."
+      }
+     ]
+    },
+    {
+     "text": "Pour combien de nuits ?",
+     "translation": "For how many nights?",
+     "goal": "Say one, two or three.",
+     "replies": [
+      {
+       "text": "Une nuit.",
+       "translation": "One night.",
+       "keys": [
+        "une",
+        "1"
+       ],
+       "answer": "Très bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Deux nuits.",
+       "translation": "Two nights.",
+       "keys": [
+        "deux",
+        "2"
+       ],
+       "answer": "Très bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Trois nuits.",
+       "translation": "Three nights.",
+       "keys": [
+        "trois",
+        "3"
+       ],
+       "answer": "Très bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "Votre passeport, s'il vous plaît.",
+     "translation": "Your passport, please.",
+     "goal": "Hand it over, or ask for a moment.",
+     "replies": [
+      {
+       "text": "Voilà mon passeport.",
+       "translation": "Here is my passport.",
+       "keys": [
+        "voilà",
+        "voici",
+        "oui",
+        "passeport"
+       ],
+       "answer": "Merci.",
+       "answerTranslation": "Thank you."
+      },
+      {
+       "text": "Un moment, s'il vous plaît.",
+       "translation": "One moment, please.",
+       "keys": [
+        "moment",
+        "instant"
+       ],
+       "answer": "Bien sûr.",
+       "answerTranslation": "Of course."
+      }
+     ]
+    },
+    {
+     "text": "Voici la clé. Vous avez besoin d'autre chose ?",
+     "translation": "Here is the key. Do you need anything else?",
+     "goal": "Ask for a taxi to the airport or help with your suitcase, or say no.",
+     "replies": [
+      {
+       "text": "Non, merci.",
+       "translation": "No, thank you.",
+       "keys": [
+        "non"
+       ],
+       "answer": "Bonne nuit !",
+       "answerTranslation": "Good night!"
+      },
+      {
+       "text": "Un taxi pour l'aéroport, s'il vous plaît.",
+       "translation": "A taxi to the airport, please.",
+       "keys": [
+        "taxi",
+        "aéroport"
+       ],
+       "answer": "Bien sûr. Demain matin.",
+       "answerTranslation": "Of course. Tomorrow morning."
+      },
+      {
+       "text": "Ma valise est lourde.",
+       "translation": "My suitcase is heavy.",
+       "keys": [
+        "valise"
+       ],
+       "answer": "Je vais vous aider.",
+       "answerTranslation": "I'll help you."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr-help",
+   "title": "Chez le médecin",
+   "titleTranslation": "At the doctor's",
+   "partner": "Doctor",
+   "setting": "You feel ill and go to a doctor.",
+   "turns": [
+    {
+     "text": "Bonjour. Qu'est-ce qui ne va pas ?",
+     "translation": "Hello. What's wrong?",
+     "goal": "Say that your head or stomach hurts, or that you are ill.",
+     "replies": [
+      {
+       "text": "J'ai mal à la tête.",
+       "translation": "My head hurts.",
+       "keys": [
+        "tête"
+       ],
+       "answer": "Je comprends.",
+       "answerTranslation": "I understand."
+      },
+      {
+       "text": "J'ai mal au ventre.",
+       "translation": "My stomach hurts.",
+       "keys": [
+        "ventre"
+       ],
+       "answer": "Je comprends.",
+       "answerTranslation": "I understand."
+      },
+      {
+       "text": "Je suis malade.",
+       "translation": "I'm ill.",
+       "keys": [
+        "malade",
+        "mal"
+       ],
+       "answer": "Je suis désolé.",
+       "answerTranslation": "I'm sorry."
+      }
+     ]
+    },
+    {
+     "text": "Depuis quand ?",
+     "translation": "Since when?",
+     "goal": "Say since this morning, yesterday or Monday.",
+     "replies": [
+      {
+       "text": "Depuis ce matin.",
+       "translation": "Since this morning.",
+       "keys": [
+        "matin",
+        "aujourd'hui"
+       ],
+       "answer": "D'accord.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "Depuis hier.",
+       "translation": "Since yesterday.",
+       "keys": [
+        "hier"
+       ],
+       "answer": "D'accord.",
+       "answerTranslation": "All right."
+      },
+      {
+       "text": "Depuis lundi.",
+       "translation": "Since Monday.",
+       "keys": [
+        "lundi"
+       ],
+       "answer": "D'accord.",
+       "answerTranslation": "All right."
+      }
+     ]
+    },
+    {
+     "text": "Vous avez de la fièvre ?",
+     "translation": "Do you have a fever?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "Non, je n'ai pas de fièvre.",
+       "translation": "No, I don't have a fever.",
+       "keys": [
+        "non",
+        "pas"
+       ],
+       "answer": "C'est bien.",
+       "answerTranslation": "That's good."
+      },
+      {
+       "text": "Oui, un peu.",
+       "translation": "Yes, a little.",
+       "keys": [
+        "oui",
+        "peu"
+       ],
+       "answer": "Je comprends.",
+       "answerTranslation": "I understand."
+      }
+     ]
+    },
+    {
+     "text": "Il faut dormir et boire beaucoup d'eau.",
+     "translation": "You need to sleep and drink a lot of water.",
+     "goal": "Ask where the pharmacy is, say you don't understand, or thank the doctor.",
+     "replies": [
+      {
+       "text": "Où est la pharmacie ?",
+       "translation": "Where is the pharmacy?",
+       "keys": [
+        "pharmacie"
+       ],
+       "answer": "À gauche, dans cette rue.",
+       "answerTranslation": "On the left, on this street."
+      },
+      {
+       "text": "Pardon, je ne comprends pas.",
+       "translation": "Sorry, I don't understand.",
+       "keys": [
+        "comprends pas",
+        "répéter"
+       ],
+       "answer": "Dormez beaucoup et buvez de l'eau.",
+       "answerTranslation": "Sleep a lot and drink water."
+      },
+      {
+       "text": "Merci beaucoup.",
+       "translation": "Thank you very much.",
+       "keys": [
+        "merci",
+        "oui",
+        "d'accord",
+        "comprends"
+       ],
+       "answer": "Bon rétablissement !",
+       "answerTranslation": "Get well soon!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr-work",
+   "title": "À une fête",
+   "titleTranslation": "At a party",
+   "partner": "Hugo, a guest",
+   "setting": "You meet someone at a party.",
+   "turns": [
+    {
+     "text": "Tu travailles ou tu fais des études ?",
+     "translation": "Do you work or study?",
+     "goal": "Say what you do.",
+     "replies": [
+      {
+       "text": "Je ne travaille pas.",
+       "translation": "I don't work.",
+       "keys": [
+        "pas",
+        "non"
+       ],
+       "answer": "Je comprends.",
+       "answerTranslation": "I understand."
+      },
+      {
+       "text": "Je travaille.",
+       "translation": "I work.",
+       "keys": [
+        "travaille"
+       ],
+       "answer": "Moi aussi.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "Je fais des études.",
+       "translation": "I'm studying.",
+       "keys": [
+        "études",
+        "étudie",
+        "étudiant",
+        "étudiante"
+       ],
+       "answer": "C'est bien.",
+       "answerTranslation": "That's good."
+      }
+     ]
+    },
+    {
+     "text": "Tu es souvent à la maison ou au bureau ?",
+     "translation": "Are you usually at home or at the office?",
+     "goal": "Say where you spend the day.",
+     "replies": [
+      {
+       "text": "À la maison.",
+       "translation": "At home.",
+       "keys": [
+        "maison",
+        "chez moi"
+       ],
+       "answer": "C'est bien.",
+       "answerTranslation": "That's good."
+      },
+      {
+       "text": "Au bureau.",
+       "translation": "At the office.",
+       "keys": [
+        "bureau"
+       ],
+       "answer": "Moi aussi.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "À l'école.",
+       "translation": "At school.",
+       "keys": [
+        "école",
+        "université",
+        "fac"
+       ],
+       "answer": "C'est intéressant.",
+       "answerTranslation": "That's interesting."
+      }
+     ]
+    },
+    {
+     "text": "Tu es souvent devant un ordinateur ?",
+     "translation": "Are you often in front of a computer?",
+     "goal": "Say yes, or say you talk with coworkers or have meetings.",
+     "replies": [
+      {
+       "text": "Non, je parle avec mes collègues.",
+       "translation": "No, I talk with my coworkers.",
+       "keys": [
+        "non",
+        "pas",
+        "collègues"
+       ],
+       "answer": "C'est bien aussi.",
+       "answerTranslation": "That's good too."
+      },
+      {
+       "text": "J'ai beaucoup de réunions.",
+       "translation": "I have a lot of meetings.",
+       "keys": [
+        "réunions",
+        "réunion"
+       ],
+       "answer": "Oh là là !",
+       "answerTranslation": "Oh dear!"
+      },
+      {
+       "text": "Oui, toujours.",
+       "translation": "Yes, always.",
+       "keys": [
+        "oui",
+        "toujours",
+        "souvent"
+       ],
+       "answer": "Moi aussi.",
+       "answerTranslation": "Me too."
+      }
+     ]
+    },
+    {
+     "text": "Tu aimes ça ?",
+     "translation": "Do you like it?",
+     "goal": "Say yes, or not much.",
+     "replies": [
+      {
+       "text": "Pas beaucoup.",
+       "translation": "Not much.",
+       "keys": [
+        "pas",
+        "non"
+       ],
+       "answer": "Je comprends.",
+       "answerTranslation": "I understand."
+      },
+      {
+       "text": "Oui, j'aime ça.",
+       "translation": "Yes, I like it.",
+       "keys": [
+        "oui",
+        "j'aime",
+        "beaucoup"
+       ],
+       "answer": "Tant mieux !",
+       "answerTranslation": "Good to hear!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr-feel",
+   "title": "Comment ça va ?",
+   "titleTranslation": "How are you doing?",
+   "partner": "Léa, a friend",
+   "setting": "A friend wants to know how you are doing.",
+   "turns": [
+    {
+     "text": "Salut ! Comment tu te sens aujourd'hui ?",
+     "translation": "Hi! How are you feeling today?",
+     "goal": "Say you are tired, sad, angry or doing well.",
+     "replies": [
+      {
+       "text": "Je suis fatigué.",
+       "translation": "I'm tired. (said by a man)",
+       "keys": [
+        "fatigué"
+       ],
+       "answer": "Tu travailles beaucoup.",
+       "answerTranslation": "You work a lot."
+      },
+      {
+       "text": "Je suis fatiguée.",
+       "translation": "I'm tired. (said by a woman)",
+       "keys": [
+        "fatiguée"
+       ],
+       "answer": "Tu travailles beaucoup.",
+       "answerTranslation": "You work a lot."
+      },
+      {
+       "text": "Je suis triste.",
+       "translation": "I'm sad.",
+       "keys": [
+        "triste",
+        "mal",
+        "pas bien"
+       ],
+       "answer": "Je suis désolée.",
+       "answerTranslation": "I'm sorry."
+      },
+      {
+       "text": "Je suis en colère.",
+       "translation": "I'm angry.",
+       "keys": [
+        "en colère",
+        "colère"
+       ],
+       "answer": "Je comprends.",
+       "answerTranslation": "I understand."
+      },
+      {
+       "text": "Ça va bien.",
+       "translation": "I'm doing well.",
+       "keys": [
+        "bien",
+        "ça va",
+        "heureux",
+        "heureuse",
+        "content",
+        "contente"
+       ],
+       "answer": "Tant mieux !",
+       "answerTranslation": "Good to hear!"
+      }
+     ]
+    },
+    {
+     "text": "Pourquoi ?",
+     "translation": "Why?",
+     "goal": "Say you work too much, that it is a beautiful day, or that you don't know.",
+     "replies": [
+      {
+       "text": "Je ne sais pas.",
+       "translation": "I don't know.",
+       "keys": [
+        "sais pas"
+       ],
+       "answer": "Ce n'est pas grave.",
+       "answerTranslation": "It doesn't matter."
+      },
+      {
+       "text": "Je travaille trop.",
+       "translation": "I work too much.",
+       "keys": [
+        "travaille",
+        "trop",
+        "travail"
+       ],
+       "answer": "C'est vrai.",
+       "answerTranslation": "That's true."
+      },
+      {
+       "text": "C'est une belle journée.",
+       "translation": "It's a beautiful day.",
+       "keys": [
+        "belle",
+        "beau",
+        "bonne"
+       ],
+       "answer": "C'est vrai.",
+       "answerTranslation": "That's true."
+      }
+     ]
+    },
+    {
+     "text": "Tu aimes faire quoi après le travail ?",
+     "translation": "What do you like to do after work?",
+     "goal": "Say you like sleeping, walking or reading.",
+     "replies": [
+      {
+       "text": "J'aime dormir.",
+       "translation": "I like sleeping.",
+       "keys": [
+        "dormir"
+       ],
+       "answer": "Moi aussi.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "J'aime marcher.",
+       "translation": "I like walking.",
+       "keys": [
+        "marcher"
+       ],
+       "answer": "Moi aussi.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "J'aime lire.",
+       "translation": "I like reading.",
+       "keys": [
+        "lire"
+       ],
+       "answer": "Moi aussi.",
+       "answerTranslation": "Me too."
+      }
+     ]
+    },
+    {
+     "text": "Tu veux boire un café avec moi ?",
+     "translation": "Do you want to have a coffee with me?",
+     "goal": "Say yes, or not today.",
+     "replies": [
+      {
+       "text": "Pas aujourd'hui, merci.",
+       "translation": "Not today, thank you.",
+       "keys": [
+        "pas",
+        "non"
+       ],
+       "answer": "D'accord. Un autre jour.",
+       "answerTranslation": "All right. Another day."
+      },
+      {
+       "text": "Oui, bien sûr.",
+       "translation": "Yes, of course.",
+       "keys": [
+        "oui",
+        "bien sûr",
+        "d'accord",
+        "je veux",
+        "avec plaisir"
+       ],
+       "answer": "On y va !",
+       "answerTranslation": "Let's go!"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

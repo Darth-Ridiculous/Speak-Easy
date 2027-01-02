@@ -127,7 +127,7 @@ function checkPack(entry) {
     if (!isText(talks.again?.text) || !isText(talks.again?.translation)) fail(entry.id, 'conversations need an again line');
     for (const talk of talks.conversations) {
       for (const key of ['id', 'title', 'titleTranslation', 'partner', 'setting']) if (!isText(talk[key])) fail(talk.id, `${key} is missing`);
-      if (!Number.isInteger(talk.after) || talk.after < 0 || talk.after > cards.length) fail(talk.id, 'after must be a number of words in this pack');
+      if (talk.after !== undefined && (!Number.isInteger(talk.after) || talk.after < 0 || talk.after > cards.length)) fail(talk.id, 'after must be a number of words in this pack');
       for (const turn of talk.turns) {
         for (const key of ['text', 'translation', 'goal']) if (!isText(turn[key])) fail(talk.id, `a turn has no ${key}`);
         if (!turn.replies?.length) fail(talk.id, `no replies to "${turn.text}"`);
@@ -156,6 +156,10 @@ function checkPack(entry) {
     if (!isText(a.id) || !isText(a.text)) fail(entry.id, 'an ability has no id or text');
     if (!a.cards?.length) fail(a.id, 'an ability needs cards');
     for (const id of a.cards || []) if (!ids.has(id)) fail(`${entry.id} ability ${a.id}`, `unknown card ${id}`);
+  }
+  for (const a of abilities) if (!talks?.conversations.some((t) => t.id === a.talk)) fail(`${entry.id} ability ${a.id}`, 'its talk does not exist');
+  for (const t of talks?.conversations || []) {
+    if (t.after === undefined && !abilities.some((a) => a.talk === t.id)) fail(t.id, 'needs after, or an ability that opens it');
   }
   unique(abilities, (a) => a.id, `${entry.id} ability ids`);
   console.log(`${entry.id}: ${expressions.length} expressions, ${talks?.conversations.length || 0} conversations, ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);

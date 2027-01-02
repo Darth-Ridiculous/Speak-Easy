@@ -9,11 +9,12 @@
     "ru-0008",
     "ru-0007",
     "ru-0009"
-   ]
+   ],
+   "talk": "ru-t0"
   },
   {
    "id": "people-words",
-   "text": "talk about yourself and others",
+   "text": "introduce yourself",
    "cards": [
     "ru-0011",
     "ru-0013",
@@ -21,11 +22,12 @@
     "ru-0015",
     "ru-0016",
     "ru-0017"
-   ]
+   ],
+   "talk": "ru-t0"
   },
   {
    "id": "ask",
-   "text": "ask who, what, where and when",
+   "text": "ask simple questions",
    "cards": [
     "ru-0020",
     "ru-0021",
@@ -34,11 +36,12 @@
     "ru-0024",
     "ru-0025",
     "ru-0026"
-   ]
+   ],
+   "talk": "ru-tickets"
   },
   {
    "id": "count",
-   "text": "count to ten",
+   "text": "say how many you want",
    "cards": [
     "ru-0032",
     "ru-0033",
@@ -50,7 +53,8 @@
     "ru-0039",
     "ru-0040",
     "ru-0041"
-   ]
+   ],
+   "talk": "ru-tickets"
   },
   {
    "id": "food",
@@ -65,7 +69,8 @@
     "ru-0081",
     "ru-0146",
     "ru-0147"
-   ]
+   ],
+   "talk": "ru-t1"
   },
   {
    "id": "family",
@@ -79,11 +84,12 @@
     "ru-0070",
     "ru-0073",
     "ru-0074"
-   ]
+   ],
+   "talk": "ru-family"
   },
   {
    "id": "days",
-   "text": "name the days of the week",
+   "text": "make plans for the week",
    "topic": "time",
    "cards": [
     "ru-0182",
@@ -93,7 +99,8 @@
     "ru-0186",
     "ru-0187",
     "ru-0188"
-   ]
+   ],
+   "talk": "ru-plans"
   },
   {
    "id": "around",
@@ -108,7 +115,8 @@
     "ru-0127",
     "ru-0199",
     "ru-0200"
-   ]
+   ],
+   "talk": "ru-around"
   },
   {
    "id": "shop",
@@ -121,7 +129,8 @@
     "ru-0168",
     "ru-0119",
     "ru-0197"
-   ]
+   ],
+   "talk": "ru-shop"
   },
   {
    "id": "home",
@@ -134,11 +143,12 @@
     "ru-0151",
     "ru-0152",
     "ru-0155"
-   ]
+   ],
+   "talk": "ru-home"
   },
   {
    "id": "trip",
-   "text": "handle a trip",
+   "text": "check in to a hotel",
    "topic": "travel",
    "cards": [
     "ru-0166",
@@ -147,11 +157,12 @@
     "ru-0164",
     "ru-0165",
     "ru-0161"
-   ]
+   ],
+   "talk": "ru-trip"
   },
   {
    "id": "help",
-   "text": "get help when you are ill",
+   "text": "tell a doctor what is wrong",
    "topic": "health",
    "cards": [
     "ru-0048",
@@ -159,7 +170,8 @@
     "ru-0169",
     "ru-0167",
     "ru-0115"
-   ]
+   ],
+   "talk": "ru-help"
   },
   {
    "id": "work",
@@ -171,7 +183,8 @@
     "ru-0012",
     "ru-0102",
     "ru-0103"
-   ]
+   ],
+   "talk": "ru-work"
   }
  ]
 }

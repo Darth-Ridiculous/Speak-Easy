@@ -368,6 +368,1404 @@
      ]
     }
    ]
+  },
+  {
+   "id": "es-tickets",
+   "title": "En la taquilla",
+   "titleTranslation": "At the ticket window",
+   "partner": "Clerk",
+   "setting": "You are buying tickets for a movie with friends.",
+   "turns": [
+    {
+     "text": "Buenos días. ¿Cuántos boletos quiere?",
+     "translation": "Good morning. How many tickets would you like?",
+     "goal": "Ask for five, six or seven tickets.",
+     "replies": [
+      {
+       "text": "Quiero cinco, por favor.",
+       "translation": "I'd like five, please.",
+       "keys": [
+        "cinco",
+        "5"
+       ],
+       "answer": "Cinco. Muy bien.",
+       "answerTranslation": "Five. Very good."
+      },
+      {
+       "text": "Quiero seis, por favor.",
+       "translation": "I'd like six, please.",
+       "keys": [
+        "seis",
+        "6"
+       ],
+       "answer": "Seis. Muy bien.",
+       "answerTranslation": "Six. Very good."
+      },
+      {
+       "text": "Quiero siete, por favor.",
+       "translation": "I'd like seven, please.",
+       "keys": [
+        "siete",
+        "7"
+       ],
+       "answer": "Siete. Muy bien.",
+       "answerTranslation": "Seven. Very good."
+      }
+     ]
+    },
+    {
+     "text": "Hay una película a las ocho, a las nueve y a las diez.",
+     "translation": "There is a movie at eight, at nine and at ten.",
+     "goal": "Choose a time.",
+     "replies": [
+      {
+       "text": "A las ocho.",
+       "translation": "At eight.",
+       "keys": [
+        "ocho",
+        "8",
+        "8:00"
+       ],
+       "answer": "Perfecto.",
+       "answerTranslation": "Perfect."
+      },
+      {
+       "text": "A las nueve.",
+       "translation": "At nine.",
+       "keys": [
+        "nueve",
+        "9",
+        "9:00"
+       ],
+       "answer": "Perfecto.",
+       "answerTranslation": "Perfect."
+      },
+      {
+       "text": "A las diez.",
+       "translation": "At ten.",
+       "keys": [
+        "diez",
+        "10",
+        "10:00"
+       ],
+       "answer": "Perfecto.",
+       "answerTranslation": "Perfect."
+      }
+     ]
+    },
+    {
+     "text": "¿Tiene una pregunta?",
+     "translation": "Do you have a question?",
+     "goal": "Ask where it is, or how much it is.",
+     "replies": [
+      {
+       "text": "¿Dónde es?",
+       "translation": "Where is it?",
+       "keys": [
+        "dónde"
+       ],
+       "answer": "Aquí, en la sala cuatro.",
+       "answerTranslation": "Here, in room four."
+      },
+      {
+       "text": "¿Cuánto es?",
+       "translation": "How much is it?",
+       "keys": [
+        "cuánto"
+       ],
+       "answer": "Diez dólares por persona.",
+       "answerTranslation": "Ten dollars per person."
+      }
+     ]
+    },
+    {
+     "text": "¿Tiene otra pregunta?",
+     "translation": "Do you have another question?",
+     "goal": "Ask who the actor is or what movie it is, or say no.",
+     "replies": [
+      {
+       "text": "No, gracias.",
+       "translation": "No, thank you.",
+       "keys": [
+        "no"
+       ],
+       "answer": "Muy bien. ¡Adiós!",
+       "answerTranslation": "Very good. Goodbye!"
+      },
+      {
+       "text": "¿Quién es el actor?",
+       "translation": "Who is the actor?",
+       "keys": [
+        "quién"
+       ],
+       "answer": "Es un actor nuevo.",
+       "answerTranslation": "He is a new actor."
+      },
+      {
+       "text": "¿Qué película es?",
+       "translation": "What movie is it?",
+       "keys": [
+        "qué",
+        "cuál"
+       ],
+       "answer": "Es una película de México.",
+       "answerTranslation": "It's a movie from Mexico."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es-family",
+   "title": "La familia de Luis",
+   "titleTranslation": "Luis's family",
+   "partner": "Luis, a coworker",
+   "setting": "You are having lunch with a coworker.",
+   "turns": [
+    {
+     "text": "¿Tienes hermanos?",
+     "translation": "Do you have brothers or sisters?",
+     "goal": "Say whether you have any.",
+     "replies": [
+      {
+       "text": "No, no tengo hermanos.",
+       "translation": "No, I don't have any.",
+       "keys": [
+        "no"
+       ],
+       "answer": "Yo tengo una hermana.",
+       "answerTranslation": "I have a sister."
+      },
+      {
+       "text": "Tengo un hermano.",
+       "translation": "I have a brother.",
+       "keys": [
+        "hermano"
+       ],
+       "answer": "Yo tengo una hermana.",
+       "answerTranslation": "I have a sister."
+      },
+      {
+       "text": "Tengo una hermana.",
+       "translation": "I have a sister.",
+       "keys": [
+        "hermana"
+       ],
+       "answer": "Yo también.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "Sí, tengo dos hermanos.",
+       "translation": "Yes, I have two brothers.",
+       "keys": [
+        "hermanos",
+        "hermanas",
+        "sí"
+       ],
+       "answer": "Yo tengo una hermana.",
+       "answerTranslation": "I have a sister."
+      }
+     ]
+    },
+    {
+     "text": "¿Dónde vive tu familia?",
+     "translation": "Where does your family live?",
+     "goal": "Say whether they live far away or nearby.",
+     "replies": [
+      {
+       "text": "Vive lejos.",
+       "translation": "They live far away.",
+       "keys": [
+        "lejos",
+        "otro país"
+       ],
+       "answer": "La mía también.",
+       "answerTranslation": "Mine too."
+      },
+      {
+       "text": "Vive cerca.",
+       "translation": "They live nearby.",
+       "keys": [
+        "cerca",
+        "aquí",
+        "conmigo"
+       ],
+       "answer": "Qué bueno.",
+       "answerTranslation": "That's good."
+      }
+     ]
+    },
+    {
+     "text": "¿Con quién hablas mucho?",
+     "translation": "Who do you talk to a lot?",
+     "goal": "Name one person in your family.",
+     "replies": [
+      {
+       "text": "Con mi madre.",
+       "translation": "With my mother.",
+       "keys": [
+        "madre",
+        "mamá"
+       ],
+       "answer": "Qué bonito.",
+       "answerTranslation": "How nice."
+      },
+      {
+       "text": "Con mi padre.",
+       "translation": "With my father.",
+       "keys": [
+        "padre",
+        "papá"
+       ],
+       "answer": "Qué bonito.",
+       "answerTranslation": "How nice."
+      },
+      {
+       "text": "Con mi hijo.",
+       "translation": "With my son.",
+       "keys": [
+        "hijo"
+       ],
+       "answer": "Qué bonito.",
+       "answerTranslation": "How nice."
+      },
+      {
+       "text": "Con mi hija.",
+       "translation": "With my daughter.",
+       "keys": [
+        "hija"
+       ],
+       "answer": "Qué bonito.",
+       "answerTranslation": "How nice."
+      }
+     ]
+    },
+    {
+     "text": "¿Quieres ver una foto de mi hijo?",
+     "translation": "Do you want to see a photo of my son?",
+     "goal": "Say yes, or not now.",
+     "replies": [
+      {
+       "text": "Ahora no, gracias.",
+       "translation": "Not now, thank you.",
+       "keys": [
+        "no"
+       ],
+       "answer": "Está bien.",
+       "answerTranslation": "That's fine."
+      },
+      {
+       "text": "Sí, claro.",
+       "translation": "Yes, of course.",
+       "keys": [
+        "sí",
+        "claro",
+        "quiero"
+       ],
+       "answer": "Mira, tiene cinco años.",
+       "answerTranslation": "Look, he is five years old."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es-plans",
+   "title": "Planes con Ana",
+   "titleTranslation": "Plans with Ana",
+   "partner": "Ana, a friend",
+   "setting": "A friend wants to see you this week.",
+   "turns": [
+    {
+     "text": "¿Quieres comer conmigo esta semana?",
+     "translation": "Do you want to eat with me this week?",
+     "goal": "Say yes, or ask which day.",
+     "replies": [
+      {
+       "text": "¿Qué día?",
+       "translation": "Which day?",
+       "keys": [
+        "qué día",
+        "cuándo"
+       ],
+       "answer": "Vamos a ver.",
+       "answerTranslation": "Let's see."
+      },
+      {
+       "text": "Sí, claro.",
+       "translation": "Yes, of course.",
+       "keys": [
+        "sí",
+        "claro",
+        "quiero",
+        "bueno"
+       ],
+       "answer": "¡Qué bueno!",
+       "answerTranslation": "Great!"
+      }
+     ]
+    },
+    {
+     "text": "¿Qué día puedes?",
+     "translation": "Which day can you?",
+     "goal": "Choose Monday, Wednesday or Friday.",
+     "replies": [
+      {
+       "text": "El lunes.",
+       "translation": "On Monday.",
+       "keys": [
+        "lunes"
+       ],
+       "answer": "El lunes. Perfecto.",
+       "answerTranslation": "Monday. Perfect."
+      },
+      {
+       "text": "El miércoles.",
+       "translation": "On Wednesday.",
+       "keys": [
+        "miércoles"
+       ],
+       "answer": "El miércoles. Perfecto.",
+       "answerTranslation": "Wednesday. Perfect."
+      },
+      {
+       "text": "El viernes.",
+       "translation": "On Friday.",
+       "keys": [
+        "viernes"
+       ],
+       "answer": "El viernes. Perfecto.",
+       "answerTranslation": "Friday. Perfect."
+      }
+     ]
+    },
+    {
+     "text": "¿Por la tarde o por la noche?",
+     "translation": "In the afternoon or in the evening?",
+     "goal": "Choose one.",
+     "replies": [
+      {
+       "text": "Por la tarde.",
+       "translation": "In the afternoon.",
+       "keys": [
+        "tarde"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Por la noche.",
+       "translation": "In the evening.",
+       "keys": [
+        "noche"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "¿Y qué haces el fin de semana?",
+     "translation": "And what are you doing on the weekend?",
+     "goal": "Say you work on Saturday, or that you don't work on Sunday.",
+     "replies": [
+      {
+       "text": "Trabajo el sábado.",
+       "translation": "I work on Saturday.",
+       "keys": [
+        "sábado"
+       ],
+       "answer": "Yo también.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "El domingo no trabajo.",
+       "translation": "I don't work on Sunday.",
+       "keys": [
+        "domingo"
+       ],
+       "answer": "Yo tampoco.",
+       "answerTranslation": "Me neither."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es-around",
+   "title": "En la calle",
+   "titleTranslation": "On the street",
+   "partner": "Woman on the street",
+   "setting": "You are lost and someone offers to help.",
+   "turns": [
+    {
+     "text": "Buenos días. ¿Necesita ayuda?",
+     "translation": "Good morning. Do you need help?",
+     "goal": "Ask where the bus or the hotel is.",
+     "replies": [
+      {
+       "text": "¿Dónde está el autobús?",
+       "translation": "Where is the bus?",
+       "keys": [
+        "autobús",
+        "bus"
+       ],
+       "answer": "Está en esta calle.",
+       "answerTranslation": "It's on this street."
+      },
+      {
+       "text": "¿Dónde está el hotel?",
+       "translation": "Where is the hotel?",
+       "keys": [
+        "hotel"
+       ],
+       "answer": "Está en esta calle.",
+       "answerTranslation": "It's on this street."
+      }
+     ]
+    },
+    {
+     "text": "En la tienda, doble a la derecha.",
+     "translation": "At the store, turn right.",
+     "goal": "Check the direction, or say you don't understand.",
+     "replies": [
+      {
+       "text": "¿A la derecha?",
+       "translation": "To the right?",
+       "keys": [
+        "derecha"
+       ],
+       "answer": "Sí, a la derecha.",
+       "answerTranslation": "Yes, to the right."
+      },
+      {
+       "text": "¿A la izquierda?",
+       "translation": "To the left?",
+       "keys": [
+        "izquierda"
+       ],
+       "answer": "No, a la derecha.",
+       "answerTranslation": "No, to the right."
+      },
+      {
+       "text": "Perdón, no entiendo.",
+       "translation": "Sorry, I don't understand.",
+       "keys": [
+        "no entiendo",
+        "repetir",
+        "perdón"
+       ],
+       "answer": "La tienda, y después a la derecha.",
+       "answerTranslation": "The store, and then to the right."
+      }
+     ]
+    },
+    {
+     "text": "¿Tiene otra pregunta?",
+     "translation": "Do you have another question?",
+     "goal": "Ask if it is far or nearby.",
+     "replies": [
+      {
+       "text": "¿Está lejos?",
+       "translation": "Is it far?",
+       "keys": [
+        "lejos"
+       ],
+       "answer": "No, son cinco minutos.",
+       "answerTranslation": "No, it's five minutes."
+      },
+      {
+       "text": "¿Está cerca?",
+       "translation": "Is it nearby?",
+       "keys": [
+        "cerca"
+       ],
+       "answer": "Sí, son cinco minutos.",
+       "answerTranslation": "Yes, it's five minutes."
+      }
+     ]
+    },
+    {
+     "text": "¿Conoce la ciudad?",
+     "translation": "Do you know the city?",
+     "goal": "Say no, or a little.",
+     "replies": [
+      {
+       "text": "No, es mi primera vez aquí.",
+       "translation": "No, it's my first time here.",
+       "keys": [
+        "no",
+        "primera"
+       ],
+       "answer": "Es una ciudad muy bonita.",
+       "answerTranslation": "It's a very pretty city."
+      },
+      {
+       "text": "Sí, un poco.",
+       "translation": "Yes, a little.",
+       "keys": [
+        "sí",
+        "poco"
+       ],
+       "answer": "Qué bueno. ¡Adiós!",
+       "answerTranslation": "That's good. Goodbye!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es-shop",
+   "title": "En la tienda",
+   "titleTranslation": "At the store",
+   "partner": "Clerk",
+   "setting": "You walk into a store.",
+   "turns": [
+    {
+     "text": "Buenas tardes. ¿Qué quiere comprar?",
+     "translation": "Good afternoon. What would you like to buy?",
+     "goal": "Choose a shirt, shoes or a bag.",
+     "replies": [
+      {
+       "text": "Quiero comprar una camisa.",
+       "translation": "I want to buy a shirt.",
+       "keys": [
+        "camisa"
+       ],
+       "answer": "Tengo esta camisa azul.",
+       "answerTranslation": "I have this blue shirt."
+      },
+      {
+       "text": "Busco unos zapatos.",
+       "translation": "I'm looking for some shoes.",
+       "keys": [
+        "zapatos",
+        "zapato"
+       ],
+       "answer": "Tengo estos zapatos negros.",
+       "answerTranslation": "I have these black shoes."
+      },
+      {
+       "text": "Quiero una bolsa.",
+       "translation": "I want a bag.",
+       "keys": [
+        "bolsa"
+       ],
+       "answer": "Tengo esta bolsa roja.",
+       "answerTranslation": "I have this red bag."
+      }
+     ]
+    },
+    {
+     "text": "¿Qué le parece?",
+     "translation": "What do you think?",
+     "goal": "Ask how much, or say you like it.",
+     "replies": [
+      {
+       "text": "¿Cuánto es?",
+       "translation": "How much is it?",
+       "keys": [
+        "cuánto",
+        "precio"
+       ],
+       "answer": "Son veinte dólares.",
+       "answerTranslation": "It's twenty dollars."
+      },
+      {
+       "text": "Me gusta mucho.",
+       "translation": "I like it a lot.",
+       "keys": [
+        "gusta",
+        "gustan",
+        "sí",
+        "bien",
+        "bonito",
+        "bonita",
+        "bonitos"
+       ],
+       "answer": "Qué bueno. Son veinte dólares.",
+       "answerTranslation": "That's good. It's twenty dollars."
+      }
+     ]
+    },
+    {
+     "text": "¿Está bien el precio?",
+     "translation": "Is the price all right?",
+     "goal": "Say it is expensive, or that it is fine.",
+     "replies": [
+      {
+       "text": "Es muy caro.",
+       "translation": "It's very expensive.",
+       "keys": [
+        "caro",
+        "cara",
+        "caros",
+        "no"
+       ],
+       "answer": "Entonces, quince dólares.",
+       "answerTranslation": "Then fifteen dollars."
+      },
+      {
+       "text": "Sí, es barato.",
+       "translation": "Yes, it's cheap.",
+       "keys": [
+        "sí",
+        "barato",
+        "bien"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "¿Cómo quiere pagar?",
+     "translation": "How would you like to pay?",
+     "goal": "Pay by card or in cash.",
+     "replies": [
+      {
+       "text": "Con tarjeta.",
+       "translation": "By card.",
+       "keys": [
+        "tarjeta"
+       ],
+       "answer": "Gracias. ¡Hasta luego!",
+       "answerTranslation": "Thank you. See you later!"
+      },
+      {
+       "text": "En efectivo.",
+       "translation": "In cash.",
+       "keys": [
+        "efectivo",
+        "dinero"
+       ],
+       "answer": "Gracias. ¡Hasta luego!",
+       "answerTranslation": "Thank you. See you later!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es-home",
+   "title": "La casa nueva",
+   "titleTranslation": "The new house",
+   "partner": "Ana, your neighbor",
+   "setting": "Your neighbor asks about your new home.",
+   "turns": [
+    {
+     "text": "¿Cómo es su casa?",
+     "translation": "What is your house like?",
+     "goal": "Say whether it is big or small.",
+     "replies": [
+      {
+       "text": "Es grande.",
+       "translation": "It's big.",
+       "keys": [
+        "grande"
+       ],
+       "answer": "Qué bueno.",
+       "answerTranslation": "That's good."
+      },
+      {
+       "text": "Es pequeña.",
+       "translation": "It's small.",
+       "keys": [
+        "pequeña",
+        "pequeño"
+       ],
+       "answer": "Me gustan las casas pequeñas.",
+       "answerTranslation": "I like small houses."
+      }
+     ]
+    },
+    {
+     "text": "¿Cuántas habitaciones tiene?",
+     "translation": "How many rooms does it have?",
+     "goal": "Say one, two or three.",
+     "replies": [
+      {
+       "text": "Tiene una.",
+       "translation": "It has one.",
+       "keys": [
+        "una",
+        "uno",
+        "1"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Tiene dos.",
+       "translation": "It has two.",
+       "keys": [
+        "dos",
+        "2"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Tiene tres.",
+       "translation": "It has three.",
+       "keys": [
+        "tres",
+        "3"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "¿Qué parte de la casa le gusta más?",
+     "translation": "Which part of the house do you like most?",
+     "goal": "Choose the kitchen, the bathroom or your room.",
+     "replies": [
+      {
+       "text": "Me gusta la cocina.",
+       "translation": "I like the kitchen.",
+       "keys": [
+        "cocina"
+       ],
+       "answer": "A mí me gusta cocinar.",
+       "answerTranslation": "I like cooking."
+      },
+      {
+       "text": "Me gusta el baño.",
+       "translation": "I like the bathroom.",
+       "keys": [
+        "baño"
+       ],
+       "answer": "¡Qué bueno!",
+       "answerTranslation": "That's good!"
+      },
+      {
+       "text": "Me gusta mi habitación.",
+       "translation": "I like my room.",
+       "keys": [
+        "habitación",
+        "cuarto"
+       ],
+       "answer": "Dormir bien es importante.",
+       "answerTranslation": "Sleeping well is important."
+      }
+     ]
+    },
+    {
+     "text": "¿Necesita algo para la casa?",
+     "translation": "Do you need anything for the house?",
+     "goal": "Ask for a bed or a table, or say no.",
+     "replies": [
+      {
+       "text": "No, nada.",
+       "translation": "No, nothing.",
+       "keys": [
+        "no",
+        "nada"
+       ],
+       "answer": "Muy bien. ¡Hasta luego!",
+       "answerTranslation": "Very good. See you later!"
+      },
+      {
+       "text": "Necesito una cama.",
+       "translation": "I need a bed.",
+       "keys": [
+        "cama"
+       ],
+       "answer": "Hay una tienda cerca.",
+       "answerTranslation": "There is a store nearby."
+      },
+      {
+       "text": "Necesito una mesa.",
+       "translation": "I need a table.",
+       "keys": [
+        "mesa"
+       ],
+       "answer": "Hay una tienda cerca.",
+       "answerTranslation": "There is a store nearby."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es-trip",
+   "title": "En el hotel",
+   "titleTranslation": "At the hotel",
+   "partner": "Receptionist",
+   "setting": "You arrive at a hotel in the evening.",
+   "turns": [
+    {
+     "text": "Buenas noches. ¿Tiene una reservación?",
+     "translation": "Good evening. Do you have a reservation?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "No, no tengo.",
+       "translation": "No, I don't.",
+       "keys": [
+        "no"
+       ],
+       "answer": "Está bien. Tenemos habitaciones.",
+       "answerTranslation": "That's fine. We have rooms."
+      },
+      {
+       "text": "Sí, tengo una reservación.",
+       "translation": "Yes, I have a reservation.",
+       "keys": [
+        "sí",
+        "tengo"
+       ],
+       "answer": "Perfecto.",
+       "answerTranslation": "Perfect."
+      }
+     ]
+    },
+    {
+     "text": "¿Cuántas noches?",
+     "translation": "How many nights?",
+     "goal": "Say one, two or three.",
+     "replies": [
+      {
+       "text": "Una noche.",
+       "translation": "One night.",
+       "keys": [
+        "una",
+        "1"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Dos noches.",
+       "translation": "Two nights.",
+       "keys": [
+        "dos",
+        "2"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Tres noches.",
+       "translation": "Three nights.",
+       "keys": [
+        "tres",
+        "3"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "Su pasaporte, por favor.",
+     "translation": "Your passport, please.",
+     "goal": "Hand it over, or ask for a moment.",
+     "replies": [
+      {
+       "text": "Aquí está.",
+       "translation": "Here it is.",
+       "keys": [
+        "aquí",
+        "sí",
+        "tome"
+       ],
+       "answer": "Gracias.",
+       "answerTranslation": "Thank you."
+      },
+      {
+       "text": "Un momento, por favor.",
+       "translation": "One moment, please.",
+       "keys": [
+        "momento"
+       ],
+       "answer": "Claro.",
+       "answerTranslation": "Of course."
+      }
+     ]
+    },
+    {
+     "text": "Aquí está la llave. ¿Necesita algo más?",
+     "translation": "Here is the key. Do you need anything else?",
+     "goal": "Ask for a taxi to the airport, ask for the bill, or say no.",
+     "replies": [
+      {
+       "text": "No, gracias.",
+       "translation": "No, thank you.",
+       "keys": [
+        "no",
+        "nada"
+       ],
+       "answer": "Buenas noches.",
+       "answerTranslation": "Good night."
+      },
+      {
+       "text": "Un taxi al aeropuerto, por favor.",
+       "translation": "A taxi to the airport, please.",
+       "keys": [
+        "taxi",
+        "aeropuerto"
+       ],
+       "answer": "Claro. Mañana por la mañana.",
+       "answerTranslation": "Of course. Tomorrow morning."
+      },
+      {
+       "text": "La cuenta, por favor.",
+       "translation": "The bill, please.",
+       "keys": [
+        "cuenta"
+       ],
+       "answer": "Claro. Aquí la tiene.",
+       "answerTranslation": "Of course. Here it is."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es-help",
+   "title": "Con el médico",
+   "titleTranslation": "At the doctor's",
+   "partner": "Doctor",
+   "setting": "You feel ill and go to a doctor.",
+   "turns": [
+    {
+     "text": "Buenos días. ¿Qué le pasa?",
+     "translation": "Good morning. What's the matter?",
+     "goal": "Say that your head or stomach hurts, or that you feel bad.",
+     "replies": [
+      {
+       "text": "Me duele la cabeza.",
+       "translation": "My head hurts.",
+       "keys": [
+        "cabeza"
+       ],
+       "answer": "Entiendo.",
+       "answerTranslation": "I understand."
+      },
+      {
+       "text": "Me duele el estómago.",
+       "translation": "My stomach hurts.",
+       "keys": [
+        "estómago"
+       ],
+       "answer": "Entiendo.",
+       "answerTranslation": "I understand."
+      },
+      {
+       "text": "Me siento mal.",
+       "translation": "I feel bad.",
+       "keys": [
+        "mal",
+        "enfermo",
+        "enferma"
+       ],
+       "answer": "Lo siento.",
+       "answerTranslation": "I'm sorry."
+      }
+     ]
+    },
+    {
+     "text": "¿Desde cuándo?",
+     "translation": "Since when?",
+     "goal": "Say since today, yesterday or Monday.",
+     "replies": [
+      {
+       "text": "Desde hoy.",
+       "translation": "Since today.",
+       "keys": [
+        "hoy"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Desde ayer.",
+       "translation": "Since yesterday.",
+       "keys": [
+        "ayer"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      },
+      {
+       "text": "Desde el lunes.",
+       "translation": "Since Monday.",
+       "keys": [
+        "lunes"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "¿Tiene fiebre?",
+     "translation": "Do you have a fever?",
+     "goal": "Say yes or no.",
+     "replies": [
+      {
+       "text": "No, no tengo fiebre.",
+       "translation": "No, I don't have a fever.",
+       "keys": [
+        "no"
+       ],
+       "answer": "Qué bueno.",
+       "answerTranslation": "That's good."
+      },
+      {
+       "text": "Sí, un poco.",
+       "translation": "Yes, a little.",
+       "keys": [
+        "sí",
+        "poco"
+       ],
+       "answer": "Entiendo.",
+       "answerTranslation": "I understand."
+      }
+     ]
+    },
+    {
+     "text": "Necesita dormir y tomar mucha agua.",
+     "translation": "You need to sleep and drink a lot of water.",
+     "goal": "Ask if you need the hospital, say you don't understand, or thank the doctor.",
+     "replies": [
+      {
+       "text": "¿Necesito ir al hospital?",
+       "translation": "Do I need to go to the hospital?",
+       "keys": [
+        "hospital"
+       ],
+       "answer": "No, no es necesario.",
+       "answerTranslation": "No, it isn't necessary."
+      },
+      {
+       "text": "Perdón, no entiendo.",
+       "translation": "Sorry, I don't understand.",
+       "keys": [
+        "no entiendo",
+        "repetir"
+       ],
+       "answer": "Tome agua y duerma mucho.",
+       "answerTranslation": "Drink water and sleep a lot."
+      },
+      {
+       "text": "Muchas gracias.",
+       "translation": "Thank you very much.",
+       "keys": [
+        "gracias",
+        "sí",
+        "entiendo",
+        "bien"
+       ],
+       "answer": "Que se mejore.",
+       "answerTranslation": "Get well soon."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es-work",
+   "title": "En una fiesta",
+   "titleTranslation": "At a party",
+   "partner": "Luis, a guest",
+   "setting": "You meet someone at a party.",
+   "turns": [
+    {
+     "text": "¿Trabajas o estudias?",
+     "translation": "Do you work or study?",
+     "goal": "Say what you do.",
+     "replies": [
+      {
+       "text": "No trabajo ahora.",
+       "translation": "I'm not working now.",
+       "keys": [
+        "no"
+       ],
+       "answer": "Entiendo.",
+       "answerTranslation": "I understand."
+      },
+      {
+       "text": "Trabajo.",
+       "translation": "I work.",
+       "keys": [
+        "trabajo"
+       ],
+       "answer": "Yo también.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "Estudio.",
+       "translation": "I study.",
+       "keys": [
+        "estudio",
+        "estudiante"
+       ],
+       "answer": "Muy bien.",
+       "answerTranslation": "Very good."
+      }
+     ]
+    },
+    {
+     "text": "¿Estás mucho en casa o en una oficina?",
+     "translation": "Are you mostly at home or in an office?",
+     "goal": "Say where you spend the day.",
+     "replies": [
+      {
+       "text": "En casa.",
+       "translation": "At home.",
+       "keys": [
+        "casa"
+       ],
+       "answer": "Qué bueno.",
+       "answerTranslation": "That's good."
+      },
+      {
+       "text": "En una oficina.",
+       "translation": "In an office.",
+       "keys": [
+        "oficina"
+       ],
+       "answer": "Yo también.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "En una escuela.",
+       "translation": "At a school.",
+       "keys": [
+        "escuela",
+        "universidad"
+       ],
+       "answer": "Interesante.",
+       "answerTranslation": "Interesting."
+      }
+     ]
+    },
+    {
+     "text": "¿Usas mucho la computadora?",
+     "translation": "Do you use the computer a lot?",
+     "goal": "Say what you do a lot: read, write or talk.",
+     "replies": [
+      {
+       "text": "No, hablo con la gente.",
+       "translation": "No, I talk to people.",
+       "keys": [
+        "no",
+        "hablo",
+        "gente"
+       ],
+       "answer": "A mí también me gusta hablar.",
+       "answerTranslation": "I like talking too."
+      },
+      {
+       "text": "Leo mucho.",
+       "translation": "I read a lot.",
+       "keys": [
+        "leo"
+       ],
+       "answer": "Me gusta leer.",
+       "answerTranslation": "I like reading."
+      },
+      {
+       "text": "Sí, escribo mucho.",
+       "translation": "Yes, I write a lot.",
+       "keys": [
+        "sí",
+        "escribo"
+       ],
+       "answer": "Yo también.",
+       "answerTranslation": "Me too."
+      }
+     ]
+    },
+    {
+     "text": "¿Te gusta?",
+     "translation": "Do you like it?",
+     "goal": "Say yes, or not much.",
+     "replies": [
+      {
+       "text": "No mucho.",
+       "translation": "Not much.",
+       "keys": [
+        "no"
+       ],
+       "answer": "Te entiendo.",
+       "answerTranslation": "I understand you."
+      },
+      {
+       "text": "Sí, me gusta.",
+       "translation": "Yes, I like it.",
+       "keys": [
+        "sí",
+        "gusta",
+        "mucho"
+       ],
+       "answer": "¡Qué bueno!",
+       "answerTranslation": "That's good!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es-feel",
+   "title": "¿Cómo estás?",
+   "titleTranslation": "How are you?",
+   "partner": "Ana, a friend",
+   "setting": "A friend wants to know how you are doing.",
+   "turns": [
+    {
+     "text": "¡Hola! ¿Cómo estás hoy?",
+     "translation": "Hi! How are you today?",
+     "goal": "Say you are tired, happy or not feeling well.",
+     "replies": [
+      {
+       "text": "Estoy cansado.",
+       "translation": "I'm tired. (said by a man)",
+       "keys": [
+        "cansado"
+       ],
+       "answer": "Trabajas mucho.",
+       "answerTranslation": "You work a lot."
+      },
+      {
+       "text": "Estoy cansada.",
+       "translation": "I'm tired. (said by a woman)",
+       "keys": [
+        "cansada"
+       ],
+       "answer": "Trabajas mucho.",
+       "answerTranslation": "You work a lot."
+      },
+      {
+       "text": "Me siento mal.",
+       "translation": "I feel bad.",
+       "keys": [
+        "mal",
+        "triste",
+        "no"
+       ],
+       "answer": "Lo siento.",
+       "answerTranslation": "I'm sorry."
+      },
+      {
+       "text": "Estoy feliz.",
+       "translation": "I'm happy.",
+       "keys": [
+        "feliz",
+        "bien",
+        "contento",
+        "contenta"
+       ],
+       "answer": "¡Qué bueno!",
+       "answerTranslation": "That's good!"
+      }
+     ]
+    },
+    {
+     "text": "¿Por qué?",
+     "translation": "Why?",
+     "goal": "Say it is a good day or a bad day, or that you don't know.",
+     "replies": [
+      {
+       "text": "No sé.",
+       "translation": "I don't know.",
+       "keys": [
+        "no sé"
+       ],
+       "answer": "Está bien.",
+       "answerTranslation": "That's all right."
+      },
+      {
+       "text": "Es un día malo.",
+       "translation": "It's a bad day.",
+       "keys": [
+        "malo",
+        "mal",
+        "difícil"
+       ],
+       "answer": "Mañana es otro día.",
+       "answerTranslation": "Tomorrow is another day."
+      },
+      {
+       "text": "Es un buen día.",
+       "translation": "It's a good day.",
+       "keys": [
+        "buen",
+        "bueno",
+        "bonito"
+       ],
+       "answer": "Sí, es verdad.",
+       "answerTranslation": "Yes, that's true."
+      }
+     ]
+    },
+    {
+     "text": "¿Qué te gusta hacer después del trabajo?",
+     "translation": "What do you like to do after work?",
+     "goal": "Say you like sleeping, walking or music.",
+     "replies": [
+      {
+       "text": "Me gusta dormir.",
+       "translation": "I like sleeping.",
+       "keys": [
+        "dormir"
+       ],
+       "answer": "A mí también.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "Me gusta caminar.",
+       "translation": "I like walking.",
+       "keys": [
+        "caminar"
+       ],
+       "answer": "A mí también.",
+       "answerTranslation": "Me too."
+      },
+      {
+       "text": "Me gusta la música.",
+       "translation": "I like music.",
+       "keys": [
+        "música"
+       ],
+       "answer": "A mí también.",
+       "answerTranslation": "Me too."
+      }
+     ]
+    },
+    {
+     "text": "¿Quieres tomar un café conmigo?",
+     "translation": "Do you want to have a coffee with me?",
+     "goal": "Say yes, or not today.",
+     "replies": [
+      {
+       "text": "Hoy no, gracias.",
+       "translation": "Not today, thank you.",
+       "keys": [
+        "no"
+       ],
+       "answer": "Está bien. Otro día.",
+       "answerTranslation": "That's fine. Another day."
+      },
+      {
+       "text": "Sí, claro.",
+       "translation": "Yes, of course.",
+       "keys": [
+        "sí",
+        "claro",
+        "quiero",
+        "bueno"
+       ],
+       "answer": "¡Vamos!",
+       "answerTranslation": "Let's go!"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
