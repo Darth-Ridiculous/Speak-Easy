@@ -16,6 +16,7 @@ import { talksValue } from './talk.js';
 import { storiesValue } from './stories.js';
 import { ownValue } from './own.js';
 import { weakValue } from './weak.js';
+import { learnAction } from './lesson.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
 const TYPE_VERBS_FROM_BOX = 3;
@@ -51,7 +52,7 @@ export function verbsView(ctx) {
   if (available.length === 0) {
     return [
       statement('No verbs yet', el('p', {}, 'Learn a few more words and they appear here.')),
-      homeAction(ctx),
+      learnAction(ctx),
     ];
   }
   if (!verbs || verbs.langId !== pack.id) {

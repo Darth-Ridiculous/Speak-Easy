@@ -80,6 +80,14 @@ export function newWordStep(pack, card, { title, onAdded, onKnown }) {
   ];
 }
 
+/** The way out of a screen that stays empty until more words are learned. */
+export function learnAction({ pack, go }) {
+  const ready = store.newRemaining(pack.id) > 0 && srs.nextNewCard(pack, store.langProgress(pack.id));
+  return actions(ready
+    ? button('Learn a new word', () => go('learn'), { class: 'primary' })
+    : button('Go to Home', () => go('home'), { class: 'primary' }));
+}
+
 /**
  * A question followed by its feedback. A card quizzed before it is due only
  * moves in the schedule if the answer is wrong.
