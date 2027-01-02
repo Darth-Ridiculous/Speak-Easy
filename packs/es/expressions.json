@@ -1,0 +1,306 @@
+{
+ "expressions": [
+  {
+   "id": "es-x01",
+   "kind": "everyday",
+   "text": "¿Qué onda?",
+   "meaning": "What's up?",
+   "literal": "What wave?",
+   "textbook": "¿Cómo estás?",
+   "who": "friends",
+   "where": "Mexico, Guatemala, Chile, Argentina",
+   "use": "A greeting between friends. You can answer \"Todo bien\".",
+   "example": "¿Qué onda, Ana? ¿Cómo te va?",
+   "exampleTranslation": "What's up, Ana? How's it going?",
+   "avoid": [
+    "es-x02"
+   ]
+  },
+  {
+   "id": "es-x02",
+   "kind": "everyday",
+   "text": "¿Qué más?",
+   "meaning": "How's it going?",
+   "literal": "What more?",
+   "textbook": "¿Cómo estás?",
+   "who": "friends",
+   "where": "Colombia, Venezuela, Ecuador",
+   "use": "Said right after hello. It does not ask for more of anything.",
+   "example": "¡Hola! ¿Qué más? ¿Todo bien?",
+   "exampleTranslation": "Hi! How's it going? All good?",
+   "avoid": [
+    "es-x01"
+   ]
+  },
+  {
+   "id": "es-x03",
+   "kind": "everyday",
+   "text": "¿Mande?",
+   "meaning": "Pardon? What did you say?",
+   "literal": "Command me?",
+   "textbook": "¿Cómo?",
+   "who": "anyone",
+   "where": "Mexico",
+   "use": "The polite answer when you did not hear something or someone calls your name.",
+   "example": "¿Mande? No te escuché.",
+   "exampleTranslation": "Pardon? I didn't hear you."
+  },
+  {
+   "id": "es-x04",
+   "kind": "everyday",
+   "text": "Ahorita",
+   "meaning": "Right now, or in a while",
+   "literal": "Little now",
+   "textbook": "Ahora",
+   "who": "anyone",
+   "where": "Mexico, Central America, Colombia, the Caribbean",
+   "use": "It can mean this minute, later today or never. The tone tells you which.",
+   "example": "Ahorita voy.",
+   "exampleTranslation": "I'll be there in a bit."
+  },
+  {
+   "id": "es-x05",
+   "kind": "everyday",
+   "text": "¡No manches!",
+   "meaning": "No way! You're kidding!",
+   "literal": "Don't stain!",
+   "textbook": "¡No me digas!",
+   "who": "friends",
+   "where": "Mexico",
+   "use": "Surprise or disbelief. It is the mild version of a much ruder phrase.",
+   "example": "¡No manches! ¿Ganaste?",
+   "exampleTranslation": "No way! You won?",
+   "avoid": [
+    "es-x06",
+    "es-x07",
+    "es-x08",
+    "es-x18"
+   ]
+  },
+  {
+   "id": "es-x06",
+   "kind": "everyday",
+   "text": "¡Qué padre!",
+   "meaning": "How cool!",
+   "literal": "How father!",
+   "textbook": "¡Qué bueno!",
+   "who": "friends",
+   "where": "Mexico",
+   "use": "Praise for a thing, a place or some news.",
+   "example": "¡Qué padre está tu casa!",
+   "exampleTranslation": "Your house is so cool!",
+   "avoid": [
+    "es-x05",
+    "es-x07",
+    "es-x08",
+    "es-x18"
+   ]
+  },
+  {
+   "id": "es-x07",
+   "kind": "everyday",
+   "text": "¡Qué chévere!",
+   "meaning": "Awesome! Great!",
+   "textbook": "¡Qué bueno!",
+   "who": "friends",
+   "where": "Colombia, Venezuela, Ecuador, Peru, the Caribbean",
+   "use": "The same idea as \"¡Qué padre!\" further south. Mexicans understand it but rarely say it.",
+   "example": "¡Qué chévere tu idea!",
+   "exampleTranslation": "Your idea is great!",
+   "avoid": [
+    "es-x05",
+    "es-x06",
+    "es-x08",
+    "es-x18"
+   ]
+  },
+  {
+   "id": "es-x08",
+   "kind": "everyday",
+   "text": "¡Órale!",
+   "meaning": "All right! Wow! Come on!",
+   "textbook": "De acuerdo",
+   "who": "friends",
+   "where": "Mexico",
+   "use": "Agrees, encourages or shows surprise, depending on the tone.",
+   "example": "Órale, nos vemos a las ocho.",
+   "exampleTranslation": "All right, see you at eight.",
+   "avoid": [
+    "es-x05",
+    "es-x06",
+    "es-x07",
+    "es-x18",
+    "es-x10"
+   ]
+  },
+  {
+   "id": "es-x09",
+   "kind": "everyday",
+   "text": "¿Me regalas un café?",
+   "meaning": "Can I get a coffee?",
+   "literal": "Will you gift me a coffee?",
+   "textbook": "Quisiera un café, por favor.",
+   "who": "anyone",
+   "where": "Colombia",
+   "use": "A polite way to order. You still pay for it.",
+   "example": "Hola, ¿me regalas un café, por favor?",
+   "exampleTranslation": "Hi, can I get a coffee, please?"
+  },
+  {
+   "id": "es-x10",
+   "kind": "everyday",
+   "text": "Dale",
+   "meaning": "OK, go ahead",
+   "literal": "Give it",
+   "textbook": "De acuerdo",
+   "who": "friends",
+   "where": "Argentina, Uruguay and much of Latin America",
+   "use": "Agrees to a plan or tells someone to go ahead.",
+   "example": "Dale, nos vemos mañana.",
+   "exampleTranslation": "OK, see you tomorrow.",
+   "avoid": [
+    "es-x08"
+   ]
+  },
+  {
+   "id": "es-x11",
+   "kind": "everyday",
+   "text": "Buena onda",
+   "meaning": "Nice, easy to be around",
+   "literal": "Good wave",
+   "textbook": "Simpático",
+   "who": "friends",
+   "where": "Mexico, Chile, Argentina and others",
+   "use": "Describes a person or a mood. The opposite is \"mala onda\".",
+   "example": "Tu hermano es muy buena onda.",
+   "exampleTranslation": "Your brother is really nice."
+  },
+  {
+   "id": "es-x12",
+   "kind": "everyday",
+   "text": "Provecho",
+   "meaning": "Enjoy your meal",
+   "literal": "Benefit",
+   "textbook": "Buen provecho",
+   "who": "anyone",
+   "where": "All of Latin America",
+   "use": "In many places, people say it even to strangers as they pass their table.",
+   "example": "¡Provecho! Hasta luego.",
+   "exampleTranslation": "Enjoy your meal! See you later."
+  },
+  {
+   "id": "es-x13",
+   "kind": "everyday",
+   "text": "Me da pena",
+   "meaning": "I'm embarrassed, I feel shy",
+   "literal": "It gives me sorrow",
+   "textbook": "Me da vergüenza",
+   "who": "anyone",
+   "where": "Mexico, Colombia, Central America, the Caribbean",
+   "use": "In Spain and the far south it means \"it makes me sad\" instead.",
+   "example": "Me da pena hablar español.",
+   "exampleTranslation": "I feel shy speaking Spanish."
+  },
+  {
+   "id": "es-x14",
+   "kind": "culture",
+   "text": "Échale ganas",
+   "meaning": "Give it your best",
+   "literal": "Throw desire at it",
+   "textbook": "Haz un esfuerzo",
+   "who": "anyone",
+   "where": "Mexico",
+   "use": "Encouragement before an exam, a job or any hard day.",
+   "example": "Échale ganas, tú puedes.",
+   "exampleTranslation": "Give it your best, you can do it.",
+   "avoid": [
+    "es-x15"
+   ]
+  },
+  {
+   "id": "es-x15",
+   "kind": "culture",
+   "text": "Ponte las pilas",
+   "meaning": "Get going, look sharp",
+   "literal": "Put your batteries in",
+   "textbook": "Presta más atención",
+   "who": "friends",
+   "where": "All of Latin America",
+   "use": "A push to work harder or wake up. It can sound bossy.",
+   "example": "Ponte las pilas, el examen es mañana.",
+   "exampleTranslation": "Get going, the exam is tomorrow.",
+   "avoid": [
+    "es-x14"
+   ]
+  },
+  {
+   "id": "es-x16",
+   "kind": "culture",
+   "text": "Pura vida",
+   "meaning": "All good, hello, thanks, goodbye",
+   "literal": "Pure life",
+   "who": "anyone",
+   "where": "Costa Rica",
+   "use": "The national motto in daily use. It works as a greeting, an answer and a goodbye.",
+   "example": "¿Cómo estás? ¡Pura vida!",
+   "exampleTranslation": "How are you? All good!"
+  },
+  {
+   "id": "es-x17",
+   "kind": "culture",
+   "text": "No dar papaya",
+   "meaning": "Don't make yourself an easy target",
+   "literal": "To give no papaya",
+   "textbook": "Ten cuidado",
+   "who": "friends",
+   "where": "Colombia",
+   "use": "Advice to keep your phone and bag out of sight. People often say \"No dé papaya\".",
+   "example": "Guarda el teléfono, no des papaya.",
+   "exampleTranslation": "Put your phone away, don't make it easy for thieves."
+  },
+  {
+   "id": "es-x18",
+   "kind": "culture",
+   "text": "Me estás tomando el pelo",
+   "meaning": "You're pulling my leg",
+   "literal": "You are taking my hair",
+   "textbook": "Estás bromeando",
+   "who": "friends",
+   "where": "All Spanish-speaking countries",
+   "use": "When you think someone is joking with you.",
+   "example": "¿Es verdad o me estás tomando el pelo?",
+   "exampleTranslation": "Is it true or are you pulling my leg?",
+   "avoid": [
+    "es-x05",
+    "es-x06",
+    "es-x07",
+    "es-x08"
+   ]
+  },
+  {
+   "id": "es-x19",
+   "kind": "culture",
+   "text": "Habla hasta por los codos",
+   "meaning": "He or she never stops talking",
+   "literal": "He or she talks even through the elbows",
+   "textbook": "Habla mucho",
+   "who": "friends",
+   "where": "All Spanish-speaking countries",
+   "use": "Teasing, and usually fond.",
+   "example": "Mi tía habla hasta por los codos.",
+   "exampleTranslation": "My aunt never stops talking."
+  },
+  {
+   "id": "es-x20",
+   "kind": "culture",
+   "text": "Camarón que se duerme se lo lleva la corriente",
+   "meaning": "You snooze, you lose",
+   "literal": "The shrimp that falls asleep is carried off by the current",
+   "who": "anyone",
+   "where": "Mexico and most of Latin America",
+   "use": "A proverb for someone who waits too long. People often say only the first half.",
+   "example": "¡Compra el boleto ya! Camarón que se duerme...",
+   "exampleTranslation": "Buy the ticket now! You snooze..."
+  }
+ ]
+}

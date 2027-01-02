@@ -13,6 +13,9 @@ import { importControl, installView, shouldAskInstall } from './backup.js';
 import { reminderView } from './reminder.js';
 import { gradedQuestion, newWordStep, showNotice } from './lesson.js';
 import { homeView, leaveToday, todayView } from './today.js';
+import {
+  expressionQuizView, expressionsView, expressionView, leaveExpressions,
+} from './expressions.js';
 import { gameView, gamesView, leaveGame } from './games.js';
 import { leaveTest, testView } from './test.js';
 import { leaveListen, listenView } from './listen.js';
@@ -40,6 +43,7 @@ const PRACTICE_VIEWS = {
   stories: storiesView, story: storyView, speak: speakView, test: testView,
   listen: listenView, talks: talksView, talk: talkView,
   today: todayView, practice: practiceView, games: gamesView, game: gameView,
+  expressions: expressionsView, expression: expressionView, expressionquiz: expressionQuizView,
 };
 
 const packById = (id) => packs.find((p) => p.id === id);
@@ -113,6 +117,7 @@ export function render() {
   leaveTest(name);
   leaveListen(name);
   leaveToday(name);
+  leaveExpressions(name);
   leaveGame(name, routeParts()[1]);
   leaveTalk(name, routeParts()[1]);
 

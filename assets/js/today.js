@@ -1,4 +1,4 @@
-// The daily session: what is due, the new words, and a little listening and speaking.
+// The daily session: what is due, the new words, a little listening and speaking, and an expression.
 import { dueCards, learnedCards, newCards } from './srs.js';
 import { listenSession, speakSession } from './spoken.js';
 import { shuffle, todayStr } from './util.js';
@@ -7,14 +7,15 @@ import { shuffle, todayStr } from './util.js';
 export const REVIEWS_PER_SESSION = 20;
 const EXTRA = 3; // sentences to hear, and things to say
 const REVIEWS_BETWEEN = 4;
-const SECONDS = { review: 10, learn: 20, listen: 15, speak: 15 };
+const SECONDS = { review: 10, learn: 20, listen: 15, speak: 15, expression: 25 };
+const EXPRESSION_MIN_WORDS = 10;
 
 /**
- * Steps in order: { type: 'review' | 'learn' | 'listen' | 'speak', card, ... }.
+ * Steps in order: { type: 'review' | 'learn' | 'listen' | 'speak' | 'expression', card, ... }.
  * newCount is how many new words may be added; 0 while letters still come first.
  */
 export function todayPlan(pack, progress, {
-  newCount, canListen, canTalk, writing,
+  newCount, canListen, canTalk, writing, expression,
 }) {
   const { cards, today } = progress;
   const done = today.date === todayStr() ? today : {};
@@ -35,6 +36,9 @@ export function todayPlan(pack, progress, {
     const known = speakSession(learnedCards(pack, cards), cards);
     const say = [...fresh.map((card) => ({ card, kind: 'word' })), ...known].slice(0, EXTRA);
     steps.push(...say.map((item) => ({ type: 'speak', ...item })));
+  }
+  if (expression && !done.expression && learnedCards(pack, cards).length >= EXPRESSION_MIN_WORDS) {
+    steps.push({ type: 'expression', expression });
   }
   return steps;
 }

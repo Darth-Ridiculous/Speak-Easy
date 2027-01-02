@@ -9,6 +9,7 @@ import {
   inlineEdit, announce,
 } from './dom.js';
 import { SPEAK_SESSION, testSession } from '../spoken.js';
+import { expressionsValue } from './expressions.js';
 import { talksValue } from './talk.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
@@ -397,6 +398,7 @@ export function practiceView(ctx) {
     group(
       'Words and letters',
       row('New words', newValue, open('learn')),
+      pack.expressions.length ? row('Expressions', expressionsValue(pack), open('expressions')) : null,
       tricky ? row('Tricky words', String(tricky), open('tricky')) : null,
       verbCount ? row('Verb forms', plural(verbCount, 'verb'), open('verbs')) : null,
       alphabet,

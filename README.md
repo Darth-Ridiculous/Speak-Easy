@@ -10,6 +10,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Speaking practice: the browser's speech service says what it heard, or learners record themselves and compare
 - A daily session that mixes reviews, new words, listening and speaking
 - Three games with a best score to beat: Match, Builder and Sharp ears
+- Everyday expressions and sayings, with where they are used and who you can say them to
 - Skill test: say or write English sentences in the language
 - Listening test, and conversations with a scripted partner who understands several replies
 - Daily reminder through the phone's calendar, with an optional word of the day
@@ -71,6 +72,7 @@ Optional files, named in `pack.json`:
 | `script` | `alphabet.json` | `name`, `groups` and `letters` for the alphabet lessons. `"familiar": true` marks a script learners can already read, so words are not held back. `avoid` lists letters that share a sound. |
 | `stories` | `stories.json` | `stories` (`id`, `after` = words learned before it opens, `title`, `titleTranslation`, `lines`, `words` = meanings, optional `source`) and `words`, meanings shared by all of them. Words missing from both are looked up in the cards; the check fails if any word has no meaning. |
 | `conversations` | `conversations.json` | `again` (what a partner says when they do not understand) and `conversations` (`id`, `after`, `title`, `titleTranslation`, `partner`, `setting`, `turns`). Each turn has a line, a `goal` in English and `replies`. A reply is chosen when any of its `keys` is heard; the first match wins, so put "no" before "yes". |
+| `expressions` | `expressions.json` | `expressions`: `id`, `kind` (`everyday` or `culture`), `text`, `meaning`, `who` (`anyone` or `friends`), `where`, `use`, `example`, `exampleTranslation`. Optional: `literal`, `textbook`, `romanization`, and `avoid`, the ids of expressions too close in meaning to share a quiz question. |
 
 `speechLang` picks the voice (`es-MX`). Set `hasArticles` to `false` for a language without articles.
 

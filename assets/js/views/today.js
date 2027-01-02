@@ -15,7 +15,10 @@ import { listenStep } from './listen.js';
 import { speakStep } from './speak.js';
 import { homeNote } from './backup.js';
 import { storiesValue, unreadStory } from './stories.js';
+import { expressionStep, newExpression } from './expressions.js';
 import { freshTalk } from './talk.js';
+
+const PARTS = { listen: 'listened', speak: 'spoke', expression: 'expression' }; // as saved for today
 
 let session = null; // { langId, steps, position, asked, right, missed }
 
@@ -37,6 +40,7 @@ function plan(pack) {
     newCount: lettersLeft(pack, progress) > 0 ? 0 : store.newRemaining(pack.id),
     canListen: canSpeak(pack),
     canTalk: canRecognise || canRecord,
+    expression: newExpression(pack),
     writing: store.typedModeFor(pack) !== 'off',
   });
 }
@@ -78,6 +82,7 @@ function nextStep(pack) {
     fresh && count(fresh, 'new word'),
     countSteps(steps, 'listen') && `${countSteps(steps, 'listen')} to hear`,
     countSteps(steps, 'speak') && `${countSteps(steps, 'speak')} to say`,
+    countSteps(steps, 'expression') && '1 expression',
   ].filter(Boolean);
   return {
     title: `${count(planMinutes(steps), 'minute')} today`,
@@ -132,14 +137,14 @@ export function todayView(ctx) {
     const { type } = step;
     session.position += 1;
     const more = session.steps.slice(session.position).some((s) => s.type === type);
-    if (!more && (type === 'listen' || type === 'speak')) store.finishTodayPart(pack.id, type);
+    if (!more && PARTS[type]) store.finishTodayPart(pack.id, PARTS[type]);
     render();
   };
   // Some places are wrong for sound; the rest of the session goes on without it.
   const drop = (label) => button(label, () => {
     const { type } = step;
     session.steps = session.steps.filter((s, i) => i < session.position || s.type !== type);
-    store.finishTodayPart(pack.id, type);
+    store.finishTodayPart(pack.id, PARTS[type]);
     render();
   }, { class: 'quiet' });
   const tally = (right) => {
@@ -148,6 +153,10 @@ export function todayView(ctx) {
   };
 
   if (step.type === 'learn') return newWordStep(pack, step.card, { title: `${title}: new word`, onAdded: next });
+
+  if (step.type === 'expression') {
+    return expressionStep(pack, step.expression, { title: `${title}: expression`, label: last ? 'Finish' : 'Next', onNext: next });
+  }
 
   if (step.type === 'listen') {
     const cannot = drop('I can’t listen now');

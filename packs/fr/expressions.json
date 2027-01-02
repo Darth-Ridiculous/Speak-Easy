@@ -1,0 +1,292 @@
+{
+ "expressions": [
+  {
+   "id": "fr-x01",
+   "kind": "everyday",
+   "text": "Ouais",
+   "meaning": "Yeah",
+   "textbook": "Oui",
+   "who": "friends",
+   "where": "France and most French-speaking places",
+   "use": "The everyday yes. Keep \"oui\" for work and strangers.",
+   "example": "Ouais, je viens avec toi.",
+   "exampleTranslation": "Yeah, I'm coming with you.",
+   "avoid": [
+    "fr-x04",
+    "fr-x13"
+   ]
+  },
+  {
+   "id": "fr-x02",
+   "kind": "everyday",
+   "text": "Chais pas",
+   "meaning": "Dunno",
+   "textbook": "Je ne sais pas",
+   "who": "friends",
+   "where": "France",
+   "use": "How \"je ne sais pas\" sounds at normal speed. People say it far more than they write it.",
+   "example": "Chais pas, demande à Paul.",
+   "exampleTranslation": "Dunno, ask Paul."
+  },
+  {
+   "id": "fr-x03",
+   "kind": "everyday",
+   "text": "T'inquiète",
+   "meaning": "Don't worry",
+   "literal": "Worry yourself",
+   "textbook": "Ne t'inquiète pas",
+   "who": "friends",
+   "where": "France",
+   "use": "The \"ne\" and the \"pas\" both disappear, but it still means do not worry.",
+   "example": "T'inquiète, on a le temps.",
+   "exampleTranslation": "Don't worry, we have time.",
+   "avoid": [
+    "fr-x04",
+    "fr-x05",
+    "fr-x13",
+    "fr-x09"
+   ]
+  },
+  {
+   "id": "fr-x04",
+   "kind": "everyday",
+   "text": "Ça roule",
+   "meaning": "All good, deal",
+   "literal": "It rolls",
+   "textbook": "Tout va bien",
+   "who": "friends",
+   "where": "France",
+   "use": "Works as a question, an answer, or a yes to a plan.",
+   "example": "On mange à midi ? Ça roule !",
+   "exampleTranslation": "Shall we eat at noon? Deal!",
+   "avoid": [
+    "fr-x05",
+    "fr-x13",
+    "fr-x03",
+    "fr-x01"
+   ]
+  },
+  {
+   "id": "fr-x05",
+   "kind": "everyday",
+   "text": "Y a pas de souci",
+   "meaning": "No problem",
+   "literal": "There is no worry",
+   "textbook": "Il n'y a pas de problème",
+   "who": "anyone",
+   "where": "France",
+   "use": "In speech \"il n'y a\" shrinks to \"y a\". Fine with most people, but not in writing.",
+   "example": "Tu es en retard ? Y a pas de souci.",
+   "exampleTranslation": "You're late? No problem.",
+   "avoid": [
+    "fr-x04",
+    "fr-x13",
+    "fr-x03"
+   ]
+  },
+  {
+   "id": "fr-x06",
+   "kind": "everyday",
+   "text": "Du coup",
+   "meaning": "So, as a result",
+   "literal": "Of the blow",
+   "textbook": "Donc",
+   "who": "anyone",
+   "where": "France",
+   "use": "You will hear it in almost every conversation in France. Some people find it overused.",
+   "example": "Il pleut. Du coup, on reste ici.",
+   "exampleTranslation": "It's raining. So we're staying here."
+  },
+  {
+   "id": "fr-x07",
+   "kind": "everyday",
+   "text": "C'est ouf",
+   "meaning": "That's crazy",
+   "textbook": "C'est fou",
+   "who": "friends",
+   "where": "France",
+   "use": "\"Ouf\" is \"fou\" backward. This back-to-front slang is called verlan.",
+   "example": "Tu as vu le prix ? C'est ouf !",
+   "exampleTranslation": "Did you see the price? That's crazy!"
+  },
+  {
+   "id": "fr-x08",
+   "kind": "everyday",
+   "text": "Je kiffe",
+   "meaning": "I love it",
+   "textbook": "J'adore",
+   "who": "friends",
+   "where": "France",
+   "use": "From Arabic. Common among younger speakers.",
+   "example": "Je kiffe cette chanson.",
+   "exampleTranslation": "I love this song."
+  },
+  {
+   "id": "fr-x09",
+   "kind": "everyday",
+   "text": "Laisse tomber",
+   "meaning": "Forget it, never mind",
+   "literal": "Let fall",
+   "textbook": "Ce n'est pas grave",
+   "who": "friends",
+   "where": "France and most French-speaking places",
+   "use": "Ends a subject. In a sharp tone it sounds annoyed.",
+   "example": "Laisse tomber, c'est trop cher.",
+   "exampleTranslation": "Forget it, it's too expensive.",
+   "avoid": [
+    "fr-x03"
+   ]
+  },
+  {
+   "id": "fr-x10",
+   "kind": "everyday",
+   "text": "Bof",
+   "meaning": "Meh",
+   "textbook": "Pas vraiment",
+   "who": "friends",
+   "where": "France",
+   "use": "Often said with a shrug.",
+   "example": "Le film ? Bof.",
+   "exampleTranslation": "The movie? Meh."
+  },
+  {
+   "id": "fr-x11",
+   "kind": "everyday",
+   "text": "Un truc",
+   "meaning": "A thing, something",
+   "textbook": "Une chose",
+   "who": "friends",
+   "where": "France",
+   "use": "For anything whose name you forget or do not need. \"Un machin\" works the same way.",
+   "example": "J'ai un truc à te dire.",
+   "exampleTranslation": "I have something to tell you."
+  },
+  {
+   "id": "fr-x12",
+   "kind": "everyday",
+   "text": "J'en ai marre",
+   "meaning": "I'm fed up",
+   "textbook": "Je n'en peux plus",
+   "who": "friends",
+   "where": "France and most French-speaking places",
+   "use": "Strong but not rude. Add \"de\" to say what you are fed up with.",
+   "example": "J'en ai marre de la pluie.",
+   "exampleTranslation": "I'm fed up with the rain.",
+   "avoid": [
+    "fr-x16"
+   ]
+  },
+  {
+   "id": "fr-x13",
+   "kind": "everyday",
+   "text": "Ça marche",
+   "meaning": "OK, that works",
+   "literal": "It walks",
+   "textbook": "D'accord",
+   "who": "anyone",
+   "where": "France and most French-speaking places",
+   "use": "Agrees to a plan. Waiters use it when they take your order.",
+   "example": "Demain à dix heures ? Ça marche.",
+   "exampleTranslation": "Tomorrow at ten? That works.",
+   "avoid": [
+    "fr-x04",
+    "fr-x05",
+    "fr-x03",
+    "fr-x01"
+   ]
+  },
+  {
+   "id": "fr-x14",
+   "kind": "everyday",
+   "text": "Bon courage",
+   "meaning": "Good luck with that, hang in there",
+   "literal": "Good courage",
+   "who": "anyone",
+   "where": "France and most French-speaking places",
+   "use": "For something hard or tiring, such as a long shift. \"Bonne chance\" is for luck.",
+   "example": "Tu travailles ce soir ? Bon courage !",
+   "exampleTranslation": "You're working tonight? Hang in there!"
+  },
+  {
+   "id": "fr-x15",
+   "kind": "culture",
+   "text": "Métro, boulot, dodo",
+   "meaning": "The daily grind",
+   "literal": "Metro, work, sleep",
+   "textbook": "La routine",
+   "who": "anyone",
+   "where": "France, above all Paris",
+   "use": "\"Boulot\" is slang for work and \"dodo\" is a child's word for sleep.",
+   "example": "C'est toujours métro, boulot, dodo.",
+   "exampleTranslation": "It's always the same daily grind."
+  },
+  {
+   "id": "fr-x16",
+   "kind": "culture",
+   "text": "J'ai le cafard",
+   "meaning": "I feel down",
+   "literal": "I have the cockroach",
+   "textbook": "Je suis triste",
+   "who": "friends",
+   "where": "France and most French-speaking places",
+   "use": "A low mood, often without a clear reason.",
+   "example": "J'ai le cafard le dimanche soir.",
+   "exampleTranslation": "I feel down on Sunday evenings.",
+   "avoid": [
+    "fr-x12"
+   ]
+  },
+  {
+   "id": "fr-x17",
+   "kind": "culture",
+   "text": "Il m'a posé un lapin",
+   "meaning": "He stood me up",
+   "literal": "He put down a rabbit for me",
+   "textbook": "Il n'est pas venu",
+   "who": "friends",
+   "where": "France and most French-speaking places",
+   "use": "For a date or meeting where the other person never came.",
+   "example": "J'ai attendu une heure. Il m'a posé un lapin !",
+   "exampleTranslation": "I waited an hour. He stood me up!"
+  },
+  {
+   "id": "fr-x18",
+   "kind": "culture",
+   "text": "C'est pas la mer à boire",
+   "meaning": "It's not that hard",
+   "literal": "It's not the sea to drink",
+   "textbook": "Ce n'est pas si difficile",
+   "who": "friends",
+   "where": "France and most French-speaking places",
+   "use": "In speech the \"ne\" is dropped. In writing it is \"Ce n'est pas la mer à boire\".",
+   "example": "Dix mots par jour, c'est pas la mer à boire.",
+   "exampleTranslation": "Ten words a day, it's not that hard."
+  },
+  {
+   "id": "fr-x19",
+   "kind": "culture",
+   "text": "Elle est tombée dans les pommes",
+   "meaning": "She fainted",
+   "literal": "She fell in the apples",
+   "textbook": "Elle s'est évanouie",
+   "who": "friends",
+   "where": "France and most French-speaking places",
+   "use": "Everyday and a little light. A doctor would use the textbook version.",
+   "example": "Il faisait chaud et elle est tombée dans les pommes.",
+   "exampleTranslation": "It was hot and she fainted."
+  },
+  {
+   "id": "fr-x20",
+   "kind": "culture",
+   "text": "C'est le coup de foudre",
+   "meaning": "It's love at first sight",
+   "literal": "It's the bolt of lightning",
+   "textbook": "Je suis tombé amoureux tout de suite",
+   "who": "anyone",
+   "where": "France and most French-speaking places",
+   "use": "For a person, and also for a house or a city.",
+   "example": "Paris, c'est le coup de foudre !",
+   "exampleTranslation": "Paris, it's love at first sight!"
+  }
+ ]
+}

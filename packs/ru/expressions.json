@@ -1,0 +1,307 @@
+{
+ "expressions": [
+  {
+   "id": "ru-x01",
+   "kind": "everyday",
+   "text": "Давай!",
+   "meaning": "OK! Come on! Bye!",
+   "literal": "Give!",
+   "textbook": "Хорошо",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "Agrees, encourages, or ends a phone call. \"Ну давай, пока\" means \"OK then, bye\".",
+   "example": "Давай, до завтра!",
+   "exampleTranslation": "OK, see you tomorrow!",
+   "romanization": "davay",
+   "avoid": [
+    "ru-x04",
+    "ru-x07"
+   ]
+  },
+  {
+   "id": "ru-x02",
+   "kind": "everyday",
+   "text": "Ничего",
+   "meaning": "Not bad, it's fine",
+   "literal": "Nothing",
+   "textbook": "Нормально",
+   "who": "anyone",
+   "where": "Everywhere Russian is spoken",
+   "use": "An answer to \"how are you\", or to an apology. The г sounds like a v.",
+   "example": "Как дела? Ничего, спасибо.",
+   "exampleTranslation": "How are you? Not bad, thanks.",
+   "romanization": "nichevo",
+   "avoid": [
+    "ru-x13"
+   ]
+  },
+  {
+   "id": "ru-x03",
+   "kind": "everyday",
+   "text": "Да нет",
+   "meaning": "No, not really",
+   "literal": "Yes no",
+   "textbook": "Нет",
+   "who": "anyone",
+   "where": "Everywhere Russian is spoken",
+   "use": "It means no. The \"да\" only softens it.",
+   "example": "Ты устал? Да нет.",
+   "exampleTranslation": "Are you tired? No, not really.",
+   "romanization": "da net"
+  },
+  {
+   "id": "ru-x04",
+   "kind": "everyday",
+   "text": "Ладно",
+   "meaning": "OK, all right",
+   "textbook": "Хорошо",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "Accepts something, sometimes without much joy.",
+   "example": "Ладно, я всё понял.",
+   "exampleTranslation": "OK, I get it.",
+   "romanization": "ladno",
+   "avoid": [
+    "ru-x01",
+    "ru-x07"
+   ]
+  },
+  {
+   "id": "ru-x05",
+   "kind": "everyday",
+   "text": "Круто!",
+   "meaning": "Cool!",
+   "literal": "Steeply!",
+   "textbook": "Отлично",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "The usual word for anything impressive.",
+   "example": "Это очень круто!",
+   "exampleTranslation": "That's really cool!",
+   "romanization": "kruto"
+  },
+  {
+   "id": "ru-x06",
+   "kind": "everyday",
+   "text": "Как жизнь?",
+   "meaning": "How's life?",
+   "literal": "How is life?",
+   "textbook": "Как у вас дела?",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "Expect a real answer. Russians do not usually ask it just to be polite.",
+   "example": "Привет! Как жизнь?",
+   "exampleTranslation": "Hi! How's life?",
+   "romanization": "kak zhizn'",
+   "avoid": [
+    "ru-x09"
+   ]
+  },
+  {
+   "id": "ru-x07",
+   "kind": "everyday",
+   "text": "Ага",
+   "meaning": "Yeah, uh-huh",
+   "textbook": "Да",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "The everyday yes. In a flat tone it can be sarcastic.",
+   "example": "Ага, я знаю.",
+   "exampleTranslation": "Yeah, I know.",
+   "romanization": "aga",
+   "avoid": [
+    "ru-x01",
+    "ru-x04"
+   ]
+  },
+  {
+   "id": "ru-x08",
+   "kind": "everyday",
+   "text": "Щас",
+   "meaning": "In a sec, right now",
+   "textbook": "Сейчас",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "How \"сейчас\" sounds in fast speech. Write \"сейчас\" in anything formal.",
+   "example": "Щас приду!",
+   "exampleTranslation": "I'll be there in a sec!",
+   "romanization": "shchas"
+  },
+  {
+   "id": "ru-x09",
+   "kind": "everyday",
+   "text": "Здрасьте",
+   "meaning": "Hi, hello",
+   "textbook": "Здравствуйте",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "The long greeting cut short. Fine with neighbors, too casual for an interview.",
+   "example": "Здрасьте, а мама дома?",
+   "exampleTranslation": "Hi, is your mom home?",
+   "romanization": "zdras'te",
+   "avoid": [
+    "ru-x06"
+   ]
+  },
+  {
+   "id": "ru-x10",
+   "kind": "everyday",
+   "text": "Блин!",
+   "meaning": "Darn!",
+   "literal": "Pancake!",
+   "textbook": "Какая неприятность!",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "A mild stand-in for a much ruder word that starts the same way.",
+   "example": "Блин, я забыл телефон!",
+   "exampleTranslation": "Darn, I forgot my phone!",
+   "romanization": "blin",
+   "avoid": [
+    "ru-x12"
+   ]
+  },
+  {
+   "id": "ru-x11",
+   "kind": "everyday",
+   "text": "Короче",
+   "meaning": "Long story short, so",
+   "literal": "Shorter",
+   "textbook": "В общем",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "Opens a story or cuts one short. Younger speakers use it a lot.",
+   "example": "Короче, мы не идём в кино.",
+   "exampleTranslation": "Long story short, we're not going to the movies.",
+   "romanization": "koroche"
+  },
+  {
+   "id": "ru-x12",
+   "kind": "everyday",
+   "text": "Жесть",
+   "meaning": "That's brutal",
+   "literal": "Tin",
+   "textbook": "Это ужасно",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "A reaction to something harsh or shocking.",
+   "example": "Минус тридцать? Жесть!",
+   "exampleTranslation": "Minus thirty? That's brutal!",
+   "romanization": "zhest'",
+   "avoid": [
+    "ru-x10"
+   ]
+  },
+  {
+   "id": "ru-x13",
+   "kind": "everyday",
+   "text": "Не за что",
+   "meaning": "You're welcome, don't mention it",
+   "literal": "There is nothing for it",
+   "textbook": "Пожалуйста",
+   "who": "anyone",
+   "where": "Everywhere Russian is spoken",
+   "use": "The easy answer to \"спасибо\".",
+   "example": "Спасибо! Не за что.",
+   "exampleTranslation": "Thank you! Don't mention it.",
+   "romanization": "ne za chto",
+   "avoid": [
+    "ru-x02"
+   ]
+  },
+  {
+   "id": "ru-x14",
+   "kind": "culture",
+   "text": "С лёгким паром!",
+   "meaning": "Hope you enjoyed your bath",
+   "literal": "With light steam!",
+   "who": "anyone",
+   "where": "Everywhere Russian is spoken",
+   "use": "Said to someone who has just come out of the sauna, bath or shower.",
+   "example": "С лёгким паром! Хочешь чаю?",
+   "exampleTranslation": "Hope you enjoyed your bath! Want some tea?",
+   "romanization": "s lyogkim parom"
+  },
+  {
+   "id": "ru-x15",
+   "kind": "culture",
+   "text": "Ни пуха ни пера!",
+   "meaning": "Break a leg!",
+   "literal": "Neither down nor feather!",
+   "textbook": "Удачи!",
+   "who": "anyone",
+   "where": "Everywhere Russian is spoken",
+   "use": "Luck before an exam. The answer is \"К чёрту!\" (to the devil), and saying thank you is bad luck.",
+   "example": "У тебя экзамен? Ни пуха ни пера!",
+   "exampleTranslation": "You have an exam? Break a leg!",
+   "romanization": "ni pukha ni pera"
+  },
+  {
+   "id": "ru-x16",
+   "kind": "culture",
+   "text": "Первый блин комом",
+   "meaning": "The first try never works",
+   "literal": "The first pancake is a lump",
+   "who": "anyone",
+   "where": "Everywhere Russian is spoken",
+   "use": "Comfort after a failed first attempt.",
+   "example": "Ничего, первый блин комом.",
+   "exampleTranslation": "It's OK, the first try never works.",
+   "romanization": "pervyy blin komom"
+  },
+  {
+   "id": "ru-x17",
+   "kind": "culture",
+   "text": "Не вешай мне лапшу на уши",
+   "meaning": "Don't lie to me",
+   "literal": "Don't hang noodles on my ears",
+   "textbook": "Не обманывай меня",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "When someone is telling you nonsense.",
+   "example": "Я всё знаю. Не вешай мне лапшу на уши!",
+   "exampleTranslation": "I know everything. Don't lie to me!",
+   "romanization": "ne veshay mne lapshu na ushi"
+  },
+  {
+   "id": "ru-x18",
+   "kind": "culture",
+   "text": "Когда рак на горе свистнет",
+   "meaning": "When pigs fly",
+   "literal": "When the crayfish whistles on the mountain",
+   "textbook": "Никогда",
+   "who": "friends",
+   "where": "Everywhere Russian is spoken",
+   "use": "A joking way to say never.",
+   "example": "Он придёт, когда рак на горе свистнет.",
+   "exampleTranslation": "He'll come when pigs fly.",
+   "romanization": "kogda rak na gore svistnet"
+  },
+  {
+   "id": "ru-x19",
+   "kind": "culture",
+   "text": "В гостях хорошо, а дома лучше",
+   "meaning": "There's no place like home",
+   "literal": "Visiting is good, but home is better",
+   "who": "anyone",
+   "where": "Everywhere Russian is spoken",
+   "use": "Said on getting home after a trip.",
+   "example": "Наконец мы дома! В гостях хорошо, а дома лучше.",
+   "exampleTranslation": "We're home at last! There's no place like home.",
+   "romanization": "v gostyakh khorosho, a doma luchshe"
+  },
+  {
+   "id": "ru-x20",
+   "kind": "culture",
+   "text": "Тише едешь, дальше будешь",
+   "meaning": "Slow and steady wins the race",
+   "literal": "Ride more quietly and you will get farther",
+   "textbook": "Не спеши",
+   "who": "anyone",
+   "where": "Everywhere Russian is spoken",
+   "use": "Advice to someone in a hurry.",
+   "example": "Не спеши! Тише едешь, дальше будешь.",
+   "exampleTranslation": "Don't rush! Slow and steady wins the race.",
+   "romanization": "tishe yedesh', dal'she budesh'"
+  }
+ ]
+}

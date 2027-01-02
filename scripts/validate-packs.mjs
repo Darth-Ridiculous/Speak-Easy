@@ -141,7 +141,17 @@ function checkPack(entry) {
     }
     unique(talks.conversations, (t) => t.id, `${entry.id} conversation ids`);
   }
-  console.log(`${entry.id}: ${talks?.conversations.length || 0} conversations, ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
+  const expressions = load(meta.expressions)?.expressions || [];
+  for (const x of expressions) {
+    for (const key of ['id', 'text', 'meaning', 'where', 'use', 'example', 'exampleTranslation']) if (!isText(x[key])) fail(x.id, `${key} is missing`);
+    if (!['everyday', 'culture'].includes(x.kind)) fail(x.id, 'kind must be everyday or culture');
+    if (!['anyone', 'friends'].includes(x.who)) fail(x.id, 'who must be anyone or friends');
+    for (const id of x.avoid || []) if (!expressions.some((o) => o.id === id)) fail(x.id, `avoid lists ${id}, which does not exist`);
+    if (expressions.length - 1 - (x.avoid?.length || 0) < 3) fail(x.id, 'too few other expressions for a quiz');
+  }
+  unique(expressions, (x) => x.id, `${entry.id} expression ids`);
+  unique(expressions, (x) => x.meaning, `${entry.id} expression meanings`);
+  console.log(`${entry.id}: ${expressions.length} expressions, ${talks?.conversations.length || 0} conversations, ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
 }
 
 // Every file the service worker precaches must exist, or offline support fails to install.

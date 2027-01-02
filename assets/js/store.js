@@ -44,8 +44,9 @@ function emptyProgress() {
     tests: [], // skill tests, oldest first
     listening: [], // listening tests, oldest first
     talks: {}, // conversation id: date finished
+    expressions: {}, // expression id: date first seen
     best: {}, // game id: highest score
-    today: { date: null, listened: false, spoke: false }, // the daily session
+    today: { date: null, listened: false, spoke: false, expression: false }, // the daily session
     newToday: { date: null, count: 0 },
   };
 }
@@ -103,9 +104,15 @@ function sanitize(raw) {
       }));
     clean.listening = (Array.isArray(p.listening) ? p.listening : []).filter((t) => isObject(t) && isDate(t.date))
       .slice(-TESTS_KEPT).map((t) => ({ date: t.date, right: count(t.right), of: count(t.of) }));
+    for (const [id, date] of Object.entries(isObject(p.expressions) ? p.expressions : {})) if (isDate(date)) clean.expressions[id] = date;
     for (const [game, score] of Object.entries(isObject(p.best) ? p.best : {})) clean.best[game] = count(score);
     if (isObject(p.today) && isDate(p.today.date)) {
-      clean.today = { date: p.today.date, listened: p.today.listened === true, spoke: p.today.spoke === true };
+      clean.today = {
+        date: p.today.date,
+        listened: p.today.listened === true,
+        spoke: p.today.spoke === true,
+        expression: p.today.expression === true,
+      };
     }
     for (const [talk, date] of Object.entries(isObject(p.talks) ? p.talks : {})) {
       if (isDate(date)) clean.talks[talk] = date;
@@ -325,6 +332,14 @@ export function declineReminder() {
   save();
 }
 
+export function seeExpression(id, expression) {
+  const { expressions } = langProgress(id);
+  if (Object.hasOwn(expressions, expression)) return;
+  expressions[expression] = todayStr();
+  recordActivity();
+  save();
+}
+
 /** Keeps a game score if it is the best so far. */
 export function saveScore(id, game, score) {
   const { best } = langProgress(id);
@@ -336,14 +351,16 @@ export function saveScore(id, game, score) {
 export function startToday(id) {
   const progress = langProgress(id);
   if (progress.today.date === todayStr()) return;
-  progress.today = { date: todayStr(), listened: false, spoke: false };
+  progress.today = {
+    date: todayStr(), listened: false, spoke: false, expression: false,
+  };
   save();
 }
 
-/** Marks the 'listen' or 'speak' part of today's session as done. */
+/** Marks the 'listened', 'spoke' or 'expression' part of today's session as done. */
 export function finishTodayPart(id, part) {
   startToday(id);
-  langProgress(id).today[part === 'listen' ? 'listened' : 'spoke'] = true;
+  langProgress(id).today[part] = true;
   save();
 }
 
