@@ -23,7 +23,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Short stories that open as the word count grows, with a meaning for every word
 - Traditional songs with lyrics, translations and tunes played by the browser, and links to modern songs with words to listen for
 - Pronunciation through the device's own voices, at normal and slow speed
-- A placement quiz so known words are skipped
+- A placement quiz so known words are skipped, and “I already know this” on new words after the basics
 - One language per session; progress is stored on the device
 - Report a mistake in a word, story, conversation, expression or song, with an optional correction. The report holds the item and the note, no name or account, and waits on the device until it can be sent. Reports go to a Google Apps Script (`scripts/report-inbox.gs`) once its address is set as `REPORT_URL` in `assets/js/report.js`
 
