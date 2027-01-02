@@ -243,6 +243,7 @@ const day = (n) => {
   await click(p, /report a mistake/i);
   await p.locator('dialog textarea').fill('should be hi');
   await p.locator('dialog button.primary').click();
+  await p.waitForTimeout(250);
   await p.goto(U + '#/settings/reports');
   await p.waitForTimeout(150);
   t = await txt(p);
