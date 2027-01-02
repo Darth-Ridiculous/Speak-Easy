@@ -54,6 +54,8 @@ const day = (n) => {
     p.setDefaultTimeout(5000);
     p.on('pageerror', (e) => errs.push('PAGEERROR ' + e.message));
     p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+    // The quote of the day would otherwise open every test.
+    if (state) state.quotes ??= { shown: day(0) };
     if (state)
       await ctx.addInitScript((s) => {
         if (!localStorage.getItem('speakeasy.v1')) localStorage.setItem('speakeasy.v1', s);

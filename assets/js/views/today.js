@@ -22,6 +22,7 @@ import { expressionStep, newExpression } from './expressions.js';
 import { freshTalk } from './talk.js';
 import { weakValue } from './weak.js';
 import { weakDue } from '../weak.js';
+import { quoteOfDay } from '../quotes.js';
 
 const PARTS = { listen: 'listened', speak: 'spoke', expression: 'expression' }; // as saved for today
 
@@ -134,6 +135,7 @@ export function homeView(ctx, { switcher, notice }) {
   const step = nextStep(pack);
   const latest = abilities(pack, progress).filter((a) => a.done).at(-1);
   const upcoming = nextAbility(pack, progress);
+  const quote = quoteOfDay(pack, store.getState().quotes.off);
   let ability = '';
   if (latest) ability = `You can ${latest.text}`;
   else if (upcoming) ability = `First goal: ${upcoming.text}`;
@@ -149,6 +151,7 @@ export function homeView(ctx, { switcher, notice }) {
     el('section', { class: 'posters' }, el('h2', {}, 'Also for you'), cards(
       extras(pack).filter((x) => x.route !== step.route)
         .map((x) => card(x.art, [x.label, x.sub ? el('span', { class: 'sub' }, x.sub) : null], x.value, () => go(x.route), { wide: true })),
+      quote && card('expressions', 'Quote of the day', quote.by || 'Proverb', () => go('quote'), { wide: true }),
       card('progress', ability || 'See what you have learned', `${count(learned, 'word')} so far`, () => go('progress'), { wide: true }),
     )),
     notice,

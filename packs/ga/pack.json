@@ -24,5 +24,6 @@
  "conversations": "conversations.json",
  "expressions": "expressions.json",
  "abilities": "abilities.json",
- "songs": "songs.json"
+ "songs": "songs.json",
+ "quotes": "quotes.json"
 }

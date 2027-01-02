@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { matchReply } from '../assets/js/talk.js';
 import { parseNotes } from '../assets/js/tune.js';
+import { QUOTE_KINDS } from '../assets/js/quotes.js';
 import { meanings, readingOf, splitLine } from '../assets/js/stories.js';
 
 const POS = new Set(['noun', 'verb', 'adj', 'adv', 'pron', 'prep', 'conj', 'det', 'num', 'interj', 'phrase']);
@@ -169,12 +170,22 @@ function checkPack(entry) {
     if (t.after === undefined && !abilities.some((a) => a.talk === t.id)) fail(t.id, 'needs after, or an ability that opens it');
   }
   unique(abilities, (a) => a.id, `${entry.id} ability ids`);
+  const quotes = load(meta.quotes)?.quotes || [];
+  for (const q of quotes) {
+    for (const key of ['id', 'text', 'translation']) if (!isText(q[key])) fail(q.id, `${key} is missing`);
+    if (!Object.hasOwn(QUOTE_KINDS, q.kind)) fail(q.id, `unknown kind "${q.kind}"`);
+    if (q.kind !== 'proverb' && !(isText(q.by) && isText(q.source))) fail(q.id, 'needs by and source');
+    if (['stoic', 'zen'].includes(q.kind) && !isText(q.from)) fail(q.id, 'needs from, the language it was first written in');
+  }
+  unique(quotes, (q) => q.id, `${entry.id} quote ids`);
+  unique(quotes, (q) => q.text, `${entry.id} quotes`);
   const sounds = load(meta.readings)?.words;
   if (sounds) {
     const texts = [
       ...cards.flatMap((c) => [c.word, c.sentence]),
       ...(letters || []).map((l) => l.example?.word),
       ...expressions.flatMap((x) => [x.text, x.example]),
+      ...quotes.map((q) => q.text),
       ...(reading?.stories || []).flatMap((s) => [s.title, ...s.lines.map((l) => l.text)]),
       ...(talks?.conversations || []).flatMap((t) => t.turns)
         .flatMap((turn) => [turn.text, ...turn.replies.flatMap((r) => [r.text, r.answer])]),
@@ -200,7 +211,7 @@ function checkPack(entry) {
     for (const key of ['title', 'artist', 'about']) if (!isText(song[key])) fail(`${entry.id} modern song`, `${key} is missing`);
     if (!song.words?.length || song.words.some((w) => !isText(w.text) || !isText(w.meaning))) fail(song.title, 'needs words with meanings');
   }
-  console.log(`${entry.id}: ${music?.songs.length || 0} songs, ${expressions.length} expressions, ${talks?.conversations.length || 0} conversations, ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
+  console.log(`${entry.id}: ${music?.songs.length || 0} songs, ${expressions.length} expressions, ${quotes.length} quotes, ${talks?.conversations.length || 0} conversations, ${reading?.stories.length || 0} stories, ${cards.length} cards, ${Object.keys(verbs?.verbs || {}).length} verbs, ${letters?.length || 0} letters`);
 }
 
 // Every file the service worker precaches must exist, or offline support fails to install.

@@ -1,0 +1,144 @@
+{
+ "quotes": [
+  {
+   "id": "ru-q01",
+   "kind": "proverb",
+   "text": "Глаза боятся, а руки делают.",
+   "translation": "The eyes are afraid, but the hands get it done.",
+   "romanization": "glaza boyatsya, a ruki delayut"
+  },
+  {
+   "id": "ru-q02",
+   "kind": "stoic",
+   "text": "Мы не решаемся не потому, что трудно. Трудно потому, что мы не решаемся.",
+   "translation": "It is not because things are difficult that we do not dare. They are difficult because we do not dare.",
+   "by": "Seneca",
+   "source": "Letters to Lucilius, 104",
+   "from": "Latin",
+   "romanization": "my ne reshayemsya ne potomu, chto trudno. trudno potomu, chto my ne reshayemsya"
+  },
+  {
+   "id": "ru-q03",
+   "kind": "author",
+   "text": "Сердце в будущем живёт.",
+   "translation": "The heart lives in the future.",
+   "by": "Alexander Pushkin",
+   "source": "If life deceives you, 1825",
+   "romanization": "serdtse v budushchem zhivyot"
+  },
+  {
+   "id": "ru-q04",
+   "kind": "zen",
+   "text": "Каждый день — хороший день.",
+   "translation": "Every day is a good day.",
+   "by": "Yunmen",
+   "source": "Blue Cliff Record, case 6",
+   "from": "Chinese",
+   "romanization": "kazhdyy den' — khoroshiy den'"
+  },
+  {
+   "id": "ru-q05",
+   "kind": "proverb",
+   "text": "Терпение и труд всё перетрут.",
+   "translation": "Patience and work will get through anything.",
+   "romanization": "terpeniye i trud vsyo peretrut"
+  },
+  {
+   "id": "ru-q06",
+   "kind": "stoic",
+   "text": "Я начал быть другом самому себе.",
+   "translation": "I have begun to be a friend to myself.",
+   "by": "Seneca",
+   "source": "Letters to Lucilius, 6",
+   "from": "Latin",
+   "romanization": "ya nachal byt' drugom samomu sebe"
+  },
+  {
+   "id": "ru-q07",
+   "kind": "proverb",
+   "text": "Москва не сразу строилась.",
+   "translation": "Moscow was not built all at once.",
+   "romanization": "moskva ne srazu stroilas'"
+  },
+  {
+   "id": "ru-q08",
+   "kind": "zen",
+   "text": "Моя чудесная сила — носить воду и дрова.",
+   "translation": "My miraculous power: drawing water and carrying firewood.",
+   "by": "Layman Pang",
+   "source": "The Recorded Sayings of Layman Pang",
+   "from": "Chinese",
+   "romanization": "moya chudesnaya sila — nosit' vodu i drova"
+  },
+  {
+   "id": "ru-q09",
+   "kind": "proverb",
+   "text": "Век живи, век учись.",
+   "translation": "Live a lifetime, learn a lifetime.",
+   "romanization": "vek zhivi, vek uchis'"
+  },
+  {
+   "id": "ru-q10",
+   "kind": "stoic",
+   "text": "Ничто великое не возникает сразу, даже гроздь винограда или инжир.",
+   "translation": "Nothing great comes into being all at once, not even a bunch of grapes or a fig.",
+   "by": "Epictetus",
+   "source": "Discourses, book 1, chapter 15",
+   "from": "Greek",
+   "romanization": "nichto velikoye ne voznikayet srazu, dazhe grozd' vinograda ili inzhir"
+  },
+  {
+   "id": "ru-q11",
+   "kind": "author",
+   "text": "День веселья, верь, настанет.",
+   "translation": "A day of joy will come, believe me.",
+   "by": "Alexander Pushkin",
+   "source": "If life deceives you, 1825",
+   "romanization": "den' vesel'ya, ver', nastanet"
+  },
+  {
+   "id": "ru-q12",
+   "kind": "zen",
+   "text": "У великого Пути нет ворот. К нему ведут тысячи дорог.",
+   "translation": "The great Way has no gate. A thousand roads lead to it.",
+   "by": "Wumen",
+   "source": "The Gateless Barrier, preface, 1228",
+   "from": "Chinese",
+   "romanization": "u velikogo puti net vorot. k nemu vedut tysyachi dorog"
+  },
+  {
+   "id": "ru-q13",
+   "kind": "proverb",
+   "text": "Вода камень точит.",
+   "translation": "Water wears away stone.",
+   "romanization": "voda kamen' tochit"
+  },
+  {
+   "id": "ru-q14",
+   "kind": "stoic",
+   "text": "Загляни в себя. Там источник добра, и он всегда будет бить, если не перестанешь копать.",
+   "translation": "Look within. The spring of good is there, and it will always flow if you keep digging.",
+   "by": "Marcus Aurelius",
+   "source": "Meditations, book 7",
+   "from": "Greek",
+   "romanization": "zaglyani v sebya. tam istochnik dobra, i on vsegda budet bit', yesli ne perestanesh' kopat'"
+  },
+  {
+   "id": "ru-q15",
+   "kind": "proverb",
+   "text": "Лиха беда начало.",
+   "translation": "The beginning is the hardest part.",
+   "romanization": "likha beda nachalo"
+  },
+  {
+   "id": "ru-q16",
+   "kind": "zen",
+   "text": "Обычный ум и есть Путь.",
+   "translation": "Ordinary mind is the Way.",
+   "by": "Nanquan",
+   "source": "The Gateless Barrier, case 19",
+   "from": "Chinese",
+   "romanization": "obychnyy um i yest' put'"
+  }
+ ]
+}

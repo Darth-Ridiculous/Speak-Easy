@@ -1,4 +1,5 @@
 import { todayStr, addDays, daysBetween } from './util.js';
+import { QUOTE_KINDS } from './quotes.js';
 
 const KEY = 'speakeasy.v1';
 const TYPED_MODES = ['off', 'familiar', 'always'];
@@ -42,6 +43,7 @@ function emptyState() {
     away: { date: null, days: 0 }, // the last return after a long break
     reminder: { declined: false, time: null, words: true },
     flags: {}, // cards marked before reports could be sent
+    quotes: { daily: true, off: [], shown: null }, // the daily quote, see quotes.js
     reports: [], // mistake reports, oldest first, see report.js
     activity: {}, // date: { seconds, words, done }, all languages together
   };
@@ -195,6 +197,15 @@ function sanitize(raw) {
   }
   for (const [id, date] of Object.entries(isObject(raw.flags) ? raw.flags : {})) {
     if (isDate(date)) out.flags[id] = date;
+  }
+  if (isObject(raw.quotes)) {
+    const { daily, off, shown } = raw.quotes;
+    const hidden = Object.keys(QUOTE_KINDS).filter((kind) => Array.isArray(off) && off.includes(kind));
+    out.quotes = {
+      daily: daily !== false,
+      off: hidden.length < Object.keys(QUOTE_KINDS).length ? hidden : [],
+      shown: isDate(shown) ? shown : null,
+    };
   }
   out.reports = trimReports((Array.isArray(raw.reports) ? raw.reports : []).filter(isObject)
     .map((r) => ({ ...clipReport(r), sent: r.sent === true }))
@@ -457,6 +468,28 @@ export function backupDue(risky = false) {
   if (backup.snoozed && addDays(backup.snoozed, SNOOZE_DAYS) > today) return false;
   if (backup.last) return addDays(backup.last, risky ? RISKY_DAYS : BACKUP_DAYS) <= today;
   return addDays(backup.since, risky ? RISKY_FIRST_DAYS : BACKUP_DAYS) <= today;
+}
+
+/** True until today's quote has been shown at launch, unless turned off. */
+export const quoteDue = () => state.quotes.daily && state.quotes.shown !== todayStr();
+
+export function quoteShown() {
+  state.quotes.shown = todayStr();
+  save();
+}
+
+export function setDailyQuote(on) {
+  state.quotes.daily = on;
+  save();
+}
+
+/** Shows or hides one kind of quote. The last kind stays on. */
+export function setQuoteKind(kind, on) {
+  const off = state.quotes.off.filter((k) => k !== kind);
+  if (!on) off.push(kind);
+  if (off.length >= Object.keys(QUOTE_KINDS).length) return;
+  state.quotes.off = off;
+  save();
 }
 
 export const installDismissed = () => state.installDismissed;

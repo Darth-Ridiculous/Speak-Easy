@@ -1,0 +1,48 @@
+{
+ "quotes": [
+  {
+   "id": "ga-q01",
+   "kind": "proverb",
+   "text": "Tús maith leath na hoibre.",
+   "translation": "A good start is half the work."
+  },
+  {
+   "id": "ga-q03",
+   "kind": "author",
+   "text": "Anois teacht an earraigh, beidh an lá ag dul chun síneadh.",
+   "translation": "Now that spring is coming, the day will be getting longer.",
+   "by": "Antoine Ó Raifteirí",
+   "source": "Anois teacht an earraigh, passed on by word of mouth"
+  },
+  {
+   "id": "ga-q05",
+   "kind": "proverb",
+   "text": "De réir a chéile a thógtar na caisleáin.",
+   "translation": "Castles are built little by little."
+  },
+  {
+   "id": "ga-q07",
+   "kind": "proverb",
+   "text": "Bíonn gach tús lag.",
+   "translation": "Every beginning is weak."
+  },
+  {
+   "id": "ga-q09",
+   "kind": "proverb",
+   "text": "Cleachtadh a dhéanann máistreacht.",
+   "translation": "Practice makes perfect."
+  },
+  {
+   "id": "ga-q11",
+   "kind": "proverb",
+   "text": "Ní neart go cur le chéile.",
+   "translation": "There is no strength without working together."
+  },
+  {
+   "id": "ga-q13",
+   "kind": "proverb",
+   "text": "Beatha teanga í a labhairt.",
+   "translation": "The life of a language is to speak it."
+  }
+ ]
+}

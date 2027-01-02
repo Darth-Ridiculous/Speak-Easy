@@ -71,6 +71,8 @@ module.exports = async (body) => {
     p.setDefaultTimeout(4000);
     p.on('pageerror', (e) => errs.push(name + ' ' + e.message));
     p.on('console', (m) => m.type() === 'error' && errs.push(name + ' ' + m.text()));
+    // The quote of the day would otherwise open every test.
+    if (state && !o.quote) state.quotes = { ...state.quotes, shown: day(0) };
     if (state) await ctx.addInitScript((s) => localStorage.setItem('speakeasy.v1', s), JSON.stringify(state));
     try {
       await p.goto(U + (o.route || ''));
