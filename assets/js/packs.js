@@ -32,6 +32,12 @@ async function optional(path, packUrl) {
   }
 }
 
+/** Replies in a word file saved before they had ids were known by position, which is what those ids are. */
+const labelled = (talk) => ({
+  ...talk,
+  turns: talk.turns.map((turn, i) => ({ ...turn, replies: turn.replies.map((r, j) => ({ id: `${i}:${j}`, ...r })) })),
+});
+
 async function loadPack(entry) {
   const packUrl = new URL(entry.path, document.baseURI);
   const meta = await fetchJson(packUrl);
@@ -90,7 +96,7 @@ async function loadPack(entry) {
     // True when learners cannot read the script yet, so letters come before words.
     newScript: Boolean(alphabet?.letters?.length) && !alphabet.familiar,
     stories: reading?.stories || [],
-    conversations: talks?.conversations || [],
+    conversations: (talks?.conversations || []).map(labelled),
     expressions: (spoken?.expressions || []).map((x) => withReading(x, x.text)),
     quotes: (sayings?.quotes || []).map((q) => withReading(q, q.text)),
     abilities: skills?.abilities || [],

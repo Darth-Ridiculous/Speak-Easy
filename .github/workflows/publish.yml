@@ -22,6 +22,7 @@ jobs:
       - run: node scripts/validate-packs.mjs
       - run: for f in sw.js assets/js/*.js assets/js/views/*.js; do node --check "$f"; done
       - run: node scripts/check-version.mjs
+      - run: node scripts/check-labels.mjs
       - run: npm install && npx playwright install --with-deps --only-shell chromium
         working-directory: tests
       - run: node tests/run.mjs

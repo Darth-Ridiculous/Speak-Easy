@@ -47,6 +47,7 @@ Teach what people say, not what a textbook says. In `expressions`, give the `tex
 
 - Each proves an ability, so its replies use that ability's words.
 - `keys` decide which reply was heard and the first match wins, so put "no" before "yes" and the specific before the general. Each suggested reply must be recognized as itself; the checker tests this.
+- Give each reply an `id`, unique in its conversation, such as `"0:1"`. Learners' weak spots are saved under it. Keep it when a reply is moved or corrected, never use one again, and when a reply is removed add its id to the conversation's `retired` list. `node scripts/check-labels.mjs` checks this.
 - Mark names and other personal answers `personal`.
 - Do not assume the learner's gender. Where the language forces it, give both forms as replies.
 

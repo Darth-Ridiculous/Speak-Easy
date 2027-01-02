@@ -11,9 +11,10 @@ Replace `xx` with the language id.
 
 ```
 node scripts/validate-packs.mjs
+node scripts/check-labels.mjs
 ```
 
-It finds missing fields, duplicates, unknown ids, gaps that do not fit, and words in stories without a meaning. It cannot tell whether the language is right.
+The second checks that conversation replies kept their ids, after a correction too. The first finds missing fields, duplicates, unknown ids, gaps that do not fit, and words in stories without a meaning. It cannot tell whether the language is right.
 
 ## 2. The app
 

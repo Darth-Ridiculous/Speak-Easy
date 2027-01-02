@@ -120,7 +120,7 @@ function turnView({ pack, render }, talk) {
     if (!helped) session.unaided += 1;
     // Without speech checking every reply is tapped, which says nothing about what is hard.
     if (!isBlocked() && !reply.personal) {
-      store.noteSaid(pack.id, replyKey(talk, turn, reply), !helped);
+      store.noteSaid(pack.id, replyKey(talk, reply), !helped);
       if (helped) session.weak += 1;
     }
     session.feedback = heard

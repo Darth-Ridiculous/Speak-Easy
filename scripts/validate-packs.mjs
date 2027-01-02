@@ -136,6 +136,12 @@ function checkPack(entry) {
     for (const talk of talks.conversations) {
       for (const key of ['id', 'title', 'titleTranslation', 'partner', 'setting']) if (!isText(talk[key])) fail(talk.id, `${key} is missing`);
       if (talk.after !== undefined && (!Number.isInteger(talk.after) || talk.after < 0 || talk.after > cards.length)) fail(talk.id, 'after must be a number of words in this pack');
+      const labels = talk.turns.flatMap((turn) => turn.replies || []);
+      for (const { id, text } of labels) {
+        if (!isText(id) || !/^[\w:-]+$/.test(id)) fail(talk.id, `"${text}" needs an id`);
+        if (talk.retired?.includes(id)) fail(talk.id, `reply id ${id} belonged to a removed reply`);
+      }
+      unique(labels.map(({ id, text }) => ({ key: id, id: `"${text}"` })), (r) => r.key, `${talk.id} reply ids`);
       for (const turn of talk.turns) {
         for (const key of ['text', 'translation', 'goal']) if (!isText(turn[key])) fail(talk.id, `a turn has no ${key}`);
         if (!turn.replies?.length) fail(talk.id, `no replies to "${turn.text}"`);

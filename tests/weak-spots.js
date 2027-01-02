@@ -171,6 +171,29 @@ suite(
         },
         { init: rec },
       ),
+      home('wedited', W(60, { 'reply:es-t0:1:0': { days: 1, last: day(-1) } }), async (p) => {
+        const weak = async (change) => {
+          await p.context().route('**/packs/es/conversations.json', (route) => {
+            const data = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../packs/es/conversations.json')));
+            change(data.conversations.find((t) => t.id === 'es-t0').turns);
+            return route.fulfill({ json: data });
+          });
+          await p.reload();
+          await p.locator('main h1').waitFor();
+          await nav(p, '#/weak');
+          return main(p);
+        };
+        let reply;
+        const plain = await weak((turns) => { reply = turns[1].replies[0].translation; });
+        ok(plain.includes(reply), 'a weak spot saved before replies had ids: ' + reply);
+        const edited = await weak((turns) => {
+          turns[1].replies.unshift({ id: 'new', text: 'Otra.', translation: 'Something new.', keys: ['otra'] });
+          turns.unshift({ text: 'Hola.', translation: 'Hi.', goal: 'Greet.', replies: [{ id: 'hi', text: 'Hola.', translation: 'Hi.', keys: ['hola'] }] });
+        });
+        ok(edited.includes(reply) && !/Something new/.test(edited), 'stays with its reply when others are added before it');
+        const old = await weak((turns) => turns.forEach((t) => t.replies.forEach((r) => { delete r.id; })));
+        ok(old.includes(reply), 'and with word files saved before replies had ids');
+      }),
       home(
         'wbad',
         W(60, {

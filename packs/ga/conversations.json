@@ -18,6 +18,7 @@
      "goal": "Say how you are.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Níl mé go maith.",
        "translation": "I'm not well.",
        "keys": [
@@ -28,6 +29,7 @@
        "answerTranslation": "Oh, that's a pity."
       },
       {
+       "id": "0:1",
        "text": "Tá mé go maith, go raibh maith agat.",
        "translation": "I'm well, thank you.",
        "keys": [
@@ -46,6 +48,7 @@
      "goal": "Say “Is mise” and your name.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Is mise Alex.",
        "translation": "I'm Alex.",
        "keys": [
@@ -65,6 +68,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Níor mhaith, go raibh maith agat.",
        "translation": "No, thank you.",
        "keys": [
@@ -74,6 +78,7 @@
        "answerTranslation": "All right."
       },
       {
+       "id": "2:1",
        "text": "Ba mhaith, le do thoil.",
        "translation": "Yes, please.",
        "keys": [
@@ -91,6 +96,7 @@
      "goal": "Say goodbye.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Slán go fóill!",
        "translation": "Bye for now!",
        "keys": [
@@ -115,6 +121,7 @@
      "goal": "Order tea or coffee.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Ba mhaith liom tae.",
        "translation": "I would like tea.",
        "keys": [
@@ -124,6 +131,7 @@
        "answerTranslation": "Tea, of course."
       },
       {
+       "id": "0:1",
        "text": "Ba mhaith liom caife.",
        "translation": "I would like coffee.",
        "keys": [
@@ -140,6 +148,7 @@
      "goal": "Say what you want in it.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Bainne, gan siúcra.",
        "translation": "Milk, no sugar.",
        "keys": [
@@ -150,6 +159,7 @@
        "answerTranslation": "All right."
       },
       {
+       "id": "1:1",
        "text": "Bainne agus siúcra, le do thoil.",
        "translation": "Milk and sugar, please.",
        "keys": [
@@ -167,6 +177,7 @@
      "goal": "Say no, or order some food.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Níl, go raibh maith agat.",
        "translation": "No, thank you.",
        "keys": [
@@ -176,6 +187,7 @@
        "answerTranslation": "No problem."
       },
       {
+       "id": "2:1",
        "text": "Tá. Arán agus cáis, le do thoil.",
        "translation": "Yes. Bread and cheese, please.",
        "keys": [
@@ -194,6 +206,7 @@
      "goal": "Pay, or ask how much it was.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Gabh mo leithscéal, cé mhéad?",
        "translation": "Excuse me, how much?",
        "keys": [
@@ -204,6 +217,7 @@
        "answerTranslation": "Four euros."
       },
       {
+       "id": "3:1",
        "text": "Seo duit. Slán!",
        "translation": "Here you are. Goodbye!",
        "keys": [
@@ -230,6 +244,7 @@
      "goal": "Say one or two tickets.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Dhá thicéad, le do thoil.",
        "translation": "Two tickets, please.",
        "keys": [
@@ -240,6 +255,7 @@
        "answerTranslation": "Two tickets. Good."
       },
       {
+       "id": "0:1",
        "text": "Ticéad amháin, le do thoil.",
        "translation": "One ticket, please.",
        "keys": [
@@ -257,6 +273,7 @@
      "goal": "Choose a time.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Ar a seacht, le do thoil.",
        "translation": "At seven, please.",
        "keys": [
@@ -266,6 +283,7 @@
        "answerTranslation": "At seven. All right."
       },
       {
+       "id": "1:1",
        "text": "Ar a naoi, le do thoil.",
        "translation": "At nine, please.",
        "keys": [
@@ -282,6 +300,7 @@
      "goal": "Pay, or say that it is expensive.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Tá sé daor!",
        "translation": "It's expensive!",
        "keys": [
@@ -291,6 +310,7 @@
        "answerTranslation": "I'm sorry!"
       },
       {
+       "id": "2:1",
        "text": "Seo duit.",
        "translation": "Here you are.",
        "keys": [
@@ -307,6 +327,7 @@
      "goal": "Say no, or ask where the toilet is.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Níl, go raibh maith agat.",
        "translation": "No, thank you.",
        "keys": [
@@ -316,6 +337,7 @@
        "answerTranslation": "Enjoy it!"
       },
       {
+       "id": "3:1",
        "text": "Cá bhfuil an leithreas?",
        "translation": "Where is the toilet?",
        "keys": [
@@ -342,6 +364,7 @@
      "goal": "Say who you have.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Níl deartháir ná deirfiúr agam.",
        "translation": "I have no brother or sister.",
        "keys": [
@@ -351,6 +374,7 @@
        "answerTranslation": "I see."
       },
       {
+       "id": "0:1",
        "text": "Tá deartháir agam.",
        "translation": "I have a brother.",
        "keys": [
@@ -360,6 +384,7 @@
        "answerTranslation": "Nice!"
       },
       {
+       "id": "0:2",
        "text": "Tá deirfiúr agam.",
        "translation": "I have a sister.",
        "keys": [
@@ -376,6 +401,7 @@
      "goal": "Greet her.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Deas bualadh leat.",
        "translation": "Nice to meet you.",
        "keys": [
@@ -386,6 +412,7 @@
        "answerTranslation": "Welcome!"
       },
       {
+       "id": "1:1",
        "text": "Dia duit.",
        "translation": "Hello.",
        "keys": [
@@ -403,6 +430,7 @@
      "goal": "Say where they live.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Tá siad ina gcónaí i Meiriceá.",
        "translation": "They live in America.",
        "keys": [
@@ -422,6 +450,7 @@
      "goal": "Say no, or say who you have.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Níl páistí agam.",
        "translation": "I don't have children.",
        "keys": [
@@ -431,6 +460,7 @@
        "answerTranslation": "I see."
       },
       {
+       "id": "3:1",
        "text": "Tá mac agam.",
        "translation": "I have a son.",
        "keys": [
@@ -440,6 +470,7 @@
        "answerTranslation": "Lovely!"
       },
       {
+       "id": "3:2",
        "text": "Tá iníon agam.",
        "translation": "I have a daughter.",
        "keys": [
@@ -465,6 +496,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Níl, beidh mé ag obair.",
        "translation": "No, I'll be working.",
        "keys": [
@@ -475,6 +507,7 @@
        "answerTranslation": "Oh, that's a pity."
       },
       {
+       "id": "0:1",
        "text": "Tá, tá mé saor.",
        "translation": "Yes, I'm free.",
        "keys": [
@@ -492,6 +525,7 @@
      "goal": "Say yes or no, and why.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Níor mhaith, tá mé tuirseach.",
        "translation": "No, I'm tired.",
        "keys": [
@@ -502,6 +536,7 @@
        "answerTranslation": "All right."
       },
       {
+       "id": "1:1",
        "text": "Ba mhaith, is maith liom ceol.",
        "translation": "Yes, I like music.",
        "keys": [
@@ -520,6 +555,7 @@
      "goal": "Suggest a time.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Ar a seacht.",
        "translation": "At seven.",
        "keys": [
@@ -529,6 +565,7 @@
        "answerTranslation": "At seven. Good."
       },
       {
+       "id": "2:1",
        "text": "Ar a hocht.",
        "translation": "At eight.",
        "keys": [
@@ -545,6 +582,7 @@
      "goal": "Say goodbye.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Slán go fóill!",
        "translation": "Bye for now!",
        "keys": [
@@ -568,6 +606,7 @@
      "goal": "Ask where the station or the hotel is.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Gabh mo leithscéal, cá bhfuil an stáisiún?",
        "translation": "Excuse me, where is the station?",
        "keys": [
@@ -577,6 +616,7 @@
        "answerTranslation": "The station? It's nearby."
       },
       {
+       "id": "0:1",
        "text": "Gabh mo leithscéal, cá bhfuil an t-óstán?",
        "translation": "Excuse me, where is the hotel?",
        "keys": [
@@ -593,6 +633,7 @@
      "goal": "Check that you understood, or ask again.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Arís, le do thoil.",
        "translation": "Again, please.",
        "keys": [
@@ -602,6 +643,7 @@
        "answerTranslation": "Straight ahead, then left."
       },
       {
+       "id": "1:1",
        "text": "Ar chlé. Tuigim.",
        "translation": "Left. I understand.",
        "keys": [
@@ -619,6 +661,7 @@
      "goal": "Say yes, or say you have a car.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Níl, tá carr agam.",
        "translation": "No, I have a car.",
        "keys": [
@@ -629,6 +672,7 @@
        "answerTranslation": "Good."
       },
       {
+       "id": "2:1",
        "text": "Tá, tá mé ag siúl.",
        "translation": "Yes, I'm walking.",
        "keys": [
@@ -646,6 +690,7 @@
      "goal": "Thank the person and say goodbye.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Go raibh maith agat. Slán!",
        "translation": "Thank you. Goodbye!",
        "keys": [
@@ -670,6 +715,7 @@
      "goal": "Say you would like a coat or a bag.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Ba mhaith liom cóta.",
        "translation": "I would like a coat.",
        "keys": [
@@ -679,6 +725,7 @@
        "answerTranslation": "Of course. Here's a nice coat."
       },
       {
+       "id": "0:1",
        "text": "Ba mhaith liom mála.",
        "translation": "I would like a bag.",
        "keys": [
@@ -695,6 +742,7 @@
      "goal": "Say yes, or ask for a black one.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Ní maith. An bhfuil ceann dubh agat?",
        "translation": "No. Do you have a black one?",
        "keys": [
@@ -705,6 +753,7 @@
        "answerTranslation": "Yes. Here you are."
       },
       {
+       "id": "1:1",
        "text": "Is maith, tá sé go deas.",
        "translation": "Yes, it's nice.",
        "keys": [
@@ -722,6 +771,7 @@
      "goal": "Pay, or say that it is expensive.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Tá sé daor.",
        "translation": "It's expensive.",
        "keys": [
@@ -731,6 +781,7 @@
        "answerTranslation": "Ten euros, then."
       },
       {
+       "id": "2:1",
        "text": "Ceart go leor, seo duit.",
        "translation": "All right, here you are.",
        "keys": [
@@ -748,6 +799,7 @@
      "goal": "Say no, or ask for a bag to carry it in.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Níl, sin é.",
        "translation": "No, that's it.",
        "keys": [
@@ -757,6 +809,7 @@
        "answerTranslation": "Goodbye!"
       },
       {
+       "id": "3:1",
        "text": "Tá, mála beag, le do thoil.",
        "translation": "Yes, a small bag, please.",
        "keys": [
@@ -783,6 +836,7 @@
      "goal": "Say in the city or by the sea.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Tá mé i mo chónaí sa chathair.",
        "translation": "I live in the city.",
        "keys": [
@@ -793,6 +847,7 @@
        "answerTranslation": "Nice!"
       },
       {
+       "id": "0:1",
        "text": "Tá mé i mo chónaí cois farraige.",
        "translation": "I live by the sea.",
        "keys": [
@@ -809,6 +864,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Níl, tá sé beag.",
        "translation": "No, it's small.",
        "keys": [
@@ -819,6 +875,7 @@
        "answerTranslation": "I like a small house."
       },
       {
+       "id": "1:1",
        "text": "Tá, tá sé mór.",
        "translation": "Yes, it's big.",
        "keys": [
@@ -836,6 +893,7 @@
      "goal": "Say three or five.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Tá trí sheomra ann.",
        "translation": "There are three rooms.",
        "keys": [
@@ -845,6 +903,7 @@
        "answerTranslation": "I see."
       },
       {
+       "id": "2:1",
        "text": "Tá cúig sheomra ann.",
        "translation": "There are five rooms.",
        "keys": [
@@ -861,6 +920,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Níl leaba agam fós.",
        "translation": "I don't have a bed yet.",
        "keys": [
@@ -870,6 +930,7 @@
        "answerTranslation": "I have a bed for you!"
       },
       {
+       "id": "3:1",
        "text": "Tá, tá leaba agam.",
        "translation": "Yes, I have a bed.",
        "keys": [
@@ -896,6 +957,7 @@
      "goal": "Say how many rooms you need.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Tá, dhá sheomra, le do thoil.",
        "translation": "Yes, two rooms, please.",
        "keys": [
@@ -905,6 +967,7 @@
        "answerTranslation": "Of course."
       },
       {
+       "id": "0:1",
        "text": "Tá, seomra amháin, le do thoil.",
        "translation": "Yes, one room, please.",
        "keys": [
@@ -923,6 +986,7 @@
      "goal": "Say one or three nights.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Oíche amháin.",
        "translation": "One night.",
        "keys": [
@@ -932,6 +996,7 @@
        "answerTranslation": "One night. Good."
       },
       {
+       "id": "1:1",
        "text": "Trí oíche.",
        "translation": "Three nights.",
        "keys": [
@@ -948,6 +1013,7 @@
      "goal": "Say thank you, or ask for the restaurant.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Cá bhfuil an bhialann?",
        "translation": "Where is the restaurant?",
        "keys": [
@@ -959,6 +1025,7 @@
        "answerTranslation": "There, on the right."
       },
       {
+       "id": "2:1",
        "text": "Go raibh maith agat.",
        "translation": "Thank you.",
        "keys": [
@@ -975,6 +1042,7 @@
      "goal": "Say good night, or ask when again.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Gabh mo leithscéal, cathain?",
        "translation": "Excuse me, when?",
        "keys": [
@@ -985,6 +1053,7 @@
        "answerTranslation": "At eight."
       },
       {
+       "id": "3:1",
        "text": "Go maith. Oíche mhaith!",
        "translation": "Good. Good night!",
        "keys": [
@@ -1011,6 +1080,7 @@
      "goal": "Say you are sick or your head hurts.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Tá mo cheann tinn.",
        "translation": "My head is sore.",
        "keys": [
@@ -1021,6 +1091,7 @@
        "answerTranslation": "Oh, that's a pity."
       },
       {
+       "id": "0:1",
        "text": "Tá mé tinn.",
        "translation": "I'm sick.",
        "keys": [
@@ -1037,6 +1108,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Níl mé tuirseach.",
        "translation": "I'm not tired.",
        "keys": [
@@ -1046,6 +1118,7 @@
        "answerTranslation": "Good."
       },
       {
+       "id": "1:1",
        "text": "Tá, tá mé an-tuirseach.",
        "translation": "Yes, I'm very tired.",
        "keys": [
@@ -1063,6 +1136,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Ní ólaim uisce.",
        "translation": "I don't drink water.",
        "keys": [
@@ -1072,6 +1146,7 @@
        "answerTranslation": "You have to drink water."
       },
       {
+       "id": "2:1",
        "text": "Ólaim uisce gach lá.",
        "translation": "I drink water every day.",
        "keys": [
@@ -1089,6 +1164,7 @@
      "goal": "Agree, or say you have to work.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Caithfidh mé dul ag obair.",
        "translation": "I have to go to work.",
        "keys": [
@@ -1099,6 +1175,7 @@
        "answerTranslation": "Tomorrow, then."
       },
       {
+       "id": "3:1",
        "text": "Ceart go leor. Go raibh maith agat.",
        "translation": "All right. Thank you.",
        "keys": [
@@ -1125,6 +1202,7 @@
      "goal": "Say whether you work or study.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Níl, tá mé ar scoil.",
        "translation": "No, I'm in school.",
        "keys": [
@@ -1135,6 +1213,7 @@
        "answerTranslation": "I see."
       },
       {
+       "id": "0:1",
        "text": "Tá, tá mé ag obair.",
        "translation": "Yes, I work.",
        "keys": [
@@ -1152,6 +1231,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Ní maith, is maith liom ceol.",
        "translation": "No, I like music.",
        "keys": [
@@ -1162,6 +1242,7 @@
        "answerTranslation": "Music! Great."
       },
       {
+       "id": "1:1",
        "text": "Is maith, léim gach oíche.",
        "translation": "Yes, I read every night.",
        "keys": [
@@ -1179,6 +1260,7 @@
      "goal": "Say you like it, or that your family is Irish.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Is maith liom an teanga.",
        "translation": "I like the language.",
        "keys": [
@@ -1189,6 +1271,7 @@
        "answerTranslation": "It's a beautiful language."
       },
       {
+       "id": "2:1",
        "text": "Tá mo theaghlach as Éirinn.",
        "translation": "My family is from Ireland.",
        "keys": [
@@ -1207,6 +1290,7 @@
      "goal": "Say thank you, or be modest.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Níl agam ach beagán.",
        "translation": "I only have a little.",
        "keys": [
@@ -1217,6 +1301,7 @@
        "answerTranslation": "But it's good!"
       },
       {
+       "id": "3:1",
        "text": "Go raibh maith agat!",
        "translation": "Thank you!",
        "keys": [

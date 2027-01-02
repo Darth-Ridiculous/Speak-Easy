@@ -18,6 +18,7 @@
      "goal": "Say how you are.",
      "replies": [
       {
+       "id": "0:0",
        "text": "No muy bien.",
        "translation": "Not very well.",
        "keys": [
@@ -28,6 +29,7 @@
        "answerTranslation": "I'm very sorry."
       },
       {
+       "id": "0:1",
        "text": "Muy bien, gracias.",
        "translation": "Very well, thank you.",
        "keys": [
@@ -45,6 +47,7 @@
      "goal": "Say “Yo soy” and your name.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Yo soy Alex.",
        "translation": "I am Alex.",
        "keys": [
@@ -64,6 +67,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "2:0",
        "text": "No, gracias.",
        "translation": "No, thank you.",
        "keys": [
@@ -73,6 +77,7 @@
        "answerTranslation": "That's fine."
       },
       {
+       "id": "2:1",
        "text": "Sí, por favor.",
        "translation": "Yes, please.",
        "keys": [
@@ -92,6 +97,7 @@
      "goal": "Say goodbye.",
      "replies": [
       {
+       "id": "3:0",
        "text": "¡Adiós!",
        "translation": "Goodbye!",
        "keys": [
@@ -122,6 +128,7 @@
      "goal": "Say how many of you there are, from one to four.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Una persona, por favor.",
        "translation": "One person, please.",
        "keys": [
@@ -134,6 +141,7 @@
        "answerTranslation": "One person. Very good."
       },
       {
+       "id": "0:1",
        "text": "Somos dos.",
        "translation": "There are two of us.",
        "keys": [
@@ -144,6 +152,7 @@
        "answerTranslation": "For two. Very good."
       },
       {
+       "id": "0:2",
        "text": "Somos tres.",
        "translation": "There are three of us.",
        "keys": [
@@ -154,6 +163,7 @@
        "answerTranslation": "For three. Very good."
       },
       {
+       "id": "0:3",
        "text": "Somos cuatro.",
        "translation": "There are four of us.",
        "keys": [
@@ -171,6 +181,7 @@
      "goal": "Order water, juice or coffee.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Quiero agua, por favor.",
        "translation": "I'd like water, please.",
        "keys": [
@@ -180,6 +191,7 @@
        "answerTranslation": "Water. Perfect."
       },
       {
+       "id": "1:1",
        "text": "Para mí, un jugo de manzana.",
        "translation": "For me, an apple juice.",
        "keys": [
@@ -189,6 +201,7 @@
        "answerTranslation": "A juice. Perfect."
       },
       {
+       "id": "1:2",
        "text": "Un café con leche, por favor.",
        "translation": "A coffee with milk, please.",
        "keys": [
@@ -205,6 +218,7 @@
      "goal": "Choose a dish, or say you do not eat meat.",
      "replies": [
       {
+       "id": "2:0",
        "text": "No como carne.",
        "translation": "I don't eat meat.",
        "keys": [
@@ -217,6 +231,7 @@
        "answerTranslation": "Then I'll bring you rice with vegetables."
       },
       {
+       "id": "2:1",
        "text": "El pollo, por favor.",
        "translation": "The chicken, please.",
        "keys": [
@@ -226,6 +241,7 @@
        "answerTranslation": "The chicken is very good."
       },
       {
+       "id": "2:2",
        "text": "Quiero la carne.",
        "translation": "I'd like the beef.",
        "keys": [
@@ -235,6 +251,7 @@
        "answerTranslation": "The beef is very good."
       },
       {
+       "id": "2:3",
        "text": "Para mí, el pescado.",
        "translation": "For me, the fish.",
        "keys": [
@@ -251,6 +268,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "3:0",
        "text": "No, gracias.",
        "translation": "No, thank you.",
        "keys": [
@@ -261,6 +279,7 @@
        "answerTranslation": "Very good, no bread."
       },
       {
+       "id": "3:1",
        "text": "Sí, por favor.",
        "translation": "Yes, please.",
        "keys": [
@@ -280,6 +299,7 @@
      "goal": "Say it is good, say it is cold, or ask for more water.",
      "replies": [
       {
+       "id": "4:0",
        "text": "Perdón, la comida está fría.",
        "translation": "Sorry, the food is cold.",
        "keys": [
@@ -293,6 +313,7 @@
        "answerTranslation": "Sorry. I'll bring you another one now."
       },
       {
+       "id": "4:1",
        "text": "Necesito más agua, por favor.",
        "translation": "I need more water, please.",
        "keys": [
@@ -302,6 +323,7 @@
        "answerTranslation": "Of course, I'll bring you water now."
       },
       {
+       "id": "4:2",
        "text": "Sí, todo está muy rico.",
        "translation": "Yes, everything is very good.",
        "keys": [
@@ -326,6 +348,7 @@
      "goal": "Ask for the bill, or for some fruit.",
      "replies": [
       {
+       "id": "5:0",
        "text": "Quiero fruta, por favor.",
        "translation": "I'd like some fruit, please.",
        "keys": [
@@ -335,6 +358,7 @@
        "answerTranslation": "Here is the fruit, and the bill too."
       },
       {
+       "id": "5:1",
        "text": "La cuenta, por favor.",
        "translation": "The bill, please.",
        "keys": [
@@ -353,6 +377,7 @@
      "goal": "Thank the waiter and say goodbye.",
      "replies": [
       {
+       "id": "6:0",
        "text": "Gracias, adiós.",
        "translation": "Thank you, goodbye.",
        "keys": [
@@ -383,6 +408,7 @@
      "goal": "Ask for five, six or seven tickets.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Quiero cinco, por favor.",
        "translation": "I'd like five, please.",
        "keys": [
@@ -393,6 +419,7 @@
        "answerTranslation": "Five. Very good."
       },
       {
+       "id": "0:1",
        "text": "Quiero seis, por favor.",
        "translation": "I'd like six, please.",
        "keys": [
@@ -403,6 +430,7 @@
        "answerTranslation": "Six. Very good."
       },
       {
+       "id": "0:2",
        "text": "Quiero siete, por favor.",
        "translation": "I'd like seven, please.",
        "keys": [
@@ -420,6 +448,7 @@
      "goal": "Choose a time.",
      "replies": [
       {
+       "id": "1:0",
        "text": "A las ocho.",
        "translation": "At eight.",
        "keys": [
@@ -431,6 +460,7 @@
        "answerTranslation": "Perfect."
       },
       {
+       "id": "1:1",
        "text": "A las nueve.",
        "translation": "At nine.",
        "keys": [
@@ -442,6 +472,7 @@
        "answerTranslation": "Perfect."
       },
       {
+       "id": "1:2",
        "text": "A las diez.",
        "translation": "At ten.",
        "keys": [
@@ -460,6 +491,7 @@
      "goal": "Ask where it is, or how much it is.",
      "replies": [
       {
+       "id": "2:0",
        "text": "¿Dónde es?",
        "translation": "Where is it?",
        "keys": [
@@ -469,6 +501,7 @@
        "answerTranslation": "Here, in room four."
       },
       {
+       "id": "2:1",
        "text": "¿Cuánto es?",
        "translation": "How much is it?",
        "keys": [
@@ -485,6 +518,7 @@
      "goal": "Ask who the actor is or what movie it is, or say no.",
      "replies": [
       {
+       "id": "3:0",
        "text": "No, gracias.",
        "translation": "No, thank you.",
        "keys": [
@@ -494,6 +528,7 @@
        "answerTranslation": "Very good. Goodbye!"
       },
       {
+       "id": "3:1",
        "text": "¿Quién es el actor?",
        "translation": "Who is the actor?",
        "keys": [
@@ -503,6 +538,7 @@
        "answerTranslation": "He is a new actor."
       },
       {
+       "id": "3:2",
        "text": "¿Qué película es?",
        "translation": "What movie is it?",
        "keys": [
@@ -529,6 +565,7 @@
      "goal": "Say whether you have any.",
      "replies": [
       {
+       "id": "0:0",
        "text": "No, no tengo hermanos.",
        "translation": "No, I don't have any.",
        "keys": [
@@ -538,6 +575,7 @@
        "answerTranslation": "I have a sister."
       },
       {
+       "id": "0:1",
        "text": "Tengo un hermano.",
        "translation": "I have a brother.",
        "keys": [
@@ -547,6 +585,7 @@
        "answerTranslation": "I have a sister."
       },
       {
+       "id": "0:2",
        "text": "Tengo una hermana.",
        "translation": "I have a sister.",
        "keys": [
@@ -556,6 +595,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "0:3",
        "text": "Sí, tengo dos hermanos.",
        "translation": "Yes, I have two brothers.",
        "keys": [
@@ -574,6 +614,7 @@
      "goal": "Say whether they live far away or nearby.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Vive lejos.",
        "translation": "They live far away.",
        "keys": [
@@ -584,6 +625,7 @@
        "answerTranslation": "Mine too."
       },
       {
+       "id": "1:1",
        "text": "Vive cerca.",
        "translation": "They live nearby.",
        "keys": [
@@ -602,6 +644,7 @@
      "goal": "Name one person in your family.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Con mi madre.",
        "translation": "With my mother.",
        "keys": [
@@ -612,6 +655,7 @@
        "answerTranslation": "How nice."
       },
       {
+       "id": "2:1",
        "text": "Con mi padre.",
        "translation": "With my father.",
        "keys": [
@@ -622,6 +666,7 @@
        "answerTranslation": "How nice."
       },
       {
+       "id": "2:2",
        "text": "Con mi hijo.",
        "translation": "With my son.",
        "keys": [
@@ -631,6 +676,7 @@
        "answerTranslation": "How nice."
       },
       {
+       "id": "2:3",
        "text": "Con mi hija.",
        "translation": "With my daughter.",
        "keys": [
@@ -647,6 +693,7 @@
      "goal": "Say yes, or not now.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Ahora no, gracias.",
        "translation": "Not now, thank you.",
        "keys": [
@@ -656,6 +703,7 @@
        "answerTranslation": "That's fine."
       },
       {
+       "id": "3:1",
        "text": "Sí, claro.",
        "translation": "Yes, of course.",
        "keys": [
@@ -683,6 +731,7 @@
      "goal": "Say yes, or ask which day.",
      "replies": [
       {
+       "id": "0:0",
        "text": "¿Qué día?",
        "translation": "Which day?",
        "keys": [
@@ -693,6 +742,7 @@
        "answerTranslation": "Let's see."
       },
       {
+       "id": "0:1",
        "text": "Sí, claro.",
        "translation": "Yes, of course.",
        "keys": [
@@ -712,6 +762,7 @@
      "goal": "Choose Monday, Wednesday or Friday.",
      "replies": [
       {
+       "id": "1:0",
        "text": "El lunes.",
        "translation": "On Monday.",
        "keys": [
@@ -721,6 +772,7 @@
        "answerTranslation": "Monday. Perfect."
       },
       {
+       "id": "1:1",
        "text": "El miércoles.",
        "translation": "On Wednesday.",
        "keys": [
@@ -730,6 +782,7 @@
        "answerTranslation": "Wednesday. Perfect."
       },
       {
+       "id": "1:2",
        "text": "El viernes.",
        "translation": "On Friday.",
        "keys": [
@@ -746,6 +799,7 @@
      "goal": "Choose one.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Por la tarde.",
        "translation": "In the afternoon.",
        "keys": [
@@ -755,6 +809,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "2:1",
        "text": "Por la noche.",
        "translation": "In the evening.",
        "keys": [
@@ -771,6 +826,7 @@
      "goal": "Say you work on Saturday, or that you don't work on Sunday.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Trabajo el sábado.",
        "translation": "I work on Saturday.",
        "keys": [
@@ -780,6 +836,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "3:1",
        "text": "El domingo no trabajo.",
        "translation": "I don't work on Sunday.",
        "keys": [
@@ -805,6 +862,7 @@
      "goal": "Ask where the bus or the hotel is.",
      "replies": [
       {
+       "id": "0:0",
        "text": "¿Dónde está el autobús?",
        "translation": "Where is the bus?",
        "keys": [
@@ -815,6 +873,7 @@
        "answerTranslation": "It's on this street."
       },
       {
+       "id": "0:1",
        "text": "¿Dónde está el hotel?",
        "translation": "Where is the hotel?",
        "keys": [
@@ -831,6 +890,7 @@
      "goal": "Check the direction, or say you don't understand.",
      "replies": [
       {
+       "id": "1:0",
        "text": "¿A la derecha?",
        "translation": "To the right?",
        "keys": [
@@ -840,6 +900,7 @@
        "answerTranslation": "Yes, to the right."
       },
       {
+       "id": "1:1",
        "text": "¿A la izquierda?",
        "translation": "To the left?",
        "keys": [
@@ -849,6 +910,7 @@
        "answerTranslation": "No, to the right."
       },
       {
+       "id": "1:2",
        "text": "Perdón, no entiendo.",
        "translation": "Sorry, I don't understand.",
        "keys": [
@@ -867,6 +929,7 @@
      "goal": "Ask if it is far or nearby.",
      "replies": [
       {
+       "id": "2:0",
        "text": "¿Está lejos?",
        "translation": "Is it far?",
        "keys": [
@@ -876,6 +939,7 @@
        "answerTranslation": "No, it's five minutes."
       },
       {
+       "id": "2:1",
        "text": "¿Está cerca?",
        "translation": "Is it nearby?",
        "keys": [
@@ -892,6 +956,7 @@
      "goal": "Say no, or a little.",
      "replies": [
       {
+       "id": "3:0",
        "text": "No, es mi primera vez aquí.",
        "translation": "No, it's my first time here.",
        "keys": [
@@ -902,6 +967,7 @@
        "answerTranslation": "It's a very pretty city."
       },
       {
+       "id": "3:1",
        "text": "Sí, un poco.",
        "translation": "Yes, a little.",
        "keys": [
@@ -928,6 +994,7 @@
      "goal": "Choose a shirt, shoes or a bag.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Quiero comprar una camisa.",
        "translation": "I want to buy a shirt.",
        "keys": [
@@ -937,6 +1004,7 @@
        "answerTranslation": "I have this blue shirt."
       },
       {
+       "id": "0:1",
        "text": "Busco unos zapatos.",
        "translation": "I'm looking for some shoes.",
        "keys": [
@@ -947,6 +1015,7 @@
        "answerTranslation": "I have these black shoes."
       },
       {
+       "id": "0:2",
        "text": "Quiero una bolsa.",
        "translation": "I want a bag.",
        "keys": [
@@ -963,6 +1032,7 @@
      "goal": "Ask how much, or say you like it.",
      "replies": [
       {
+       "id": "1:0",
        "text": "¿Cuánto es?",
        "translation": "How much is it?",
        "keys": [
@@ -973,6 +1043,7 @@
        "answerTranslation": "It's twenty dollars."
       },
       {
+       "id": "1:1",
        "text": "Me gusta mucho.",
        "translation": "I like it a lot.",
        "keys": [
@@ -995,6 +1066,7 @@
      "goal": "Say it is expensive, or that it is fine.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Es muy caro.",
        "translation": "It's very expensive.",
        "keys": [
@@ -1007,6 +1079,7 @@
        "answerTranslation": "Then fifteen dollars."
       },
       {
+       "id": "2:1",
        "text": "Sí, es barato.",
        "translation": "Yes, it's cheap.",
        "keys": [
@@ -1025,6 +1098,7 @@
      "goal": "Pay by card or in cash.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Con tarjeta.",
        "translation": "By card.",
        "keys": [
@@ -1034,6 +1108,7 @@
        "answerTranslation": "Thank you. See you later!"
       },
       {
+       "id": "3:1",
        "text": "En efectivo.",
        "translation": "In cash.",
        "keys": [
@@ -1060,6 +1135,7 @@
      "goal": "Say whether it is big or small.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Es grande.",
        "translation": "It's big.",
        "keys": [
@@ -1069,6 +1145,7 @@
        "answerTranslation": "That's good."
       },
       {
+       "id": "0:1",
        "text": "Es pequeña.",
        "translation": "It's small.",
        "keys": [
@@ -1086,6 +1163,7 @@
      "goal": "Say one, two or three.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Tiene una.",
        "translation": "It has one.",
        "keys": [
@@ -1097,6 +1175,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "1:1",
        "text": "Tiene dos.",
        "translation": "It has two.",
        "keys": [
@@ -1107,6 +1186,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "1:2",
        "text": "Tiene tres.",
        "translation": "It has three.",
        "keys": [
@@ -1124,6 +1204,7 @@
      "goal": "Choose the kitchen, the bathroom or your room.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Me gusta la cocina.",
        "translation": "I like the kitchen.",
        "keys": [
@@ -1133,6 +1214,7 @@
        "answerTranslation": "I like cooking."
       },
       {
+       "id": "2:1",
        "text": "Me gusta el baño.",
        "translation": "I like the bathroom.",
        "keys": [
@@ -1142,6 +1224,7 @@
        "answerTranslation": "That's good!"
       },
       {
+       "id": "2:2",
        "text": "Me gusta mi habitación.",
        "translation": "I like my room.",
        "keys": [
@@ -1159,6 +1242,7 @@
      "goal": "Ask for a bed or a table, or say no.",
      "replies": [
       {
+       "id": "3:0",
        "text": "No, nada.",
        "translation": "No, nothing.",
        "keys": [
@@ -1169,6 +1253,7 @@
        "answerTranslation": "Very good. See you later!"
       },
       {
+       "id": "3:1",
        "text": "Necesito una cama.",
        "translation": "I need a bed.",
        "keys": [
@@ -1178,6 +1263,7 @@
        "answerTranslation": "There is a store nearby."
       },
       {
+       "id": "3:2",
        "text": "Necesito una mesa.",
        "translation": "I need a table.",
        "keys": [
@@ -1203,6 +1289,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "0:0",
        "text": "No, no tengo.",
        "translation": "No, I don't.",
        "keys": [
@@ -1212,6 +1299,7 @@
        "answerTranslation": "That's fine. We have rooms."
       },
       {
+       "id": "0:1",
        "text": "Sí, tengo una reservación.",
        "translation": "Yes, I have a reservation.",
        "keys": [
@@ -1229,6 +1317,7 @@
      "goal": "Say one, two or three.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Una noche.",
        "translation": "One night.",
        "keys": [
@@ -1239,6 +1328,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "1:1",
        "text": "Dos noches.",
        "translation": "Two nights.",
        "keys": [
@@ -1249,6 +1339,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "1:2",
        "text": "Tres noches.",
        "translation": "Three nights.",
        "keys": [
@@ -1266,6 +1357,7 @@
      "goal": "Hand it over, or ask for a moment.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Aquí está.",
        "translation": "Here it is.",
        "keys": [
@@ -1277,6 +1369,7 @@
        "answerTranslation": "Thank you."
       },
       {
+       "id": "2:1",
        "text": "Un momento, por favor.",
        "translation": "One moment, please.",
        "keys": [
@@ -1293,6 +1386,7 @@
      "goal": "Ask for a taxi to the airport, ask for the bill, or say no.",
      "replies": [
       {
+       "id": "3:0",
        "text": "No, gracias.",
        "translation": "No, thank you.",
        "keys": [
@@ -1303,6 +1397,7 @@
        "answerTranslation": "Good night."
       },
       {
+       "id": "3:1",
        "text": "Un taxi al aeropuerto, por favor.",
        "translation": "A taxi to the airport, please.",
        "keys": [
@@ -1313,6 +1408,7 @@
        "answerTranslation": "Of course. Tomorrow morning."
       },
       {
+       "id": "3:2",
        "text": "La cuenta, por favor.",
        "translation": "The bill, please.",
        "keys": [
@@ -1338,6 +1434,7 @@
      "goal": "Say that your head or stomach hurts, or that you feel bad.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Me duele la cabeza.",
        "translation": "My head hurts.",
        "keys": [
@@ -1347,6 +1444,7 @@
        "answerTranslation": "I understand."
       },
       {
+       "id": "0:1",
        "text": "Me duele el estómago.",
        "translation": "My stomach hurts.",
        "keys": [
@@ -1356,6 +1454,7 @@
        "answerTranslation": "I understand."
       },
       {
+       "id": "0:2",
        "text": "Me siento mal.",
        "translation": "I feel bad.",
        "keys": [
@@ -1374,6 +1473,7 @@
      "goal": "Say since today, yesterday or Monday.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Desde hoy.",
        "translation": "Since today.",
        "keys": [
@@ -1383,6 +1483,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "1:1",
        "text": "Desde ayer.",
        "translation": "Since yesterday.",
        "keys": [
@@ -1392,6 +1493,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "1:2",
        "text": "Desde el lunes.",
        "translation": "Since Monday.",
        "keys": [
@@ -1408,6 +1510,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "2:0",
        "text": "No, no tengo fiebre.",
        "translation": "No, I don't have a fever.",
        "keys": [
@@ -1417,6 +1520,7 @@
        "answerTranslation": "That's good."
       },
       {
+       "id": "2:1",
        "text": "Sí, un poco.",
        "translation": "Yes, a little.",
        "keys": [
@@ -1434,6 +1538,7 @@
      "goal": "Ask if you need the hospital, say you don't understand, or thank the doctor.",
      "replies": [
       {
+       "id": "3:0",
        "text": "¿Necesito ir al hospital?",
        "translation": "Do I need to go to the hospital?",
        "keys": [
@@ -1443,6 +1548,7 @@
        "answerTranslation": "No, it isn't necessary."
       },
       {
+       "id": "3:1",
        "text": "Perdón, no entiendo.",
        "translation": "Sorry, I don't understand.",
        "keys": [
@@ -1453,6 +1559,7 @@
        "answerTranslation": "Drink water and sleep a lot."
       },
       {
+       "id": "3:2",
        "text": "Muchas gracias.",
        "translation": "Thank you very much.",
        "keys": [
@@ -1481,6 +1588,7 @@
      "goal": "Say what you do.",
      "replies": [
       {
+       "id": "0:0",
        "text": "No trabajo ahora.",
        "translation": "I'm not working now.",
        "keys": [
@@ -1490,6 +1598,7 @@
        "answerTranslation": "I understand."
       },
       {
+       "id": "0:1",
        "text": "Trabajo.",
        "translation": "I work.",
        "keys": [
@@ -1499,6 +1608,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "0:2",
        "text": "Estudio.",
        "translation": "I study.",
        "keys": [
@@ -1516,6 +1626,7 @@
      "goal": "Say where you spend the day.",
      "replies": [
       {
+       "id": "1:0",
        "text": "En casa.",
        "translation": "At home.",
        "keys": [
@@ -1525,6 +1636,7 @@
        "answerTranslation": "That's good."
       },
       {
+       "id": "1:1",
        "text": "En una oficina.",
        "translation": "In an office.",
        "keys": [
@@ -1534,6 +1646,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "1:2",
        "text": "En una escuela.",
        "translation": "At a school.",
        "keys": [
@@ -1551,6 +1664,7 @@
      "goal": "Say what you do a lot: read, write or talk.",
      "replies": [
       {
+       "id": "2:0",
        "text": "No, hablo con la gente.",
        "translation": "No, I talk to people.",
        "keys": [
@@ -1562,6 +1676,7 @@
        "answerTranslation": "I like talking too."
       },
       {
+       "id": "2:1",
        "text": "Leo mucho.",
        "translation": "I read a lot.",
        "keys": [
@@ -1571,6 +1686,7 @@
        "answerTranslation": "I like reading."
       },
       {
+       "id": "2:2",
        "text": "Sí, escribo mucho.",
        "translation": "Yes, I write a lot.",
        "keys": [
@@ -1588,6 +1704,7 @@
      "goal": "Say yes, or not much.",
      "replies": [
       {
+       "id": "3:0",
        "text": "No mucho.",
        "translation": "Not much.",
        "keys": [
@@ -1597,6 +1714,7 @@
        "answerTranslation": "I understand you."
       },
       {
+       "id": "3:1",
        "text": "Sí, me gusta.",
        "translation": "Yes, I like it.",
        "keys": [
@@ -1624,6 +1742,7 @@
      "goal": "Say you are tired, happy or not feeling well.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Estoy cansado.",
        "translation": "I'm tired. (said by a man)",
        "keys": [
@@ -1633,6 +1752,7 @@
        "answerTranslation": "You work a lot."
       },
       {
+       "id": "0:1",
        "text": "Estoy cansada.",
        "translation": "I'm tired. (said by a woman)",
        "keys": [
@@ -1642,6 +1762,7 @@
        "answerTranslation": "You work a lot."
       },
       {
+       "id": "0:2",
        "text": "Me siento mal.",
        "translation": "I feel bad.",
        "keys": [
@@ -1653,6 +1774,7 @@
        "answerTranslation": "I'm sorry."
       },
       {
+       "id": "0:3",
        "text": "Estoy feliz.",
        "translation": "I'm happy.",
        "keys": [
@@ -1672,6 +1794,7 @@
      "goal": "Say it is a good day or a bad day, or that you don't know.",
      "replies": [
       {
+       "id": "1:0",
        "text": "No sé.",
        "translation": "I don't know.",
        "keys": [
@@ -1681,6 +1804,7 @@
        "answerTranslation": "That's all right."
       },
       {
+       "id": "1:1",
        "text": "Es un día malo.",
        "translation": "It's a bad day.",
        "keys": [
@@ -1692,6 +1816,7 @@
        "answerTranslation": "Tomorrow is another day."
       },
       {
+       "id": "1:2",
        "text": "Es un buen día.",
        "translation": "It's a good day.",
        "keys": [
@@ -1710,6 +1835,7 @@
      "goal": "Say you like sleeping, walking or music.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Me gusta dormir.",
        "translation": "I like sleeping.",
        "keys": [
@@ -1719,6 +1845,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "2:1",
        "text": "Me gusta caminar.",
        "translation": "I like walking.",
        "keys": [
@@ -1728,6 +1855,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "2:2",
        "text": "Me gusta la música.",
        "translation": "I like music.",
        "keys": [
@@ -1744,6 +1872,7 @@
      "goal": "Say yes, or not today.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Hoy no, gracias.",
        "translation": "Not today, thank you.",
        "keys": [
@@ -1753,6 +1882,7 @@
        "answerTranslation": "That's fine. Another day."
       },
       {
+       "id": "3:1",
        "text": "Sí, claro.",
        "translation": "Yes, of course.",
        "keys": [

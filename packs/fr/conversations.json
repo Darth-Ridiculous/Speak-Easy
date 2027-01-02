@@ -18,6 +18,7 @@
      "goal": "Say how you are.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Pas mal, merci.",
        "translation": "Not bad, thanks.",
        "keys": [
@@ -27,6 +28,7 @@
        "answerTranslation": "Good to hear!"
       },
       {
+       "id": "0:1",
        "text": "Pas très bien.",
        "translation": "Not very well.",
        "keys": [
@@ -38,6 +40,7 @@
        "answerTranslation": "I'm sorry."
       },
       {
+       "id": "0:2",
        "text": "Très bien, merci.",
        "translation": "Very well, thank you.",
        "keys": [
@@ -56,6 +59,7 @@
      "goal": "Say “Je suis” and your name.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Je suis Alex.",
        "translation": "I'm Alex.",
        "keys": [
@@ -75,6 +79,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Non, merci.",
        "translation": "No, thank you.",
        "keys": [
@@ -84,6 +89,7 @@
        "answerTranslation": "Okay."
       },
       {
+       "id": "2:1",
        "text": "Oui, s'il vous plaît.",
        "translation": "Yes, please.",
        "keys": [
@@ -104,6 +110,7 @@
      "goal": "Say goodbye.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Au revoir !",
        "translation": "Goodbye!",
        "keys": [
@@ -132,6 +139,7 @@
      "goal": "Greet the baker.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Bonjour, madame.",
        "translation": "Hello, ma'am.",
        "keys": [
@@ -150,6 +158,7 @@
      "goal": "Order a baguette, two croissants or some bread.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Je voudrais une baguette, s'il vous plaît.",
        "translation": "I'd like a baguette, please.",
        "keys": [
@@ -160,6 +169,7 @@
        "answerTranslation": "A baguette, very good."
       },
       {
+       "id": "1:1",
        "text": "Deux croissants, s'il vous plaît.",
        "translation": "Two croissants, please.",
        "keys": [
@@ -170,6 +180,7 @@
        "answerTranslation": "Croissants, very good."
       },
       {
+       "id": "1:2",
        "text": "Je voudrais du pain.",
        "translation": "I'd like some bread.",
        "keys": [
@@ -186,6 +197,7 @@
      "goal": "Add a coffee or a cake, or say that is all.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Oui, un café, s'il vous plaît.",
        "translation": "Yes, a coffee, please.",
        "keys": [
@@ -195,6 +207,7 @@
        "answerTranslation": "A coffee, all right."
       },
       {
+       "id": "2:1",
        "text": "Oui, un petit gâteau.",
        "translation": "Yes, a small cake.",
        "keys": [
@@ -205,6 +218,7 @@
        "answerTranslation": "A cake, all right."
       },
       {
+       "id": "2:2",
        "text": "Non merci, c'est tout.",
        "translation": "No thank you, that's all.",
        "keys": [
@@ -222,6 +236,7 @@
      "goal": "Say whether you are staying or taking it away.",
      "replies": [
       {
+       "id": "3:0",
        "text": "C'est pour ici.",
        "translation": "It's for here.",
        "keys": [
@@ -232,6 +247,7 @@
        "answerTranslation": "There is a table near the window."
       },
       {
+       "id": "3:1",
        "text": "À emporter, s'il vous plaît.",
        "translation": "To take away, please.",
        "keys": [
@@ -248,6 +264,7 @@
      "goal": "Say you are paying by card or in cash, or ask how much again.",
      "replies": [
       {
+       "id": "4:0",
        "text": "Pardon, c'est combien ?",
        "translation": "Sorry, how much is it?",
        "keys": [
@@ -258,6 +275,7 @@
        "answerTranslation": "Six euros. Thank you."
       },
       {
+       "id": "4:1",
        "text": "Je paie par carte.",
        "translation": "I'm paying by card.",
        "keys": [
@@ -267,6 +285,7 @@
        "answerTranslation": "By card, of course."
       },
       {
+       "id": "4:2",
        "text": "Je paie en espèces.",
        "translation": "I'm paying in cash.",
        "keys": [
@@ -285,6 +304,7 @@
      "goal": "Say you are on vacation, that you live here, or that you are learning French.",
      "replies": [
       {
+       "id": "5:0",
        "text": "J'apprends le français.",
        "translation": "I'm learning French.",
        "keys": [
@@ -295,6 +315,7 @@
        "answerTranslation": "You already speak well!"
       },
       {
+       "id": "5:1",
        "text": "Non, j'habite ici.",
        "translation": "No, I live here.",
        "keys": [
@@ -306,6 +327,7 @@
        "answerTranslation": "See you soon, then!"
       },
       {
+       "id": "5:2",
        "text": "Oui, je suis en vacances.",
        "translation": "Yes, I'm on vacation.",
        "keys": [
@@ -323,6 +345,7 @@
      "goal": "Thank the baker and say goodbye.",
      "replies": [
       {
+       "id": "6:0",
        "text": "Merci, au revoir !",
        "translation": "Thank you, goodbye!",
        "keys": [
@@ -352,6 +375,7 @@
      "goal": "Ask for five, six or seven tickets.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Cinq billets, s'il vous plaît.",
        "translation": "Five tickets, please.",
        "keys": [
@@ -362,6 +386,7 @@
        "answerTranslation": "Five tickets, very good."
       },
       {
+       "id": "0:1",
        "text": "Six billets, s'il vous plaît.",
        "translation": "Six tickets, please.",
        "keys": [
@@ -372,6 +397,7 @@
        "answerTranslation": "Six tickets, very good."
       },
       {
+       "id": "0:2",
        "text": "Sept billets, s'il vous plaît.",
        "translation": "Seven tickets, please.",
        "keys": [
@@ -389,6 +415,7 @@
      "goal": "Choose a time.",
      "replies": [
       {
+       "id": "1:0",
        "text": "À huit heures.",
        "translation": "At eight.",
        "keys": [
@@ -400,6 +427,7 @@
        "answerTranslation": "All right."
       },
       {
+       "id": "1:1",
        "text": "À neuf heures.",
        "translation": "At nine.",
        "keys": [
@@ -411,6 +439,7 @@
        "answerTranslation": "All right."
       },
       {
+       "id": "1:2",
        "text": "À dix heures.",
        "translation": "At ten.",
        "keys": [
@@ -429,6 +458,7 @@
      "goal": "Ask where the room is, or how much it is.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Où est la salle ?",
        "translation": "Where is the room?",
        "keys": [
@@ -438,6 +468,7 @@
        "answerTranslation": "The room is there."
       },
       {
+       "id": "2:1",
        "text": "C'est combien ?",
        "translation": "How much is it?",
        "keys": [
@@ -454,6 +485,7 @@
      "goal": "Ask who the actor is or what the movie is called, or say no.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Non, merci.",
        "translation": "No, thank you.",
        "keys": [
@@ -463,6 +495,7 @@
        "answerTranslation": "Enjoy the movie!"
       },
       {
+       "id": "3:1",
        "text": "Qui est l'acteur ?",
        "translation": "Who is the actor?",
        "keys": [
@@ -472,6 +505,7 @@
        "answerTranslation": "He is a new actor."
       },
       {
+       "id": "3:2",
        "text": "Comment s'appelle le film ?",
        "translation": "What is the movie called?",
        "keys": [
@@ -498,6 +532,7 @@
      "goal": "Say whether you have any.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Non, je n'ai pas de frères et sœurs.",
        "translation": "No, I don't have brothers or sisters.",
        "keys": [
@@ -508,6 +543,7 @@
        "answerTranslation": "I have a sister."
       },
       {
+       "id": "0:1",
        "text": "J'ai un frère.",
        "translation": "I have a brother.",
        "keys": [
@@ -517,6 +553,7 @@
        "answerTranslation": "I have a sister."
       },
       {
+       "id": "0:2",
        "text": "J'ai une sœur.",
        "translation": "I have a sister.",
        "keys": [
@@ -526,6 +563,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "0:3",
        "text": "Oui, j'ai deux frères.",
        "translation": "Yes, I have two brothers.",
        "keys": [
@@ -544,6 +582,7 @@
      "goal": "Say whether they live far away or nearby.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Elle habite loin.",
        "translation": "They live far away.",
        "keys": [
@@ -554,6 +593,7 @@
        "answerTranslation": "Mine too."
       },
       {
+       "id": "1:1",
        "text": "Elle habite près d'ici.",
        "translation": "They live near here.",
        "keys": [
@@ -572,6 +612,7 @@
      "goal": "Name one person in your family.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Avec ma mère.",
        "translation": "With my mother.",
        "keys": [
@@ -582,6 +623,7 @@
        "answerTranslation": "That's nice."
       },
       {
+       "id": "2:1",
        "text": "Avec mon père.",
        "translation": "With my father.",
        "keys": [
@@ -592,6 +634,7 @@
        "answerTranslation": "That's nice."
       },
       {
+       "id": "2:2",
        "text": "Avec mon fils.",
        "translation": "With my son.",
        "keys": [
@@ -601,6 +644,7 @@
        "answerTranslation": "That's nice."
       },
       {
+       "id": "2:3",
        "text": "Avec ma fille.",
        "translation": "With my daughter.",
        "keys": [
@@ -617,6 +661,7 @@
      "goal": "Say yes, or not now.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Pas maintenant, merci.",
        "translation": "Not now, thank you.",
        "keys": [
@@ -627,6 +672,7 @@
        "answerTranslation": "All right."
       },
       {
+       "id": "3:1",
        "text": "Oui, bien sûr.",
        "translation": "Yes, of course.",
        "keys": [
@@ -654,6 +700,7 @@
      "goal": "Say yes, or ask which day.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Quel jour ?",
        "translation": "Which day?",
        "keys": [
@@ -664,6 +711,7 @@
        "answerTranslation": "Let's see."
       },
       {
+       "id": "0:1",
        "text": "Oui, bien sûr.",
        "translation": "Yes, of course.",
        "keys": [
@@ -683,6 +731,7 @@
      "goal": "Choose Monday, Wednesday or Friday.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Lundi.",
        "translation": "Monday.",
        "keys": [
@@ -692,6 +741,7 @@
        "answerTranslation": "Monday, perfect."
       },
       {
+       "id": "1:1",
        "text": "Mercredi.",
        "translation": "Wednesday.",
        "keys": [
@@ -701,6 +751,7 @@
        "answerTranslation": "Wednesday, perfect."
       },
       {
+       "id": "1:2",
        "text": "Vendredi.",
        "translation": "Friday.",
        "keys": [
@@ -717,6 +768,7 @@
      "goal": "Choose one.",
      "replies": [
       {
+       "id": "2:0",
        "text": "À midi.",
        "translation": "At noon.",
        "keys": [
@@ -726,6 +778,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "2:1",
        "text": "Le soir.",
        "translation": "In the evening.",
        "keys": [
@@ -742,6 +795,7 @@
      "goal": "Say you work on Saturday, or that you rest on Sunday.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Samedi, je travaille.",
        "translation": "On Saturday I work.",
        "keys": [
@@ -751,6 +805,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "3:1",
        "text": "Dimanche, je me repose.",
        "translation": "On Sunday I rest.",
        "keys": [
@@ -776,6 +831,7 @@
      "goal": "Ask where the train station or the hotel is.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Où est la gare ?",
        "translation": "Where is the train station?",
        "keys": [
@@ -785,6 +841,7 @@
        "answerTranslation": "The station is near here."
       },
       {
+       "id": "0:1",
        "text": "Où est l'hôtel ?",
        "translation": "Where is the hotel?",
        "keys": [
@@ -801,6 +858,7 @@
      "goal": "Check the direction, or say you don't understand.",
      "replies": [
       {
+       "id": "1:0",
        "text": "À droite ?",
        "translation": "To the right?",
        "keys": [
@@ -810,6 +868,7 @@
        "answerTranslation": "Yes, to the right."
       },
       {
+       "id": "1:1",
        "text": "À gauche ?",
        "translation": "To the left?",
        "keys": [
@@ -819,6 +878,7 @@
        "answerTranslation": "No, to the right."
       },
       {
+       "id": "1:2",
        "text": "Pardon, je ne comprends pas.",
        "translation": "Sorry, I don't understand.",
        "keys": [
@@ -837,6 +897,7 @@
      "goal": "Ask if it is far, or how many minutes it takes.",
      "replies": [
       {
+       "id": "2:0",
        "text": "C'est loin ?",
        "translation": "Is it far?",
        "keys": [
@@ -846,6 +907,7 @@
        "answerTranslation": "No, five minutes on foot."
       },
       {
+       "id": "2:1",
        "text": "Combien de minutes ?",
        "translation": "How many minutes?",
        "keys": [
@@ -863,6 +925,7 @@
      "goal": "Say no, or a little.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Non, c'est la première fois.",
        "translation": "No, it's the first time.",
        "keys": [
@@ -873,6 +936,7 @@
        "answerTranslation": "It's a beautiful city."
       },
       {
+       "id": "3:1",
        "text": "Oui, un peu.",
        "translation": "Yes, a little.",
        "keys": [
@@ -899,6 +963,7 @@
      "goal": "Choose a shirt, shoes or a bag.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Je cherche une chemise.",
        "translation": "I'm looking for a shirt.",
        "keys": [
@@ -908,6 +973,7 @@
        "answerTranslation": "I have this blue shirt."
       },
       {
+       "id": "0:1",
        "text": "Je cherche des chaussures.",
        "translation": "I'm looking for shoes.",
        "keys": [
@@ -918,6 +984,7 @@
        "answerTranslation": "I have these black shoes."
       },
       {
+       "id": "0:2",
        "text": "Je voudrais acheter un sac.",
        "translation": "I'd like to buy a bag.",
        "keys": [
@@ -934,6 +1001,7 @@
      "goal": "Ask the price, or say it is nice.",
      "replies": [
       {
+       "id": "1:0",
        "text": "C'est combien ?",
        "translation": "How much is it?",
        "keys": [
@@ -944,6 +1012,7 @@
        "answerTranslation": "It's twenty euros."
       },
       {
+       "id": "1:1",
        "text": "C'est très joli.",
        "translation": "It's very pretty.",
        "keys": [
@@ -968,6 +1037,7 @@
      "goal": "Say it is too expensive, or that it is fine.",
      "replies": [
       {
+       "id": "2:0",
        "text": "C'est trop cher.",
        "translation": "It's too expensive.",
        "keys": [
@@ -980,6 +1050,7 @@
        "answerTranslation": "Then fifteen euros."
       },
       {
+       "id": "2:1",
        "text": "Oui, ça va.",
        "translation": "Yes, that's fine.",
        "keys": [
@@ -999,6 +1070,7 @@
      "goal": "Pay by card or in cash.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Par carte.",
        "translation": "By card.",
        "keys": [
@@ -1008,6 +1080,7 @@
        "answerTranslation": "Thank you, goodbye!"
       },
       {
+       "id": "3:1",
        "text": "En espèces.",
        "translation": "In cash.",
        "keys": [
@@ -1034,6 +1107,7 @@
      "goal": "Say whether it is big or small.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Elle est grande.",
        "translation": "It's big.",
        "keys": [
@@ -1044,6 +1118,7 @@
        "answerTranslation": "That's good."
       },
       {
+       "id": "0:1",
        "text": "Elle est petite.",
        "translation": "It's small.",
        "keys": [
@@ -1061,6 +1136,7 @@
      "goal": "Say one, two or three.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Il y a une chambre.",
        "translation": "There is one bedroom.",
        "keys": [
@@ -1071,6 +1147,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "1:1",
        "text": "Il y a deux chambres.",
        "translation": "There are two bedrooms.",
        "keys": [
@@ -1081,6 +1158,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "1:2",
        "text": "Il y a trois chambres.",
        "translation": "There are three bedrooms.",
        "keys": [
@@ -1098,6 +1176,7 @@
      "goal": "Choose the kitchen, the bathroom or the bedroom.",
      "replies": [
       {
+       "id": "2:0",
        "text": "J'aime la cuisine.",
        "translation": "I like the kitchen.",
        "keys": [
@@ -1107,6 +1186,7 @@
        "answerTranslation": "I like cooking."
       },
       {
+       "id": "2:1",
        "text": "J'aime la salle de bains.",
        "translation": "I like the bathroom.",
        "keys": [
@@ -1117,6 +1197,7 @@
        "answerTranslation": "That's good."
       },
       {
+       "id": "2:2",
        "text": "J'aime ma chambre.",
        "translation": "I like my bedroom.",
        "keys": [
@@ -1133,6 +1214,7 @@
      "goal": "Say you need a bed or a table, or say no.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Non, rien.",
        "translation": "No, nothing.",
        "keys": [
@@ -1143,6 +1225,7 @@
        "answerTranslation": "Very good. Have a nice day!"
       },
       {
+       "id": "3:1",
        "text": "Oui, un lit.",
        "translation": "Yes, a bed.",
        "keys": [
@@ -1152,6 +1235,7 @@
        "answerTranslation": "There is a store near here."
       },
       {
+       "id": "3:2",
        "text": "Oui, une table.",
        "translation": "Yes, a table.",
        "keys": [
@@ -1177,6 +1261,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Non, je n'ai pas de réservation.",
        "translation": "No, I don't have a reservation.",
        "keys": [
@@ -1187,6 +1272,7 @@
        "answerTranslation": "That's all right. There is a room."
       },
       {
+       "id": "0:1",
        "text": "Oui, j'ai une réservation.",
        "translation": "Yes, I have a reservation.",
        "keys": [
@@ -1205,6 +1291,7 @@
      "goal": "Say one, two or three.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Une nuit.",
        "translation": "One night.",
        "keys": [
@@ -1215,6 +1302,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "1:1",
        "text": "Deux nuits.",
        "translation": "Two nights.",
        "keys": [
@@ -1225,6 +1313,7 @@
        "answerTranslation": "Very good."
       },
       {
+       "id": "1:2",
        "text": "Trois nuits.",
        "translation": "Three nights.",
        "keys": [
@@ -1242,6 +1331,7 @@
      "goal": "Hand it over, or ask for a moment.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Voilà mon passeport.",
        "translation": "Here is my passport.",
        "keys": [
@@ -1254,6 +1344,7 @@
        "answerTranslation": "Thank you."
       },
       {
+       "id": "2:1",
        "text": "Un moment, s'il vous plaît.",
        "translation": "One moment, please.",
        "keys": [
@@ -1271,6 +1362,7 @@
      "goal": "Ask for a taxi to the airport or help with your suitcase, or say no.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Non, merci.",
        "translation": "No, thank you.",
        "keys": [
@@ -1280,6 +1372,7 @@
        "answerTranslation": "Good night!"
       },
       {
+       "id": "3:1",
        "text": "Un taxi pour l'aéroport, s'il vous plaît.",
        "translation": "A taxi to the airport, please.",
        "keys": [
@@ -1290,6 +1383,7 @@
        "answerTranslation": "Of course. Tomorrow morning."
       },
       {
+       "id": "3:2",
        "text": "Ma valise est lourde.",
        "translation": "My suitcase is heavy.",
        "keys": [
@@ -1315,6 +1409,7 @@
      "goal": "Say that your head or stomach hurts, or that you are ill.",
      "replies": [
       {
+       "id": "0:0",
        "text": "J'ai mal à la tête.",
        "translation": "My head hurts.",
        "keys": [
@@ -1324,6 +1419,7 @@
        "answerTranslation": "I understand."
       },
       {
+       "id": "0:1",
        "text": "J'ai mal au ventre.",
        "translation": "My stomach hurts.",
        "keys": [
@@ -1333,6 +1429,7 @@
        "answerTranslation": "I understand."
       },
       {
+       "id": "0:2",
        "text": "Je suis malade.",
        "translation": "I'm ill.",
        "keys": [
@@ -1350,6 +1447,7 @@
      "goal": "Say since this morning, yesterday or Monday.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Depuis ce matin.",
        "translation": "Since this morning.",
        "keys": [
@@ -1360,6 +1458,7 @@
        "answerTranslation": "All right."
       },
       {
+       "id": "1:1",
        "text": "Depuis hier.",
        "translation": "Since yesterday.",
        "keys": [
@@ -1369,6 +1468,7 @@
        "answerTranslation": "All right."
       },
       {
+       "id": "1:2",
        "text": "Depuis lundi.",
        "translation": "Since Monday.",
        "keys": [
@@ -1385,6 +1485,7 @@
      "goal": "Say yes or no.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Non, je n'ai pas de fièvre.",
        "translation": "No, I don't have a fever.",
        "keys": [
@@ -1395,6 +1496,7 @@
        "answerTranslation": "That's good."
       },
       {
+       "id": "2:1",
        "text": "Oui, un peu.",
        "translation": "Yes, a little.",
        "keys": [
@@ -1412,6 +1514,7 @@
      "goal": "Ask where the pharmacy is, say you don't understand, or thank the doctor.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Où est la pharmacie ?",
        "translation": "Where is the pharmacy?",
        "keys": [
@@ -1421,6 +1524,7 @@
        "answerTranslation": "On the left, on this street."
       },
       {
+       "id": "3:1",
        "text": "Pardon, je ne comprends pas.",
        "translation": "Sorry, I don't understand.",
        "keys": [
@@ -1431,6 +1535,7 @@
        "answerTranslation": "Sleep a lot and drink water."
       },
       {
+       "id": "3:2",
        "text": "Merci beaucoup.",
        "translation": "Thank you very much.",
        "keys": [
@@ -1459,6 +1564,7 @@
      "goal": "Say what you do.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Je ne travaille pas.",
        "translation": "I don't work.",
        "keys": [
@@ -1469,6 +1575,7 @@
        "answerTranslation": "I understand."
       },
       {
+       "id": "0:1",
        "text": "Je travaille.",
        "translation": "I work.",
        "keys": [
@@ -1478,6 +1585,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "0:2",
        "text": "Je fais des études.",
        "translation": "I'm studying.",
        "keys": [
@@ -1497,6 +1605,7 @@
      "goal": "Say where you spend the day.",
      "replies": [
       {
+       "id": "1:0",
        "text": "À la maison.",
        "translation": "At home.",
        "keys": [
@@ -1507,6 +1616,7 @@
        "answerTranslation": "That's good."
       },
       {
+       "id": "1:1",
        "text": "Au bureau.",
        "translation": "At the office.",
        "keys": [
@@ -1516,6 +1626,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "1:2",
        "text": "À l'école.",
        "translation": "At school.",
        "keys": [
@@ -1534,6 +1645,7 @@
      "goal": "Say yes, or say you talk with coworkers or have meetings.",
      "replies": [
       {
+       "id": "2:0",
        "text": "Non, je parle avec mes collègues.",
        "translation": "No, I talk with my coworkers.",
        "keys": [
@@ -1545,6 +1657,7 @@
        "answerTranslation": "That's good too."
       },
       {
+       "id": "2:1",
        "text": "J'ai beaucoup de réunions.",
        "translation": "I have a lot of meetings.",
        "keys": [
@@ -1555,6 +1668,7 @@
        "answerTranslation": "Oh dear!"
       },
       {
+       "id": "2:2",
        "text": "Oui, toujours.",
        "translation": "Yes, always.",
        "keys": [
@@ -1573,6 +1687,7 @@
      "goal": "Say yes, or not much.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Pas beaucoup.",
        "translation": "Not much.",
        "keys": [
@@ -1583,6 +1698,7 @@
        "answerTranslation": "I understand."
       },
       {
+       "id": "3:1",
        "text": "Oui, j'aime ça.",
        "translation": "Yes, I like it.",
        "keys": [
@@ -1610,6 +1726,7 @@
      "goal": "Say you are tired, sad, angry or doing well.",
      "replies": [
       {
+       "id": "0:0",
        "text": "Je suis fatigué.",
        "translation": "I'm tired. (said by a man)",
        "keys": [
@@ -1619,6 +1736,7 @@
        "answerTranslation": "You work a lot."
       },
       {
+       "id": "0:1",
        "text": "Je suis fatiguée.",
        "translation": "I'm tired. (said by a woman)",
        "keys": [
@@ -1628,6 +1746,7 @@
        "answerTranslation": "You work a lot."
       },
       {
+       "id": "0:2",
        "text": "Je suis triste.",
        "translation": "I'm sad.",
        "keys": [
@@ -1639,6 +1758,7 @@
        "answerTranslation": "I'm sorry."
       },
       {
+       "id": "0:3",
        "text": "Je suis en colère.",
        "translation": "I'm angry.",
        "keys": [
@@ -1649,6 +1769,7 @@
        "answerTranslation": "I understand."
       },
       {
+       "id": "0:4",
        "text": "Ça va bien.",
        "translation": "I'm doing well.",
        "keys": [
@@ -1670,6 +1791,7 @@
      "goal": "Say you work too much, that it is a beautiful day, or that you don't know.",
      "replies": [
       {
+       "id": "1:0",
        "text": "Je ne sais pas.",
        "translation": "I don't know.",
        "keys": [
@@ -1679,6 +1801,7 @@
        "answerTranslation": "It doesn't matter."
       },
       {
+       "id": "1:1",
        "text": "Je travaille trop.",
        "translation": "I work too much.",
        "keys": [
@@ -1690,6 +1813,7 @@
        "answerTranslation": "That's true."
       },
       {
+       "id": "1:2",
        "text": "C'est une belle journée.",
        "translation": "It's a beautiful day.",
        "keys": [
@@ -1708,6 +1832,7 @@
      "goal": "Say you like sleeping, walking or reading.",
      "replies": [
       {
+       "id": "2:0",
        "text": "J'aime dormir.",
        "translation": "I like sleeping.",
        "keys": [
@@ -1717,6 +1842,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "2:1",
        "text": "J'aime marcher.",
        "translation": "I like walking.",
        "keys": [
@@ -1726,6 +1852,7 @@
        "answerTranslation": "Me too."
       },
       {
+       "id": "2:2",
        "text": "J'aime lire.",
        "translation": "I like reading.",
        "keys": [
@@ -1742,6 +1869,7 @@
      "goal": "Say yes, or not today.",
      "replies": [
       {
+       "id": "3:0",
        "text": "Pas aujourd'hui, merci.",
        "translation": "Not today, thank you.",
        "keys": [
@@ -1752,6 +1880,7 @@
        "answerTranslation": "All right. Another day."
       },
       {
+       "id": "3:1",
        "text": "Oui, bien sûr.",
        "translation": "Yes, of course.",
        "keys": [
