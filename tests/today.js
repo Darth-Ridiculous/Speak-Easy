@@ -88,6 +88,8 @@ suite(
         mixed('es', 20, 6),
         async (p) => {
           await btn(p, /Start today/).click();
+          // The home screen stays up for a moment after the tap.
+          await p.locator('h1', { hasText: /^Today,/ }).waitFor();
           const w = await p.locator('.hero .display').innerText();
           const c = ids('es').find((c) => c.word === w);
           await p

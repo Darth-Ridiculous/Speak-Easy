@@ -19,6 +19,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Your words: learners add their own, with an optional sentence, and every exercise uses them
 - Weak spots: what a learner could not say comes back daily until they say it correctly on two different days
 - Listening test, and conversations with a scripted partner who understands several replies
+- A calendar of daily activity on Progress, with active time, new words and encouragement, all kept on the device
 - Daily reminder through the phone's calendar, with an optional word of the day
 - Topics, tricky words with your own memory hooks, and progress figures
 - Short stories that open as the word count grows, with a meaning for every word
