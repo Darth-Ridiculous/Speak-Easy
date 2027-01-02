@@ -46,6 +46,10 @@ const day = (n) => {
       acceptDownloads: true,
       ...extra,
     });
+    // A test must never send a real mistake report.
+    await ctx.route('https://script.google.com/**', (route) => route.fulfill({
+      contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"success":true}',
+    }));
     const p = await ctx.newPage();
     p.setDefaultTimeout(5000);
     p.on('pageerror', (e) => errs.push('PAGEERROR ' + e.message));

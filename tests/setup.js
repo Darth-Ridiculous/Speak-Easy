@@ -138,6 +138,10 @@ module.exports = async (body) => {
   const oldNew = b.newContext.bind(b);
   b.newContext = async (o) => {
     const c = await oldNew(o);
+    // A test must never send a real mistake report.
+    await c.route('https://script.google.com/**', (route) => route.fulfill({
+      contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"success":true}',
+    }));
     await c.addInitScript(mock);
     return c;
   };
