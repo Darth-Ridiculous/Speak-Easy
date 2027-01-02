@@ -223,6 +223,7 @@ const POS = {
 const GENDER = { m: 'masculine', f: 'feminine', n: 'neuter', pl: 'plural only' };
 
 export function posLabel(card) {
+  if (card.own) return 'one of your words';
   return [POS[card.pos] || card.pos, GENDER[card.gender]].filter(Boolean).join(', ');
 }
 

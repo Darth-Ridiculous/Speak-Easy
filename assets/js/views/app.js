@@ -22,6 +22,8 @@ import { gameView, gamesView, leaveGame } from './games.js';
 import { goalView, intakeStep, planView } from './intake.js';
 import { leaveTest, testView } from './test.js';
 import { leaveListen, listenView } from './listen.js';
+import { joinOwn } from '../own.js';
+import { ownView, ownWordView } from './own.js';
 import { leaveWeak, weakView } from './weak.js';
 import { leaveTalk, talkView, talksView } from './talk.js';
 import { installed, protectStorage } from '../platform.js';
@@ -46,7 +48,7 @@ let placement = null; // { langId, band, cards, position, correct }
 const PRACTICE_VIEWS = {
   verbs: verbsView, alphabet: alphabetView, topics: topicsView, tricky: trickyView, progress: progressView,
   stories: storiesView, story: storyView, songs: songsView, song: songView, speak: speakView, test: testView,
-  listen: listenView, talks: talksView, talk: talkView, weak: weakView,
+  listen: listenView, talks: talksView, talk: talkView, weak: weakView, own: ownView, ownword: ownWordView,
   goal: goalView, plan: planView,
   today: todayView, practice: practiceView, games: gamesView, game: gameView,
   expressions: expressionsView, expression: expressionView, expressionquiz: expressionQuizView,
@@ -56,12 +58,12 @@ const PRACTICE_VIEWS = {
 const TABS = {
   home: 'Home', practice: 'Practice', games: 'Games', songs: 'Music', progress: 'Progress',
 };
-const BROWSE = [...Object.keys(TABS), 'stories', 'talks', 'expressions', 'topics', 'settings'];
+const BROWSE = [...Object.keys(TABS), 'stories', 'talks', 'expressions', 'topics', 'own', 'settings'];
 // Where a page belongs: the tab it lights up, and for tasks where Close leads.
 const PARENT = {
   stories: 'practice', talks: 'practice', expressions: 'practice', topics: 'practice', learn: 'practice', speak: 'practice',
   test: 'practice', listen: 'practice', weak: 'practice', tricky: 'practice', verbs: 'practice', alphabet: 'practice',
-  story: 'stories', talk: 'talks', expression: 'expressions', expressionquiz: 'expressions', game: 'games', song: 'songs',
+  own: 'practice', ownword: 'own', story: 'stories', talk: 'talks', expression: 'expressions', expressionquiz: 'expressions', game: 'games', song: 'songs',
 };
 
 const packById = (id) => packs.find((p) => p.id === id);
@@ -185,6 +187,7 @@ export function render() {
     settings.active = (packById(settings.primary) || packs[0]).id;
     store.save();
   }
+  packs.forEach(joinOwn);
   const pack = activePack();
   applyAccent(pack);
   showNav(name, pack);
@@ -238,6 +241,7 @@ async function load() {
     const result = await loadPacks();
     packs = result.packs;
     failed = result.failed;
+    packs.forEach(joinOwn);
     loadError = false;
   } catch (error) {
     console.warn(error);
@@ -406,8 +410,8 @@ function placementQuestion(pack) {
 function finishPlacement(pack, passedBands) {
   const progress = store.langProgress(pack.id);
   const today = todayStr();
-  const end = Math.min(pack.cards.length, passedBands * pack.bandSize);
-  for (const card of pack.cards.slice(0, end)) {
+  const end = Math.min(pack.course.length, passedBands * pack.bandSize);
+  for (const card of pack.course.slice(0, end)) {
     if (!Object.hasOwn(progress.cards, card.id)) progress.cards[card.id] = srs.placedEntry(today);
   }
   progress.placementDone = true;

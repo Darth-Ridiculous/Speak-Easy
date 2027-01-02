@@ -16,6 +16,9 @@ const BACKUP_MIN_WORDS = 20;
 const AWAY_DAYS = 7;
 const WEAK_DAYS = 2; // days a weak spot must be said correctly before it is gone
 const WEAK_KEPT = 50;
+export const OWN_KEPT = 300;
+export const OWN_LENGTH = { word: 60, text: 160 };
+const OWN_ID = /^own-[a-z0-9]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -50,6 +53,7 @@ function emptyProgress() {
     listening: [], // listening tests, oldest first
     talks: {}, // conversation id: date finished
     expressions: {}, // expression id: date first seen
+    own: [], // words they added: { id, word, translation, sentence, sentenceTranslation }, see own.js
     weak: {}, // what they could not say: key: { days said correctly, last of those days }, see weak.js
     best: {}, // game id: highest score
     today: { date: null, listened: false, spoke: false, expression: false, easy: false }, // the daily session
@@ -70,6 +74,20 @@ function sanitizeEntries(raw) {
     if (typeof c.hook === 'string' && c.hook) out[id].hook = c.hook.slice(0, HOOK_LENGTH);
   }
   return out;
+}
+
+function sanitizeOwn(raw) {
+  const text = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+  const ids = new Set();
+  return (Array.isArray(raw) ? raw : []).filter((w) => isObject(w) && typeof w.id === 'string' && OWN_ID.test(w.id))
+    .map((w) => ({
+      id: w.id,
+      word: text(w.word, OWN_LENGTH.word),
+      translation: text(w.translation, OWN_LENGTH.word),
+      sentence: text(w.sentence, OWN_LENGTH.text),
+      sentenceTranslation: text(w.sentenceTranslation, OWN_LENGTH.text),
+    }))
+    .filter((w) => w.word && w.translation && !ids.has(w.id) && ids.add(w.id)).slice(0, OWN_KEPT);
 }
 
 /** Rebuilds a state object, dropping anything malformed. */
@@ -113,6 +131,7 @@ function sanitize(raw) {
       .slice(-TESTS_KEPT).map((t) => ({ date: t.date, right: count(t.right), of: count(t.of) }));
     for (const [id, date] of Object.entries(isObject(p.expressions) ? p.expressions : {})) if (isDate(date)) clean.expressions[id] = date;
     for (const [game, score] of Object.entries(isObject(p.best) ? p.best : {})) clean.best[game] = count(score);
+    clean.own = sanitizeOwn(p.own);
     for (const [key, w] of Object.entries(isObject(p.weak) ? p.weak : {})) {
       if (isObject(w)) clean.weak[key] = { days: Math.min(WEAK_DAYS - 1, count(w.days)), last: isDate(w.last) ? w.last : null };
     }
@@ -435,6 +454,29 @@ export function noteSaid(id, key, right) {
   spot.days += 1;
   spot.last = todayStr();
   if (spot.days >= WEAK_DAYS) delete weak[key];
+}
+
+/** Adds a word of the learner's own, or changes the one with this id. The list is replaced, never edited. */
+export function saveOwn(id, values, wordId) {
+  const progress = langProgress(id);
+  if (wordId) {
+    progress.own = progress.own.map((w) => (w.id === wordId ? { ...w, ...values } : w));
+  } else {
+    const key = `own-${Date.now().toString(36)}`;
+    progress.own = [...progress.own, { id: key, ...values }];
+    progress.cards[key] = { box: 1, due: todayStr(), learnedOn: todayStr(), lapses: 0 };
+    recordActivity();
+  }
+  save();
+}
+
+export function deleteOwn(id, wordId) {
+  const progress = langProgress(id);
+  progress.own = progress.own.filter((w) => w.id !== wordId);
+  delete progress.cards[wordId];
+  delete progress.weak[`word:${wordId}`];
+  delete progress.weak[`sentence:${wordId}`];
+  save();
 }
 
 /** Call save() afterwards. */

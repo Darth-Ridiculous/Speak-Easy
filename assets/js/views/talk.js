@@ -28,7 +28,7 @@ const LEVELS = [
   { words: 150, share: 0.75, full: true },
 ];
 const levelFor = (pack) => LEVELS
-  .findLast((l) => srs.learnedCards(pack, store.langProgress(pack.id).cards).length >= l.words);
+  .findLast((l) => srs.learnedCourse(pack, store.langProgress(pack.id).cards).length >= l.words);
 
 /** How many replies must be spoken without hints before a conversation counts. */
 const unaidedNeeded = (talk) => Math.ceil(talk.turns.length * session.level.share);

@@ -11,7 +11,7 @@ import {
 
 function shelf(pack) {
   const progress = store.langProgress(pack.id);
-  const learned = srs.learnedCards(pack, progress.cards).length;
+  const learned = srs.learnedCourse(pack, progress.cards).length;
   return pack.stories.map((story) => ({
     story, open: learned >= story.after, read: Object.hasOwn(progress.stories, story.id),
   }));

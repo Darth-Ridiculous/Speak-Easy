@@ -137,6 +137,7 @@ export function verdictView({
 
 /** Lets the learner collect cards that look wrong; Settings lists them. */
 export function flagButton(card) {
+  if (card.own) return null; // they can edit it themselves
   const label = () => (store.isFlagged(card.id) ? 'Remove flag' : 'Flag a mistake in this card');
   const node = button(label(), () => {
     store.toggleFlag(card.id);

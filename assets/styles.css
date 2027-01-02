@@ -778,6 +778,21 @@ button.card {
 .art .li { stroke: var(--color-text); }
 .art .lp { stroke: var(--color-page); }
 
+/* ---------- Your words ---------- */
+
+.field-error {
+  margin-top: var(--space-2);
+  color: var(--color-bad);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--color-bad);
+}
+
+.own-form {
+  flex: 1;
+}
+
 /* ---------- Seven days ---------- */
 
 .week ol {

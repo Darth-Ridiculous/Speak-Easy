@@ -57,6 +57,7 @@ async function loadPack(entry) {
     bandSize: Number.isInteger(meta.bandSize) && meta.bandSize > 0 ? meta.bandSize : 50,
     hasArticles: meta.hasArticles !== false,
     speechLang: meta.speechLang || entry.id,
+    course: cards, // what the pack teaches; cards also holds the learner's own words, see own.js
     cards,
     byId,
     persons: verbs?.persons || [],

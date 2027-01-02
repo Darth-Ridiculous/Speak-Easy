@@ -15,6 +15,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Four games with a best score to beat: Chain (spoken), Match, Builder and Sharp ears
 - Everyday expressions and sayings, with where they are used and who you can say them to
 - Skill test: say or write English sentences in the language
+- Your words: learners add their own, with an optional sentence, and every exercise uses them
 - Weak spots: what a learner could not say comes back daily until they say it correctly on two different days
 - Listening test, and conversations with a scripted partner who understands several replies
 - Daily reminder through the phone's calendar, with an optional word of the day

@@ -32,6 +32,9 @@ export function learnedCards(pack, entries) {
   return pack.cards.filter((card) => Object.hasOwn(entries, card.id));
 }
 
+/** The same without the learner's own words: what stories and conversations count on. */
+export const learnedCourse = (pack, entries) => pack.course.filter((card) => Object.hasOwn(entries, card.id));
+
 export function dueCards(pack, entries, today) {
   return learnedCards(pack, entries)
     .filter((card) => isDue(entries[card.id], today))

@@ -31,7 +31,7 @@ export function nextAbility(pack, progress) {
 export function wordsToGo(pack, progress, talk) {
   if (Object.hasOwn(progress.talks, talk.id)) return 0;
   if (talk.after !== undefined) {
-    return Math.max(0, talk.after - pack.cards.filter((c) => Object.hasOwn(progress.cards, c.id)).length);
+    return Math.max(0, talk.after - pack.course.filter((c) => Object.hasOwn(progress.cards, c.id)).length);
   }
   return pack.abilities.filter((a) => a.talk === talk.id).reduce((sum, { cards }) => sum
     + Math.max(0, needed(cards) - cards.filter((id) => Object.hasOwn(progress.cards, id)).length), 0);

@@ -148,11 +148,11 @@ export function checkTyped(input, card, pack) {
 }
 
 export function bandCount(pack) {
-  return Math.min(PLACEMENT_MAX_BANDS, Math.ceil(pack.cards.length / pack.bandSize));
+  return Math.min(PLACEMENT_MAX_BANDS, Math.ceil(pack.course.length / pack.bandSize));
 }
 
 export function sampleBand(pack, band) {
-  const cards = pack.cards.slice(band * pack.bandSize, (band + 1) * pack.bandSize);
+  const cards = pack.course.slice(band * pack.bandSize, (band + 1) * pack.bandSize);
   return shuffle(cards).slice(0, PLACEMENT_QUESTIONS);
 }
 

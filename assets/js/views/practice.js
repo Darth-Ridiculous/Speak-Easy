@@ -14,6 +14,7 @@ import { SPEAK_SESSION, testSession } from '../spoken.js';
 import { expressionsValue } from './expressions.js';
 import { talksValue } from './talk.js';
 import { storiesValue } from './stories.js';
+import { ownValue } from './own.js';
 import { weakValue } from './weak.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
@@ -423,6 +424,7 @@ export function practiceView(ctx) {
     group(
       'Words and letters',
       card('learn', 'New words', newValue, open('learn')),
+      card('own', 'Your words', ownValue(pack), open('own')),
       pack.expressions.length ? card('expressions', 'Expressions', expressionsValue(pack), open('expressions')) : null,
       tricky ? card('tricky', 'Tricky words', String(tricky), open('tricky')) : null,
       verbCount ? card('verbs', 'Verb forms', plural(verbCount, 'verb'), open('verbs')) : null,
