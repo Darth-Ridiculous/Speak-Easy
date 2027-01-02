@@ -1,6 +1,7 @@
 import { start } from './views/app.js';
 import { warmCache } from './packs.js';
 import { sendReports } from './report.js';
+import { startTimer } from './timer.js';
 
 // The app works without a service worker; it only adds offline support.
 if ('serviceWorker' in navigator) {
@@ -9,6 +10,7 @@ if ('serviceWorker' in navigator) {
 }
 
 start();
+startTimer();
 
 // Reports made without internet go out when it is back.
 window.addEventListener('online', sendReports);

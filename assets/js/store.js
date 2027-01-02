@@ -25,6 +25,7 @@ const REPORT_TEXT = {
   key: 40, date: 10, lang: 10, kind: 20, id: 60, text: 300, translation: 300, context: 1000, note: NOTE_LENGTH,
 };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const ACTIVITY_DAYS = 400;
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isDate = (v) => typeof v === 'string' && DATE.test(v);
@@ -42,6 +43,7 @@ function emptyState() {
     reminder: { declined: false, time: null, words: true },
     flags: {}, // cards marked before reports could be sent
     reports: [], // mistake reports, oldest first, see report.js
+    activity: {}, // date: { seconds, words, done }, all languages together
   };
 }
 
@@ -197,6 +199,11 @@ function sanitize(raw) {
   out.reports = trimReports((Array.isArray(raw.reports) ? raw.reports : []).filter(isObject)
     .map((r) => ({ ...clipReport(r), sent: r.sent === true }))
     .filter((r) => r.key && r.id));
+  for (const [date, day] of Object.entries(isObject(raw.activity) ? raw.activity : {})) {
+    if (isDate(date) && isObject(day)) {
+      out.activity[date] = { seconds: Math.min(86400, count(day.seconds)), words: count(day.words), done: count(day.done) };
+    }
+  }
   return out;
 }
 
@@ -295,7 +302,43 @@ export function newRemaining(id) {
   return Math.max(0, quotaFor(id) - used);
 }
 
+function activityToday() {
+  const today = todayStr();
+  if (!Object.hasOwn(state.activity, today)) {
+    state.activity[today] = { seconds: 0, words: 0, done: 0 };
+    const oldest = addDays(today, -ACTIVITY_DAYS);
+    for (const date of Object.keys(state.activity)) if (date < oldest) delete state.activity[date];
+  }
+  return state.activity[today];
+}
+
+/**
+ * Adds time spent in the app to today's figures. This runs as the app is put away, so it
+ * writes only that number: saving everything would undo newer progress made in another tab.
+ */
+export function addTime(seconds) {
+  activityToday().seconds += seconds;
+  try {
+    const stored = JSON.parse(localStorage.getItem(KEY));
+    const day = { seconds: 0, words: 0, done: 0, ...stored.activity?.[todayStr()] };
+    day.seconds += seconds;
+    stored.activity = { ...stored.activity, [todayStr()]: day };
+    localStorage.setItem(KEY, JSON.stringify(stored));
+  } catch {
+    // Nothing saved yet, or storage is unavailable: the next save() carries it.
+  }
+}
+
+/** The last n days, oldest first: { date, active, seconds, words, done }. */
+export function activityDays(n) {
+  return recentDays(n).map(({ date, active }) => {
+    const day = state.activity[date] ?? { seconds: 0, words: 0, done: 0 };
+    return { date, ...day, active: active || day.done > 0 };
+  });
+}
+
 export function countNewWord(id) {
+  activityToday().words += 1;
   const progress = langProgress(id);
   const today = todayStr();
   if (progress.newToday.date !== today) progress.newToday = { date: today, count: 0 };
@@ -327,6 +370,7 @@ export function recentDays(n) {
 export function recordActivity() {
   const today = todayStr();
   const { streak } = state;
+  activityToday().done += 1;
   if (streak.lastDate === today) return;
   const days = comeback();
   if (days) state.away = { date: today, days };
