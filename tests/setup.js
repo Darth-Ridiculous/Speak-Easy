@@ -142,6 +142,10 @@ module.exports = async (body) => {
     await c.route('https://script.google.com/**', (route) => route.fulfill({
       contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"success":true}',
     }));
+    // The user count stays out of other tests, whose inboxes expect only reports. count.js turns it on.
+    await c.addInitScript(() => {
+      if (!localStorage.getItem('speakeasy.count.v1')) localStorage.setItem('speakeasy.count.v1', '{"off":true}');
+    });
     await c.addInitScript(mock);
     return c;
   };

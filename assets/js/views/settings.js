@@ -1,4 +1,5 @@
 import * as store from '../store.js';
+import { counting, setCounting } from '../count.js';
 import { goalOf } from '../goals.js';
 import { canSpeak, speak } from '../speech.js';
 import { canOfferInstall, exportProgress, importControl } from './backup.js';
@@ -152,6 +153,13 @@ function indexView({ packs, go, render }) {
     announce('Saved');
   });
 
+  const count = el('input', { type: 'checkbox' });
+  count.checked = counting();
+  count.addEventListener('change', () => {
+    setCounting(count.checked);
+    announce('Saved');
+  });
+
   const quotaText = (pack) => {
     const quota = store.quotaFor(pack.id);
     return quota === 0 ? 'No new words' : `${quota} new a day`;
@@ -172,7 +180,10 @@ function indexView({ packs, go, render }) {
       el('h2', {}, 'Your data'),
       el('p', { class: 'muted' }, 'Progress is stored only on this device. Export it now and then to keep a backup.'),
       button('Export progress', exportProgress),
-      importControl('Import progress from a file', render)),
+      importControl('Import progress from a file', render),
+      el('div', {},
+        el('label', { class: 'check' }, count, 'Include me in the user count'),
+        el('p', { class: 'muted' }, 'On each day you open the app, it sends the date and whether this phone is new. No name, words or progress.'))),
     el('div', { class: 'maker' }, el('p', {}, 'Made by SH'), monogram()),
   ];
 }

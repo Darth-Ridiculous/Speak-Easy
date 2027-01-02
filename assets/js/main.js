@@ -1,6 +1,7 @@
 import { start } from './views/app.js';
 import { warmCache } from './packs.js';
 import { sendReports } from './report.js';
+import { countToday, sendCounts } from './count.js';
 
 // The app works without a service worker; it only adds offline support.
 if ('serviceWorker' in navigator) {
@@ -10,7 +11,12 @@ if ('serviceWorker' in navigator) {
 
 start();
 
-// Reports made without internet go out when it is back.
-window.addEventListener('online', sendReports);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) sendReports(); });
+// Reports and counts made without internet go out when it is back.
+window.addEventListener('online', () => { sendReports(); sendCounts(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  sendReports();
+  countToday();
+});
 sendReports();
+countToday();

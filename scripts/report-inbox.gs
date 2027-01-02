@@ -1,12 +1,16 @@
 // Receives Speak-Easy's mistake reports: one row in this spreadsheet and one email each.
+// Also counts how many phones use the app, one row a day on a "Usage" tab.
 // This runs in Google Apps Script, not in the app. In a new Google Sheet, open
 // Extensions > Apps Script, replace the code with this file, then Deploy > New deployment >
 // Web app, with "Execute as: Me" and "Who has access: Anyone". The address it gives, ending
-// in /exec, goes in REPORT_URL in assets/js/report.js.
+// in /exec, goes in REPORT_URL in assets/js/report.js. After changing this file, use
+// Deploy > Manage deployments > edit > Version: New version, which keeps the same address.
 
 var COLUMNS = ['key', 'date', 'lang', 'kind', 'id', 'text', 'translation', 'context', 'note'];
 var LIMITS = [40, 10, 10, 20, 60, 300, 300, 1000, 500];
 var MOST_ROWS = 5000; // a stop, in case someone floods the address
+var USAGE = 'Usage';
+var OLDEST_DAYS = 90; // a phone that was offline longer than this is not counted for that day
 
 function doPost(e) {
   var report;
@@ -15,6 +19,7 @@ function doPost(e) {
   } catch (error) {
     return answer(false);
   }
+  if (report && report.type === 'count') return answer(countDay(report));
   if (!report || typeof report.key !== 'string' || !report.key
       || typeof report.id !== 'string' || !report.id) return answer(false);
 
@@ -25,7 +30,8 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()
+      .filter(function (s) { return s.getName() !== USAGE; })[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(COLUMNS);
     var rows = sheet.getLastRow() - 1;
     // The app sends again if it missed the answer, so a report already here is not added twice.
@@ -40,6 +46,48 @@ function doPost(e) {
 
   email(values);
   return answer(true);
+}
+
+// Adds one phone to its day. The day is the phone's own, so one sent late still lands there.
+// The message holds no name, address or lasting id; its key only stops a resend counting twice.
+function countDay(message) {
+  var date = message.date;
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  if (typeof message.key !== 'string' || !message.key || message.key.length > 40) return false;
+  var age = (Date.now() - new Date(date + 'T12:00:00Z').getTime()) / 86400000;
+  if (!(age >= -2 && age <= OLDEST_DAYS)) return true; // accepted and left out, so it is not resent
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var cache = CacheService.getScriptCache();
+    if (cache.get(message.key)) return true;
+    var sheet = usageSheet();
+    var last = sheet.getLastRow();
+    var dates = sheet.getRange(1, 1, last, 1).getDisplayValues().map(function (r) { return r[0]; });
+    var row = dates.indexOf(date) + 1;
+    var counts = [0, 0];
+    if (row) counts = sheet.getRange(row, 2, 1, 2).getValues()[0];
+    else row = last + 1;
+    sheet.getRange(row, 1, 1, 3).setValues([[date, Number(counts[0]) + 1,
+      Number(counts[1]) + (message.first === true ? 1 : 0)]]);
+    cache.put(message.key, '1', 21600);
+  } finally {
+    lock.releaseLock();
+  }
+  return true;
+}
+
+function usageSheet() {
+  var book = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = book.getSheetByName(USAGE);
+  if (sheet) return sheet;
+  sheet = book.insertSheet(USAGE, book.getSheets().length);
+  sheet.getRange('A:A').setNumberFormat('@'); // dates stay as written
+  sheet.getRange(1, 1, 1, 3).setValues([['date', 'phones that day', 'new phones']]);
+  sheet.getRange('E1').setValue('Phones so far');
+  sheet.getRange('E2').setFormula('=SUM(C2:C)');
+  return sheet;
 }
 
 // A cell that starts like a formula must stay text.

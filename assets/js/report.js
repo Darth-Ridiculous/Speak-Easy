@@ -9,7 +9,8 @@ const TIMEOUT = 15_000;
 
 let running = null;
 
-async function post({ sent, ...report }) {
+/** Posts to the script. True once it has answered that it kept it. */
+export async function deliver(body) {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), TIMEOUT);
   try {
@@ -18,7 +19,7 @@ async function post({ sent, ...report }) {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       signal: abort.signal,
-      body: JSON.stringify(report),
+      body: JSON.stringify(body),
     });
     return response.ok && (await response.json()).success === true;
   } catch {
@@ -32,7 +33,9 @@ async function post({ sent, ...report }) {
 async function run() {
   for (;;) {
     const report = store.getState().reports.find((r) => !r.sent);
-    if (!report || !await post(report)) return;
+    if (!report) return;
+    const { sent, ...body } = report;
+    if (!await deliver(body)) return;
     store.markSent(report.key);
   }
 }
