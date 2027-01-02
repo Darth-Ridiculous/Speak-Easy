@@ -420,7 +420,7 @@ module.exports = async (body) => {
       const C = ids(l);
       if (/new word/.test(h)) {
         log.push('learn');
-        await btn(p, 'Add to my words').click();
+        await btn(p, 'Got it, next').click();
       } else if (/expression/.test(h)) {
         log.push('expression');
         await p.screenshot({ path: 's-x0.png' });

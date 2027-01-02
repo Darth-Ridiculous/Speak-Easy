@@ -18,7 +18,7 @@ export function showNotice() {
 /** A word seen for the first time. Calls onAdded() once it is in the learner's words. */
 export function newWordStep(pack, card, { title, onAdded }) {
   const { cards } = store.langProgress(pack.id);
-  const add = button('Add to my words', () => {
+  const add = button('Got it, next', () => {
     add.disabled = true;
     if (Object.hasOwn(cards, card.id)) return;
     cards[card.id] = srs.newEntry(todayStr());
@@ -40,7 +40,7 @@ export function newWordStep(pack, card, { title, onAdded }) {
       trapCallout(card),
       verbTable(pack, card)),
     flagButton(card),
-    actions(add),
+    actions(el('p', { class: 'muted' }, 'Say it aloud, then go on. It comes back as a question.'), add),
   ];
 }
 
