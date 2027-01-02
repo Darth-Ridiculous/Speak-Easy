@@ -71,7 +71,7 @@ function reportsView({ packs, go, render }) {
   ];
 }
 
-function quotesView({ go }) {
+function quotesView({ packs, go }) {
   const { quotes } = store.getState();
   const daily = el('input', { type: 'checkbox' });
   daily.checked = quotes.daily;
@@ -101,7 +101,11 @@ function quotesView({ go }) {
     el('fieldset', { class: 'section' },
       el('legend', {}, 'Quotes from'),
       boxes.map(({ many, box }) => el('label', { class: 'check' }, box, many)),
-      el('p', { class: 'muted' }, 'Keep at least one.')),
+      el('p', { class: 'muted' }, 'Keep at least one.'),
+      packs.filter((pack) => pack.quotes.length).map((pack) => {
+        const missing = Object.entries(QUOTE_KINDS).filter(([kind]) => !pack.quotes.some((q) => q.kind === kind));
+        return missing.length ? el('p', { class: 'muted' }, `${pack.name} does not have these yet: ${missing.map(([, { many }]) => many).join(', ')}.`) : null;
+      })),
     back(go),
   ];
 }

@@ -8,8 +8,12 @@ export const QUOTE_KINDS = {
   zen: { one: 'Zen teacher', many: 'Zen teachers' },
 };
 
-/** The same quote all day, then the next one. Null if the pack has none. `off` lists hidden kinds. */
+/**
+ * The same quote all day, then the next one. Null if the pack has none. `off` lists hidden
+ * kinds; a pack with nothing else shows them anyway.
+ */
 export function quoteOfDay(pack, off = []) {
-  const quotes = pack.quotes.filter((q) => !off.includes(q.kind));
+  const chosen = pack.quotes.filter((q) => !off.includes(q.kind));
+  const quotes = chosen.length ? chosen : pack.quotes;
   return quotes[daysBetween('2027-01-01', todayStr()) % quotes.length] || quotes[0] || null;
 }

@@ -49,6 +49,9 @@ suite(async ({ btn, day, far, main, nav, ok, seed, shot, said }) => {
       ok((await hash(p)) !== '#/quote', 'someone still setting up sees no quote');
     }),
     open('q-ru', state('ru'), (p) => p.screenshot({ path: 'ru.png', fullPage: true }), { w: 320, h: 568, dark: 1 }),
+    open('q-ga-zen', state('ga', { off: ['proverb', 'author', 'stoic'] }), async (p) => {
+      ok((await hash(p)) === '#/quote', 'a language without the chosen kind still has a quote');
+    }),
     open('q-ga', state('ga'), async (p) => {
       ok(await p.locator('.hero .reading').isVisible(), 'Irish shows how it sounds');
       await p.screenshot({ path: 'ga.png', fullPage: true });

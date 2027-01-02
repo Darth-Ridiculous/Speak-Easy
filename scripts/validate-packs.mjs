@@ -177,7 +177,6 @@ function checkPack(entry) {
     if (q.kind !== 'proverb' && !(isText(q.by) && isText(q.source))) fail(q.id, 'needs by and source');
     if (['stoic', 'zen'].includes(q.kind) && !isText(q.from)) fail(q.id, 'needs from, the language it was first written in');
   }
-  for (const kind of quotes.length ? Object.keys(QUOTE_KINDS) : []) if (!quotes.some((q) => q.kind === kind)) fail(meta.quotes, `has no ${kind} quotes`);
   unique(quotes, (q) => q.id, `${entry.id} quote ids`);
   unique(quotes, (q) => q.text, `${entry.id} quotes`);
   const sounds = load(meta.readings)?.words;
