@@ -3,6 +3,9 @@ import { warmCache } from './packs.js';
 import { sendReports } from './report.js';
 import { countToday, sendCounts } from './count.js';
 import { startTimer } from './timer.js';
+import { watchForFailures } from './views/crash.js';
+
+watchForFailures();
 
 // The app works without a service worker; it only adds offline support.
 if ('serviceWorker' in navigator) {

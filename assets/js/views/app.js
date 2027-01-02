@@ -38,6 +38,7 @@ import { songView, songsView } from './songs.js';
 import { leaveSpeaking, speakView } from './speak.js';
 import { settingsNeeds, settingsView } from './settings.js';
 import { quoteView } from './quote.js';
+import { showFailure } from './crash.js';
 import { quoteOfDay } from '../quotes.js';
 
 const QUICK = 150; // ms: words saved on the device are there sooner, so nothing flashes by
@@ -154,7 +155,17 @@ const context = (pack) => ({
   pack, go, render, startReview: (queue) => startReview(pack, queue),
 });
 
+/** Shows the screen for the address, or says that it could not. */
 export function render() {
+  try {
+    draw();
+  } catch (error) {
+    waiting = null;
+    showFailure(error);
+  }
+}
+
+function draw() {
   waiting = null;
   const nav = document.getElementById('nav');
   const tabs = document.getElementById('tabs');
@@ -336,9 +347,13 @@ function missingPackView(absent = []) {
 
 /** The first screen. The quote of the day comes first, then a pop quiz. */
 function launch() {
-  const route = !loadError && store.getState().settings.primary && launchRoute();
-  if (route) redirect(route);
-  else render();
+  try {
+    const route = !loadError && store.getState().settings.primary && launchRoute();
+    if (route) redirect(route);
+    else render();
+  } catch (error) {
+    showFailure(error);
+  }
 }
 
 export async function start() {

@@ -366,6 +366,13 @@ h2 {
   margin: var(--space-4) var(--gutter) 0;
 }
 
+/* It can arrive while the page is scrolled down, so it stays in sight. */
+#crash-notice {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 2;
+}
+
 .undo {
   display: flex;
   align-items: center;

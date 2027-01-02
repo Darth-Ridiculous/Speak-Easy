@@ -1,5 +1,6 @@
 import { todayStr, addDays, daysBetween } from './util.js';
 import { QUOTE_KINDS } from './quotes.js';
+import { APP_VERSION } from './version.js';
 
 const KEY = 'speakeasy.v1';
 const SPARE = 'speakeasy.v1.spare'; // the last good save from an earlier opening or day
@@ -25,6 +26,7 @@ export const NOTE_LENGTH = 500;
 const REPORTS_KEPT = 100;
 const REPORT_TEXT = {
   key: 40, date: 10, lang: 10, kind: 20, id: 60, text: 300, translation: 300, context: 1000, note: NOTE_LENGTH,
+  version: 10,
 };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ACTIVITY_DAYS = 400;
@@ -515,20 +517,36 @@ export function removeFlag(cardId) {
   save();
 }
 
-/** Keeps a mistake report until it is sent. Returns its key. */
+/**
+ * Changes the saved list of reports and nothing else. A report can follow a failure that left
+ * progress in memory half changed, so the rest of the save is written back exactly as it was.
+ */
+function writeReports(change) {
+  catchUp(); // what another window saved stays
+  state.reports = change(state.reports);
+  try {
+    const text = localStorage.getItem(KEY);
+    // A save that cannot be read is left alone: the report then lasts until the app closes.
+    const raw = text === null ? emptyState() : JSON.parse(text);
+    raw.reports = change(Array.isArray(raw.reports) ? raw.reports : []);
+    const next = JSON.stringify(raw);
+    localStorage.setItem(KEY, next);
+    saved = next;
+  } catch {
+    warning ||= 'Your report could not be saved on this device.';
+  }
+}
+
+/** Keeps a report until it is sent. Returns its key. */
 export function addReport(details) {
   const key = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-  const report = { ...clipReport({ ...details, key, date: todayStr() }), sent: false };
-  state.reports = trimReports([...state.reports, report]);
-  save();
+  const report = { ...clipReport({ ...details, key, date: todayStr(), version: APP_VERSION }), sent: false };
+  writeReports((reports) => trimReports([...reports, report]));
   return key;
 }
 
 export function markSent(key) {
-  const report = state.reports.find((r) => r.key === key);
-  if (!report) return;
-  report.sent = true;
-  save();
+  writeReports((reports) => reports.map((r) => (r.key === key ? { ...r, sent: true } : r)));
 }
 
 export function clearReports() {

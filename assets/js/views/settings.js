@@ -61,10 +61,10 @@ function reportsView({ packs, go, render }) {
     return node;
   };
   return [
-    statement(count, el('p', {}, waiting ? `${waiting} not sent yet. Open the app with internet to send.` : 'Thank you for helping to correct the words.')),
+    statement(count, el('p', {}, waiting ? `${waiting} not sent yet. Open the app with internet to send.` : reports.some((r) => r.kind === 'crash') ? 'Thank you for helping to improve Speak-Easy.' : 'Thank you for helping to correct the words.')),
     el('ul', { class: 'words entries' },
       [...reports].reverse().map((r) => el('li', {},
-        el('strong', { lang: r.lang }, r.text),
+        r.kind === 'crash' ? el('strong', {}, 'A problem with the app') : el('strong', { lang: r.lang }, r.text),
         r.note ? el('span', {}, r.note) : null,
         el('span', { class: 'muted' }, r.sent ? 'Sent' : 'Waiting to send'))),
       flagged.map(({ pack, card }) => el('li', {},

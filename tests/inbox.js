@@ -16,15 +16,17 @@ function inbox() {
   const props = {};
   const cache = {};
   const box = { rows, usage, mails: 0, today: '2027-01-02' };
-  const range = (list, row, col) => ({
+  const range = (list, row, col, rows_, cols) => ({
     createTextFinder: (key) => ({ matchEntireCell: () => ({ findNext: () => list.slice(1).find((r) => r[0] === key) || null }) }),
     getDisplayValues: () => list.map((r) => [r[0]]),
-    getValues: () => [list[row - 1].slice(1, 3)],
+    getValues: () => [list[row - 1].slice(col - 1, col - 1 + cols)],
     setValues: ([values]) => { list[row - 1] = values; },
-    setNumberFormat() {}, setValue() {}, setFormula() {},
+    setValue: (v) => { if (list[row - 1]) list[row - 1][col - 1] = v; },
+    setNumberFormat() {}, setFormula() {},
   });
   const sheet = (name, list) => ({
-    getName: () => name, getLastRow: () => list.length, appendRow: (r) => list.push(r), getRange: (r, c) => range(list, r, c),
+    getName: () => name, getLastRow: () => list.length, appendRow: (r) => list.push(r), getRange: (...at) => range(list, ...at),
+    getLastColumn: () => Math.max(0, ...list.map((r) => r.length)),
   });
   const book = {
     getSheets: () => [sheet('Sheet1', rows)],
@@ -67,4 +69,24 @@ let counted = 0;
 for (let i = 0; i < 5001; i += 1) if (box.send({ type: 'count', key: `d${i}`, date: '2027-01-03', first: false })) counted += 1;
 ok(counted === 5000, `counts stop at 5000 a day, got ${counted}`);
 ok(box.usage.find((r) => r[0] === '2027-01-03')[1] === 5000, 'and the sheet agrees');
+const HEADINGS = ['key', 'date', 'lang', 'kind', 'id', 'text', 'translation', 'context', 'note'];
+const full = inbox();
+full.send({ ...report(1), version: 'v39' });
+ok(full.rows[0].join() === [...HEADINGS, 'version'].join() && full.rows[1][9] === 'v39', 'a new sheet has a column for the version');
+
+const old = inbox();
+old.rows.push([...HEADINGS], ['a', '2027-01-01', 'es', 'word', 'es-0001', 'casa', 'house', '', 'n']);
+const before = JSON.stringify(old.rows[1]);
+ok(old.send({ ...report(2), kind: 'crash', version: 'v39' }) === true, 'a crash report is accepted');
+ok(old.rows[0].join() === [...HEADINGS, 'version'].join() && JSON.stringify(old.rows[1]) === before,
+  'an older sheet gains the heading and keeps its rows');
+ok(old.rows[2][3] === 'crash' && old.rows[2][9] === 'v39', 'and the version lands under it');
+
+const own = inbox();
+own.rows.push([...HEADINGS, 'status']);
+own.send({ ...report(3), version: 'v39' });
+own.send({ ...report(4), version: '=v' });
+ok(own.rows[0].join() === [...HEADINGS, 'status', 'version'].join() && own.rows[1][9] === '' && own.rows[1][10] === 'v39',
+  'a column the keeper added stays theirs');
+ok(own.rows[2][10] === "'=v" && own.rows[0].length === 11, 'the heading is added once');
 process.exit(failed ? 1 : 0);

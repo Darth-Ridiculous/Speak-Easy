@@ -1,7 +1,7 @@
 // "Report a mistake": on every kind of content, sent at once, or kept until it can be.
 const suite = require('./setup.js');
 
-suite(async ({ btn, day, five, home, main, nav, ok }) => {
+suite(async ({ ROOT, btn, day, five, fs, home, main, nav, ok }) => {
   const REPORT = /^Report a mistake/;
   const stored = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('speakeasy.v1')).reports || []);
   // What the script would receive. `down` makes it refuse, as when it is unreachable.
@@ -40,6 +40,7 @@ suite(async ({ btn, day, five, home, main, nav, ok }) => {
       const [sent] = box.got;
       ok(box.got.length === 1 && sent.kind === 'word' && sent.lang === 'es' && sent.id.startsWith('es-')
         && sent.text && sent.note === 'should be <b>other</b>' && sent.sent === undefined, 'word report sent ' + JSON.stringify(sent));
+      ok(sent.version === /SHELL_VERSION = '(v\d+)'/.exec(fs.readFileSync(`${ROOT}/sw.js`, 'utf8'))[1], 'with the app version ' + sent.version);
       ok((await stored(p))[0].sent === true && /Report sent/.test(await main(p)), 'and says so');
       await p.screenshot({ path: 's-word.png' });
       await nav(p, '#/settings/reports');

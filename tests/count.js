@@ -21,7 +21,7 @@ function inboxScript(root) {
         createTextFinder: () => ({ matchEntireCell: () => ({ findNext: () => null }) }),
       };
     };
-    return { rows, getName: () => name, getLastRow: () => rows.length, getRange: range, appendRow: (v) => rows.push(v) };
+    return { rows, getName: () => name, getLastRow: () => rows.length, getLastColumn: () => Math.max(0, ...rows.map((row) => row.length)), getRange: range, appendRow: (v) => rows.push(v) };
   };
   sheets.push(sheet('Sheet1'));
   const book = {
