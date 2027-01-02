@@ -21,7 +21,7 @@ export const words = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLo
   .replaceAll('œ', 'oe').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const plain = (text) => words(text).join('');
 
-function distance(a, b) {
+export function distance(a, b) {
   let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i += 1) {
     const current = [i];

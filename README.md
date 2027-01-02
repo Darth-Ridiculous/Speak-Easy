@@ -8,6 +8,8 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Verb form drills
 - Alphabet lessons: letters, accents and letter pairs, with their names and sounds
 - Speaking practice: the browser's speech service says what it heard, or learners record themselves and compare
+- A daily session that mixes reviews, new words, listening and speaking
+- Three games with a best score to beat: Match, Builder and Sharp ears
 - Skill test: say or write English sentences in the language
 - Listening test, and conversations with a scripted partner who understands several replies
 - Daily reminder through the phone's calendar, with an optional word of the day

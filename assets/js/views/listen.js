@@ -28,26 +28,37 @@ export function listenView(ctx) {
     session = { langId: pack.id, items, position: 0, answers: [] };
   }
   if (session.position >= session.items.length) return resultView(pack, go, render);
-  return questionStep(pack, session.items[session.position], render);
-}
-
-const rightCount = () => session.answers.filter((a) => a.right).length;
-
-function questionStep(pack, { card, options }, render) {
-  const holder = el('div', { class: 'stack' });
-  const finish = (outcome) => {
-    const right = outcome === 'right';
-    giveUp.remove();
-    session.answers.push({ card, right });
-    const verdict = { right: 'Correct', close: 'Close', wrong: 'Not quite' }[outcome];
-    announce(`${verdict}. Answer: ${card.sentence}`);
-    const next = button(session.position === session.items.length - 1 ? 'See result' : 'Next', () => {
+  const item = session.items[session.position];
+  return listenStep(pack, item, {
+    title: `Listening, ${session.position + 1} of ${session.items.length}`,
+    nextLabel: session.position === session.items.length - 1 ? 'See result' : 'Next',
+    onAnswer: (right) => session.answers.push({ card: item.card, right }),
+    onNext: () => {
       session.position += 1;
       if (session.position === session.items.length) {
         store.saveListening(pack.id, { right: rightCount(), of: session.items.length });
       }
       render();
-    }, { class: 'primary' });
+    },
+  });
+}
+
+const rightCount = () => session.answers.filter((a) => a.right).length;
+
+/** One sentence to hear. Calls onAnswer(right) at once and onNext() when the learner moves on. */
+export function listenStep(pack, { card, options }, {
+  title, nextLabel, onAnswer, onNext,
+}) {
+  const holder = el('div', { class: 'stack' });
+  const finish = (outcome) => {
+    const right = outcome === 'right';
+    giveUp.remove();
+    store.recordActivity();
+    store.save();
+    onAnswer(right);
+    const verdict = { right: 'Correct', close: 'Close', wrong: 'Not quite' }[outcome];
+    announce(`${verdict}. Answer: ${card.sentence}`);
+    const next = button(nextLabel, onNext, { class: 'primary' });
     holder.append(
       el('h2', { class: right ? 'is-correct' : 'is-wrong' }, verdict),
       el('div', {}, target(pack, 'p', card.sentence, { class: 'answer' }), el('p', { class: 'muted' }, card.sentenceTranslation)),
@@ -65,7 +76,7 @@ function questionStep(pack, { card, options }, render) {
   speak(pack, card.sentence); // opening this test is asking for sound, whatever the setting
   return [
     hero(
-      heading(`Listening, ${session.position + 1} of ${session.items.length}`),
+      heading(title),
       el('p', { class: 'display display-m' }, options ? 'What does it mean?' : 'What did you hear?'),
       playButtons(pack, card.sentence, 'sentence'),
       el('p', {}, 'Hear nothing? Turn the volume up and check that an iPhone is not in silent mode.'),

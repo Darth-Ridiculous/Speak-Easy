@@ -8,9 +8,8 @@ import {
   el, target, button, heading, playButtons, autoplay, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
   inlineEdit, announce,
 } from './dom.js';
-import { SPEAK_SESSION, listenSession, testSession } from '../spoken.js';
+import { SPEAK_SESSION, testSession } from '../spoken.js';
 import { talksValue } from './talk.js';
-import { storiesValue } from './stories.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
 const TYPE_VERBS_FROM_BOX = 3;
@@ -355,38 +354,54 @@ export function progressView(ctx) {
   ];
 }
 
-/* ---------- Rows on Home ---------- */
+/* ---------- Practice page ---------- */
 
-export function practiceRows(ctx) {
+export function practiceView(ctx) {
   const { pack } = ctx;
   const progress = store.langProgress(pack.id);
   const open = (route) => () => ctx.go(route);
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const known = srs.learnedCards(pack, progress.cards).length;
   const tricky = srs.trickyCards(pack, progress.cards).length;
   const verbCount = quiz.practiceVerbs(pack, progress.cards).length;
   const topic = pack.topics.find((t) => t.id === progress.topic);
-  const rows = [];
+  const ready = testSession(pack, progress.cards, false).length;
+  const test = progress.tests.at(-1);
+  const heard = progress.listening.at(-1);
+  const remaining = store.newRemaining(pack.id);
+
+  let newValue = `${remaining} left today`;
+  if (!srs.nextNewCard(pack, progress.cards, progress.topic)) newValue = 'All learned';
+  else if (store.quotaFor(pack.id) === 0) newValue = 'Off';
+  else if (remaining === 0) newValue = 'Done today';
+
+  let alphabet = null;
   if (pack.alphabet) {
     const due = quiz.dueLetters(pack, progress.letters, todayStr()).length;
-    const met = Object.keys(progress.letters).length;
-    rows.push(row('Alphabet', due ? `${due} to review` : `${met} of ${pack.alphabet.letters.length}`, open('alphabet')));
+    alphabet = row('Alphabet', due ? `${due} to review`
+      : `${Object.keys(progress.letters).length} of ${pack.alphabet.letters.length}`, open('alphabet'));
   }
-  const sayable = Math.min(SPEAK_SESSION, srs.learnedCards(pack, progress.cards).length);
-  if (sayable > 0) rows.push(row('Speaking', `${sayable} ${sayable === 1 ? 'word' : 'words'}`, open('speak')));
-  const questions = testSession(pack, progress.cards, false).length;
-  const last = progress.tests.at(-1);
-  if (questions > 0) {
-    rows.push(row('Skill test', last
-      ? `${last.spoken + last.written} of ${last.spokenOf + last.writtenOf} last time` : `${questions} sentences`, open('test')));
-  }
-  const sentences = listenSession(pack, progress.cards, false).length;
-  const heard = progress.listening.at(-1);
-  if (sentences > 0) {
-    rows.push(row('Listening test', heard ? `${heard.right} of ${heard.of} last time` : `${sentences} sentences`, open('listen')));
-  }
-  if (pack.conversations.length > 0) rows.push(row('Conversations', talksValue(pack), open('talks')));
-  if (verbCount > 0) rows.push(row('Verb forms', `${verbCount} ${verbCount === 1 ? 'verb' : 'verbs'}`, open('verbs')));
-  if (tricky > 0) rows.push(row('Tricky words', String(tricky), open('tricky')));
-  if (pack.stories.length > 0) rows.push(row('Stories', storiesValue(pack, progress), open('stories')));
-  if (pack.topics.length > 0) rows.push(row('Topic', topic ? topic.name : 'Usual order', open('topics')));
-  return rows;
+  const group = (title, ...rows) => (rows.some(Boolean)
+    ? el('section', {}, el('h2', {}, title), el('ul', { class: 'rows' }, rows)) : null);
+
+  return [
+    statement('Practice', el('p', {}, 'Extra work on one skill. Today’s session already covers the basics.')),
+    group(
+      'Speak and listen',
+      known ? row('Speaking', plural(Math.min(SPEAK_SESSION, known), 'word'), open('speak')) : null,
+      ready ? row('Listening test', heard ? `${heard.right} of ${heard.of} last time` : plural(ready, 'sentence'), open('listen')) : null,
+      pack.conversations.length ? row('Conversations', talksValue(pack), open('talks')) : null,
+      ready ? row('Skill test', test ? `${test.spoken + test.written} of ${test.spokenOf + test.writtenOf} last time`
+        : plural(ready, 'sentence'), open('test')) : null,
+    ),
+    group(
+      'Words and letters',
+      row('New words', newValue, open('learn')),
+      tricky ? row('Tricky words', String(tricky), open('tricky')) : null,
+      verbCount ? row('Verb forms', plural(verbCount, 'verb'), open('verbs')) : null,
+      alphabet,
+      pack.topics.length ? row('Topic', topic ? topic.name : 'Usual order', open('topics')) : null,
+    ),
+    homeAction(ctx),
+  ];
 }

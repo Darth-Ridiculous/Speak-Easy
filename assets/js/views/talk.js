@@ -21,7 +21,11 @@ export function leaveTalk(route, id) {
 const learnedCount = (pack) => srs.learnedCards(pack, store.langProgress(pack.id).cards).length;
 const isDone = (pack, talk) => Object.hasOwn(store.langProgress(pack.id).talks, talk.id);
 
-/** The value of the Conversations row on Home. */
+/** The first open conversation not finished yet, or null. */
+export const freshTalk = (pack) => pack.conversations
+  .find((t) => learnedCount(pack) >= t.after && !isDone(pack, t)) || null;
+
+/** The value of the Conversations row. */
 export function talksValue(pack) {
   const learned = learnedCount(pack);
   const fresh = pack.conversations.filter((t) => learned >= t.after && !isDone(pack, t)).length;

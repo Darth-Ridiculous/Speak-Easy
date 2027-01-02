@@ -6,20 +6,20 @@ import * as quiz from '../quiz.js';
 import { stopSpeaking } from '../speech.js';
 import { todayStr } from '../util.js';
 import {
-  el, target, button, heading, announce, posLabel, sentenceBlock, trapCallout, verbTable,
-  hero, statement, actions, row, wordHero, autoplay,
+  el, target, button, heading, announce, hero, statement, actions,
 } from './dom.js';
-import { questionView, feedbackView, flagButton } from './question.js';
-import {
-  homeNote, importControl, installView, shouldAskInstall,
-} from './backup.js';
+import { questionView } from './question.js';
+import { importControl, installView, shouldAskInstall } from './backup.js';
 import { reminderView } from './reminder.js';
+import { gradedQuestion, newWordStep, showNotice } from './lesson.js';
+import { homeView, leaveToday, todayView } from './today.js';
+import { gameView, gamesView, leaveGame } from './games.js';
 import { leaveTest, testView } from './test.js';
 import { leaveListen, listenView } from './listen.js';
 import { leaveTalk, talkView, talksView } from './talk.js';
 import { installed, protectStorage } from '../platform.js';
 import {
-  leavePractice, practiceRows,
+  leavePractice, practiceView,
   verbsView, alphabetView, topicsView, trickyView, progressView,
 } from './practice.js';
 import { storiesView, storyView } from './stories.js';
@@ -39,6 +39,7 @@ const PRACTICE_VIEWS = {
   verbs: verbsView, alphabet: alphabetView, topics: topicsView, tricky: trickyView, progress: progressView,
   stories: storiesView, story: storyView, speak: speakView, test: testView,
   listen: listenView, talks: talksView, talk: talkView,
+  today: todayView, practice: practiceView, games: gamesView, game: gameView,
 };
 
 const packById = (id) => packs.find((p) => p.id === id);
@@ -77,13 +78,6 @@ function applyAccent(pack) {
   }
 }
 
-function showNotice() {
-  const notice = document.getElementById('notice');
-  const text = store.getStorageWarning();
-  notice.textContent = text;
-  notice.hidden = !text;
-}
-
 function show(nodes) {
   const view = document.getElementById('view');
   view.replaceChildren(...[nodes].flat(Infinity).filter(Boolean));
@@ -118,6 +112,8 @@ export function render() {
   leaveSpeaking(name);
   leaveTest(name);
   leaveListen(name);
+  leaveToday(name);
+  leaveGame(name, routeParts()[1]);
   leaveTalk(name, routeParts()[1]);
 
   if (loadError || packs.length === 0) {
@@ -186,7 +182,7 @@ export function render() {
     }
     show(view);
   } else if (name === 'home') {
-    show(homeView(pack));
+    show(homeView(context(pack), { switcher: switcher(), notice: failedNotice() }));
   } else {
     redirect('home');
     return;
@@ -302,65 +298,6 @@ function switcher() {
     }, { 'aria-pressed': String(pack.id === active), 'aria-label': pack.name })));
 }
 
-/* ---------- Home ---------- */
-
-/** The one thing worth doing next: { title, text, label, route }. */
-function nextStep(pack, { due, remaining, hasNew, lettersLeft }) {
-  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-  if (due > 0) {
-    return { title: `${plural(due, 'word')} to review`, label: 'Start review', route: 'review' };
-  }
-  if (lettersLeft > 0) {
-    const all = pack.alphabet.letters.length;
-    return {
-      title: lettersLeft === all ? 'Read the alphabet first' : `${plural(lettersLeft, 'letter')} to go`,
-      text: lettersLeft === all
-        ? `${all} letters, four at a time. The words are much easier once you can read them.`
-        : 'Four more take about two minutes.',
-      label: 'Learn letters',
-      route: 'alphabet',
-    };
-  }
-  if (hasNew && remaining > 0) {
-    return { title: `${plural(remaining, 'new word')} today`, label: 'Learn new word', route: 'learn' };
-  }
-  if (!hasNew) return { title: 'Every word learned', text: 'Keep reviewing. Words come back when they are due.' };
-  return { title: 'Done for today', text: 'Nothing is due. Practice below, or come back tomorrow.' };
-}
-
-function homeView(pack) {
-  const progress = store.langProgress(pack.id);
-  const due = srs.dueCards(pack, progress.cards, todayStr()).length;
-  const learned = srs.learnedCards(pack, progress.cards).length;
-  const remaining = store.newRemaining(pack.id);
-  const hasNew = srs.nextNewCard(pack, progress.cards, progress.topic) !== null;
-  const streak = store.currentStreak();
-  const lettersLeft = pack.newScript
-    ? pack.alphabet.letters.filter((l) => !Object.hasOwn(progress.letters, l.id)).length : 0;
-  const step = nextStep(pack, { due, remaining, hasNew, lettersLeft });
-
-  let newValue = `${remaining} left today`;
-  if (!hasNew) newValue = 'All learned';
-  else if (store.quotaFor(pack.id) === 0) newValue = 'Off';
-  else if (remaining === 0) newValue = 'Done today';
-
-  return [
-    hero(
-      switcher(),
-      heading(step.title, { class: 'display' }),
-      step.text ? el('p', {}, step.text) : null,
-      step.route ? button(step.label, () => go(step.route), { class: 'primary' }) : null,
-      streak > 0 ? el('p', {}, streak === 1 ? 'Day 1 of a new streak' : `${streak} days in a row`) : null,
-    ),
-    homeNote(context(pack)),
-    el('ul', { class: 'rows' },
-      step.route !== 'learn' ? row('New words', newValue, () => go('learn')) : null,
-      practiceRows(context(pack)),
-      row('Your progress', `${learned} of ${pack.cards.length}`, () => go('progress'))),
-    failedNotice(),
-  ];
-}
-
 /* ---------- Placement ---------- */
 
 function placementView(pack) {
@@ -457,60 +394,10 @@ function learnView(pack) {
     ];
   }
 
-  const add = button('Add to my words', () => {
-    add.disabled = true;
-    if (Object.hasOwn(progress.cards, card.id)) return;
-    progress.cards[card.id] = srs.newEntry(todayStr());
-    store.countNewWord(pack.id);
-    store.recordActivity();
-    store.save();
-    render();
-    announce(`Added ${card.word}`);
-  }, { class: 'primary' });
-
   const remaining = store.newRemaining(pack.id);
-  autoplay(pack, card.word);
-  return [
-    wordHero(pack, card, remaining === 1 ? 'Last new word today' : `New word, ${remaining} left today`),
-    el('article', { class: 'stack' },
-      el('div', {},
-        el('p', { class: 'answer' }, card.translation),
-        el('p', { class: 'muted' }, posLabel(card))),
-      sentenceBlock(pack, card),
-      trapCallout(card),
-      verbTable(pack, card)),
-    flagButton(card),
-    actions(add),
-  ];
-}
-
-/* ---------- Answering ---------- */
-
-/**
- * A question followed by its feedback. A card quizzed before it is due only
- * moves in the schedule if the answer is wrong.
- */
-function gradedQuestion(pack, card, {
-  title, nextLabel, onResult, onNext,
-}) {
-  const progress = store.langProgress(pack.id);
-  const entry = progress.cards[card.id];
-  const type = quiz.questionType(card, entry.box, store.typedModeFor(pack));
-  const holder = el('div', { class: 'stack' });
-
-  const view = questionView(pack, quiz.makeQuestion(pack, card, type), (result) => {
-    const today = todayStr();
-    const due = srs.isDue(entry, today);
-    if (due) store.logReview(pack.id, result.correct);
-    if (due || !result.correct) srs.grade(entry, result.correct, today);
-    store.recordActivity();
-    store.save();
-    showNotice();
-    onResult(result);
-    holder.append(feedbackView(pack, card, result, nextLabel, onNext));
+  return newWordStep(pack, card, {
+    title: remaining === 1 ? 'Last new word today' : `New word, ${remaining} left today`, onAdded: render,
   });
-  holder.append(...[view.body].flat());
-  return [hero(heading(title), view.hero), holder];
 }
 
 /* ---------- Pop quiz ---------- */

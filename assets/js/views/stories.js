@@ -16,6 +16,9 @@ function shelf(pack) {
   }));
 }
 
+/** The first open story not read yet, or null. */
+export const unreadStory = (pack) => shelf(pack).find((s) => s.open && !s.read)?.story || null;
+
 /** The value of the Stories row on Home. */
 export function storiesValue(pack) {
   const items = shelf(pack);

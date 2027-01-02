@@ -1,0 +1,43 @@
+// The daily session: what is due, the new words, and a little listening and speaking.
+import { dueCards, learnedCards, newCards } from './srs.js';
+import { listenSession, speakSession } from './spoken.js';
+import { shuffle, todayStr } from './util.js';
+
+// After a long break the pile comes back in portions.
+export const REVIEWS_PER_SESSION = 20;
+const EXTRA = 3; // sentences to hear, and things to say
+const REVIEWS_BETWEEN = 4;
+const SECONDS = { review: 10, learn: 20, listen: 15, speak: 15 };
+
+/**
+ * Steps in order: { type: 'review' | 'learn' | 'listen' | 'speak', card, ... }.
+ * newCount is how many new words may be added; 0 while letters still come first.
+ */
+export function todayPlan(pack, progress, {
+  newCount, canListen, canTalk, writing,
+}) {
+  const { cards, today } = progress;
+  const done = today.date === todayStr() ? today : {};
+  const reviews = dueCards(pack, cards, todayStr()).slice(0, REVIEWS_PER_SESSION);
+  const fresh = newCards(pack, cards, progress.topic, newCount);
+  const listens = canListen && !done.listened
+    ? listenSession(pack, cards, writing).slice(0, EXTRA).map((item) => ({ type: 'listen', ...item })) : [];
+
+  const steps = [];
+  reviews.forEach((card, i) => {
+    steps.push({ type: 'review', card });
+    if ((i + 1) % REVIEWS_BETWEEN === 0 && listens.length) steps.push(listens.shift());
+  });
+  steps.push(...listens, ...fresh.map((card) => ({ type: 'learn', card })));
+  // New words are asked once more before the session ends.
+  steps.push(...shuffle(fresh).map((card) => ({ type: 'review', card })));
+  if (canTalk && !done.spoke) {
+    const known = speakSession(learnedCards(pack, cards), cards);
+    const say = [...fresh.map((card) => ({ card, kind: 'word' })), ...known].slice(0, EXTRA);
+    steps.push(...say.map((item) => ({ type: 'speak', ...item })));
+  }
+  return steps;
+}
+
+export const countSteps = (steps, type) => steps.filter((s) => s.type === type).length;
+export const planMinutes = (steps) => Math.max(1, Math.round(steps.reduce((sum, s) => sum + SECONDS[s.type], 0) / 60));

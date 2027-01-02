@@ -58,10 +58,13 @@ export function trickyCards(pack, entries) {
 }
 
 /** The next unlearned card: from the chosen topic first, then in teaching order. */
-export function nextNewCard(pack, entries, topicId) {
-  const fresh = (card) => !Object.hasOwn(entries, card.id);
+export const nextNewCard = (pack, entries, topicId) => newCards(pack, entries, topicId, 1)[0] || null;
+
+/** The next unlearned cards, in the same order. */
+export function newCards(pack, entries, topicId, count) {
   const topic = pack.topics.find((t) => t.id === topicId);
-  return topic?.cards.map((id) => pack.byId.get(id)).find(fresh) || pack.cards.find(fresh) || null;
+  const ordered = new Set([...(topic?.cards || []).map((id) => pack.byId.get(id)), ...pack.cards]);
+  return [...ordered].filter((card) => !Object.hasOwn(entries, card.id)).slice(0, count);
 }
 
 /** Reviews falling due on each of the next days; overdue ones count as today. */

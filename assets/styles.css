@@ -85,6 +85,7 @@
   --column: 34rem;
   --cell: 4rem;
   --mic: 6rem;
+  --tile: 3.75rem;
   --gap-width: 2.2em;
   --hidden-size: 1px;
   --rise: 6px;
@@ -734,6 +735,78 @@ button.mic.is-live {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+section > .rows {
+  margin-top: var(--space-2);
+}
+
+/* ---------- Games ---------- */
+
+.score {
+  font-family: var(--font-word);
+  font-size: var(--text-display-s);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-display);
+}
+
+.match {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.match > div {
+  display: grid;
+  min-height: var(--tile);
+}
+
+.match button {
+  padding: var(--space-2);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+}
+
+.match button[aria-pressed="true"] {
+  border-color: var(--flood);
+  background: var(--flood);
+  color: var(--color-on-fill);
+}
+
+.match .is-gone {
+  visibility: hidden;
+}
+
+.match .is-wrong,
+.tile.is-wrong {
+  border-color: var(--color-bad);
+  color: var(--color-bad);
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--space-2);
+}
+
+.tiles.line {
+  min-height: calc(var(--target) + var(--space-3));
+  padding-bottom: var(--space-3);
+  border-bottom: var(--line-strong) solid var(--color-control);
+}
+
+.tile {
+  padding-inline: var(--space-3);
+}
+
+span.tile {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  padding-inline: 0 var(--space-1);
+  font-weight: var(--weight-medium);
 }
 
 .halves {

@@ -44,6 +44,8 @@ function emptyProgress() {
     tests: [], // skill tests, oldest first
     listening: [], // listening tests, oldest first
     talks: {}, // conversation id: date finished
+    best: {}, // game id: highest score
+    today: { date: null, listened: false, spoke: false }, // the daily session
     newToday: { date: null, count: 0 },
   };
 }
@@ -101,6 +103,10 @@ function sanitize(raw) {
       }));
     clean.listening = (Array.isArray(p.listening) ? p.listening : []).filter((t) => isObject(t) && isDate(t.date))
       .slice(-TESTS_KEPT).map((t) => ({ date: t.date, right: count(t.right), of: count(t.of) }));
+    for (const [game, score] of Object.entries(isObject(p.best) ? p.best : {})) clean.best[game] = count(score);
+    if (isObject(p.today) && isDate(p.today.date)) {
+      clean.today = { date: p.today.date, listened: p.today.listened === true, spoke: p.today.spoke === true };
+    }
     for (const [talk, date] of Object.entries(isObject(p.talks) ? p.talks : {})) {
       if (isDate(date)) clean.talks[talk] = date;
     }
@@ -316,6 +322,28 @@ export function setReminder(time, words) {
 }
 export function declineReminder() {
   state.reminder.declined = true;
+  save();
+}
+
+/** Keeps a game score if it is the best so far. */
+export function saveScore(id, game, score) {
+  const { best } = langProgress(id);
+  best[game] = Math.max(best[game] || 0, score);
+  recordActivity();
+  save();
+}
+
+export function startToday(id) {
+  const progress = langProgress(id);
+  if (progress.today.date === todayStr()) return;
+  progress.today = { date: todayStr(), listened: false, spoke: false };
+  save();
+}
+
+/** Marks the 'listen' or 'speak' part of today's session as done. */
+export function finishTodayPart(id, part) {
+  startToday(id);
+  langProgress(id).today[part === 'listen' ? 'listened' : 'spoke'] = true;
   save();
 }
 
