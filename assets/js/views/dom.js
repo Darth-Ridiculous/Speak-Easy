@@ -124,6 +124,50 @@ export function gapSlot() {
 /** The main action, kept within thumb reach at the bottom of the screen. */
 export const actions = (...children) => el('div', { class: 'actions' }, children);
 
+/**
+ * Scrolls down just far enough to show what has appeared from `top` to `bottom` above the main
+ * action, which would otherwise be below the edge of a short screen. `top` always stays in view.
+ */
+export function bringUp(top, bottom = top) {
+  const bar = document.querySelector('#view .actions');
+  const gap = 12;
+  const below = bottom.getBoundingClientRect().bottom + gap - (window.innerHeight - (bar?.offsetHeight || 0));
+  const by = Math.min(below, top.getBoundingClientRect().top - gap);
+  if (by <= 0) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollBy({ top: by, behavior: still ? 'auto' : 'smooth' });
+}
+
+/** Once a result is in the page: shows it, and puts keyboard users on the next step. */
+export function showResult(next, top, bottom) {
+  requestAnimationFrame(() => {
+    if (!next.isConnected) return;
+    next.focus({ preventScroll: true });
+    bringUp(top, bottom);
+  });
+}
+
+const DOUBLE_TAP = 500; // ms
+const SAME_PLACE = 30; // px
+
+/**
+ * Ignores a second tap in the same place right after this one. The next screen often has a
+ * button there, which a double tap would press before anyone has seen it.
+ */
+export function ignoreDoubleTap({ clientX, clientY }) {
+  const done = () => document.removeEventListener('click', stop, true);
+  const stop = (event) => {
+    if (Math.hypot(event.clientX - clientX, event.clientY - clientY) > SAME_PLACE) {
+      done(); // a tap elsewhere is meant
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  document.addEventListener('click', stop, true);
+  setTimeout(done, DOUBLE_TAP);
+}
+
 /** A list row that opens something: label on the left, current value on the right. */
 export function row(label, value, onclick) {
   return el('li', {}, button([el('span', {}, label), el('span', { class: 'value' }, value)], onclick, { class: 'row' }));

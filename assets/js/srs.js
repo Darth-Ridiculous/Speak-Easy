@@ -41,6 +41,15 @@ export function dueCards(pack, entries, today) {
     .sort((a, b) => entries[a.id].due.localeCompare(entries[b.id].due) || a.index - b.index);
 }
 
+const REVIEWS_FULL = 20;
+
+/**
+ * True when enough reviews wait to fill a session: adding words then would only make the pile
+ * grow. Words met today do not count, so a day's new words never stop each other.
+ */
+export const reviewsFull = (pack, entries, today) => dueCards(pack, entries, today)
+  .filter((card) => entries[card.id].learnedOn < today).length >= REVIEWS_FULL;
+
 export function latestLearned(pack, entries) {
   let best = null;
   let bestDate = '';

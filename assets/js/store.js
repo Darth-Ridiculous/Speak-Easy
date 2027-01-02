@@ -75,7 +75,7 @@ function emptyProgress() {
     own: [], // words they added: { id, word, translation, sentence, sentenceTranslation }, see own.js
     weak: {}, // what they could not say: key: { days said correctly, last of those days }, see weak.js
     best: {}, // game id: highest score
-    today: { date: null, listened: false, spoke: false, expression: false, easy: false }, // the daily session
+    today: { date: null, listened: false, spoke: false, expression: false, easy: false, paused: false }, // the daily session
     newToday: { date: null, count: 0 },
   };
 }
@@ -161,6 +161,7 @@ function sanitize(raw) {
         spoke: p.today.spoke === true,
         expression: p.today.expression === true,
         easy: p.today.easy === true,
+        paused: p.today.paused === true,
       };
     }
     for (const [talk, date] of Object.entries(isObject(p.talks) ? p.talks : {})) {
@@ -529,12 +530,12 @@ export function startToday(id) {
   const progress = langProgress(id);
   if (progress.today.date === todayStr()) return;
   progress.today = {
-    date: todayStr(), listened: false, spoke: false, expression: false, easy: false,
+    date: todayStr(), listened: false, spoke: false, expression: false, easy: false, paused: false,
   };
   save();
 }
 
-/** Marks the 'listened', 'spoke', 'expression' or 'easy' part of today's session as done. */
+/** Marks the 'listened', 'spoke', 'expression' or 'easy' part of today's session as done, or new words as 'paused' today. */
 export function finishTodayPart(id, part) {
   startToday(id);
   langProgress(id).today[part] = true;

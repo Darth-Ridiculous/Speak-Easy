@@ -5,7 +5,7 @@ import { shuffle } from '../util.js';
 import { optionsView } from './question.js';
 import {
   el, target, button, hero, heading, display, statement, actions, row, playButtons, autoplay, announce,
-  pageTitle, soundsLike,
+  pageTitle, soundsLike, showResult,
 } from './dom.js';
 import { reportButton } from './report.js';
 
@@ -142,7 +142,7 @@ export function expressionQuizView({ pack, go, render }) {
         render();
       }, { class: 'primary' });
       after.append(el('p', {}, x.use), report(pack, x), actions(next));
-      next.focus({ preventScroll: true });
+      showResult(next, after.firstChild);
     }),
     after,
   ];
