@@ -2,6 +2,7 @@
 import { dueCards, learnedCards, newCards } from './srs.js';
 import { listenSession, speakSession } from './spoken.js';
 import { shuffle, todayStr } from './util.js';
+import { weakDue } from './weak.js';
 
 // After a long break the pile comes back in portions.
 export const REVIEWS_PER_SESSION = 20;
@@ -36,7 +37,9 @@ export function todayPlan(pack, progress, {
   if (canTalk && !done.spoke) {
     const known = speakSession(learnedCards(pack, cards), cards);
     const say = [...fresh.map((card) => ({ card, kind: 'word' })), ...known].slice(0, EXTRA);
-    steps.push(...say.map((item) => ({ type: 'speak', ...item })));
+    const weak = weakDue(pack, progress).slice(0, EXTRA);
+    const repeated = new Set(weak.map(({ card }) => card.id).filter(Boolean));
+    steps.push(...[...weak, ...say.filter(({ card }) => !repeated.has(card.id))].map((item) => ({ type: 'speak', ...item })));
   }
   if (expression && !done.expression && learnedCards(pack, cards).length >= EXPRESSION_MIN_WORDS) {
     steps.push({ type: 'expression', expression });

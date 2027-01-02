@@ -1,6 +1,8 @@
 // Conversations: a scripted partner who understands several replies to each line.
 // Views take ctx: { pack, go, render, id }, where id is the conversation in the address.
 import * as store from '../store.js';
+import * as srs from '../srs.js';
+import { replyKey } from '../weak.js';
 import { abilities, wordsToGo } from '../abilities.js';
 import { speak, stopSpeaking } from '../speech.js';
 import { canRecognise, recognise } from '../mic.js';
@@ -17,6 +19,20 @@ let speechBlocked = !canRecognise;
 export function leaveTalk(route, id) {
   if (route !== 'talk' || session?.id !== id) session = null;
 }
+
+// More is asked as the learner knows more words: first more replies, then fuller ones.
+const LEVELS = [
+  { words: 0, share: 0.5, full: false },
+  { words: 75, share: 0.75, full: false },
+  { words: 150, share: 0.75, full: true },
+];
+const levelFor = (pack) => LEVELS
+  .findLast((l) => srs.learnedCards(pack, store.langProgress(pack.id).cards).length >= l.words);
+
+/** How many replies must be spoken without hints before a conversation counts. */
+const unaidedNeeded = (talk) => Math.ceil(talk.turns.length * session.level.share);
+/** In full means at least half as many words as the suggested reply. */
+const isShort = (heard, reply) => words(heard).length < words(reply.text).length / 2;
 
 const toGo = (pack, talk) => wordsToGo(pack, store.langProgress(pack.id), talk);
 const isDone = (pack, talk) => Object.hasOwn(store.langProgress(pack.id).talks, talk.id);
@@ -41,9 +57,9 @@ export function talksView({ pack, go }) {
     el('span', { class: 'sub' }, talk.titleTranslation),
   ];
   return [
-    statement('Conversations', el('p', {}, 'Listen, then answer aloud in your own words. One key word is enough to be understood. Each one opens once you have learned its words.')),
+    statement('Conversations', el('p', {}, `Listen, then answer aloud in your own words. ${levelFor(pack).full ? 'You know enough to use full phrases now.' : 'One key word is enough to be understood.'} Each one opens once you have learned its words.`)),
     el('ul', { class: 'rows' }, pack.conversations.map((talk) => (toGo(pack, talk) === 0
-      ? row(label(talk), isDone(pack, talk) ? 'Done' : 'New', () => go(`talk/${talk.id}`))
+      ? row(label(talk), isDone(pack, talk) ? 'Done' : 'To do', () => go(`talk/${talk.id}`))
       : el('li', { class: 'row' }, el('span', { class: 'muted' }, label(talk)),
         el('span', { class: 'value' }, `${wordsText(toGo(pack, talk))} to go`))))),
   ];
@@ -53,7 +69,9 @@ export function talkView(ctx) {
   const { pack, id } = ctx;
   const talk = pack.conversations.find((t) => t.id === id);
   if (!talk || toGo(pack, talk) > 0) return null;
-  session ??= { id, turn: -1, said: [], unaided: 0 };
+  session ??= {
+    id, turn: -1, said: [], unaided: 0, weak: 0, level: levelFor(pack),
+  };
   if (session.turn < 0) return introView(ctx, talk);
   return session.turn < talk.turns.length ? turnView(ctx, talk) : endView(ctx, talk);
 }
@@ -65,6 +83,7 @@ function introView({ pack, render }, talk) {
       el('p', {}, talk.titleTranslation),
     ),
     el('p', {}, talk.setting),
+    speechBlocked ? null : el('p', {}, `To finish it, say at least ${unaidedNeeded(talk)} of ${talk.turns.length} replies without opening the hints.${session.level.full ? ' Use full phrases, not single words.' : ''}`),
     el('p', { class: 'muted' }, speechBlocked
       ? 'This browser cannot check speech. Say each reply aloud, then tap what you said.'
       : 'This app keeps no recording, but Apple or Google may process your voice to recognize the words.'),
@@ -82,6 +101,7 @@ function turnView({ pack, render }, talk) {
   }, turn].filter(Boolean);
   const text = lines.map((line) => line.text).join(' ');
   let helped = false;
+  let askedForMore = false;
   let take = 0;
 
   const english = el('p', { hidden: true }, lines.map((line) => line.translation).join(' '));
@@ -93,13 +113,20 @@ function turnView({ pack, render }, talk) {
   const answer = (reply, heard) => {
     session.said.push({ reply, turn });
     if (!helped) session.unaided += 1;
+    // Without speech checking every reply is tapped, which says nothing about what is hard.
+    if (!speechBlocked && !reply.personal) {
+      store.noteSaid(pack.id, replyKey(talk, turn, reply), !helped);
+      if (helped) session.weak += 1;
+    }
     session.feedback = heard
       ? { heard, fuller: words(heard).join() === words(reply.text).join() ? null : reply.text } : null;
     session.turn += 1;
     store.recordActivity();
     if (session.turn === talk.turns.length) {
       session.first = !isDone(pack, talk);
-      store.finishTalk(pack.id, talk.id);
+      // Where speech cannot be checked, reaching the end has to be enough.
+      session.counts = speechBlocked || session.unaided >= unaidedNeeded(talk);
+      if (session.counts) store.finishTalk(pack.id, talk.id);
     }
     store.save();
     render();
@@ -141,7 +168,15 @@ function turnView({ pack, render }, talk) {
       return;
     }
     const reply = matchReply(said.heard, turn.replies);
+    if (reply && session.level.full && !askedForMore && !helped && isShort(said.heard[0], reply)) {
+      askedForMore = true;
+      result.replaceChildren(el('p', {}, 'Understood: ', target(pack, 'span', said.heard[0].trim())),
+        el('p', {}, 'Now say it as a full phrase.'));
+      announce('Understood. Now say it as a full phrase.');
+      return;
+    }
     if (reply) {
+      if (session.level.full && isShort(said.heard[0], reply)) helped = true;
       answer(reply, said.heard[0].trim());
       return;
     }
@@ -180,6 +215,12 @@ function turnView({ pack, render }, talk) {
   ];
 }
 
+function endText(all, counts, missing) {
+  if (all) return 'You held the whole conversation on your own.';
+  if (counts) return 'That counts as finished. Have it again and use fewer hints.';
+  return `Say ${missing} more ${missing === 1 ? 'reply' : 'replies'} without hints to finish this conversation.`;
+}
+
 /** What finishing this conversation means for the learner's abilities. */
 function abilityNotes(pack, talk) {
   const linked = abilities(pack, store.langProgress(pack.id)).filter((a) => a.talk === talk.id);
@@ -190,22 +231,24 @@ function abilityNotes(pack, talk) {
 }
 
 function endView({ pack, go, render }, talk) {
-  const { said, unaided } = session;
+  const { said, unaided, counts } = session;
+  const missing = unaidedNeeded(talk) - unaided;
   const line = (who, item) => el('li', {},
     el('strong', {}, who, ': '), target(pack, 'span', item.text),
     el('span', { class: 'sub' }, item.translation));
   const last = said.at(-1).reply;
   if (store.getState().settings.autoplay && last.answer) speak(pack, last.answer);
   return [
-    statement(`${unaided} of ${said.length} without help`, el('p', {}, unaided === said.length
-      ? 'You held the whole conversation on your own.' : 'Try it again and use fewer hints.')),
-    abilityNotes(pack, talk),
+    statement(`${unaided} of ${said.length} without help`, el('p', {}, endText(unaided === said.length, counts, missing))),
+    counts || !session.first ? abilityNotes(pack, talk) : null,
+    session.weak ? el('p', {}, `${session.weak} ${session.weak === 1 ? 'reply was' : 'replies were'} hard. ${session.weak === 1 ? 'It is' : 'They are'} saved in Weak spots and will come back in your daily sessions.`) : null,
+    session.weak ? button('Practice weak spots', () => go('weak')) : null,
     el('ul', { class: 'script' }, said.flatMap(({ turn, reply }) => [
       line(talk.partner, turn),
       line('You', reply),
       reply.answer ? line(talk.partner, { text: reply.answer, translation: reply.answerTranslation }) : null,
     ])),
-    button('Have it again', () => { session = null; render(); }),
-    actions(button('Go to Home', () => go('home'), { class: 'primary' })),
+    button('Have it again', () => { session = null; render(); }, counts ? {} : { class: 'primary' }),
+    actions(button('Go to Home', () => go('home'), counts ? { class: 'primary' } : {})),
   ];
 }

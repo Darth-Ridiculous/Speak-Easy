@@ -53,7 +53,8 @@
         "mi nombre"
        ],
        "answer": "Mucho gusto.",
-       "answerTranslation": "Nice to meet you."
+       "answerTranslation": "Nice to meet you.",
+       "personal": true
       }
      ]
     },

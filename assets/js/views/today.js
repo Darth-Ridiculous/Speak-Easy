@@ -63,7 +63,7 @@ function afterToday(pack) {
   const story = unreadStory(pack);
   if (story) return { text: `There is a story you have not read: “${story.titleTranslation}”`, label: 'Read the story', route: `story/${story.id}` };
   const talk = freshTalk(pack);
-  if (talk) return { text: `There is a conversation you have not tried: “${talk.titleTranslation}”`, label: 'Start the conversation', route: `talk/${talk.id}` };
+  if (talk) return { text: `There is a conversation you have not finished: “${talk.titleTranslation}”`, label: 'Start the conversation', route: `talk/${talk.id}` };
   if (srs.learnedCards(pack, store.langProgress(pack.id).cards).length >= GAME_MIN_WORDS) {
     return { text: 'Play a game and beat your score, or come back tomorrow.', label: 'Play a game', route: 'games' };
   }

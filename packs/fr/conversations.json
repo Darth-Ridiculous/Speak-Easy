@@ -64,7 +64,8 @@
         "moi c'est"
        ],
        "answer": "Enchantée !",
-       "answerTranslation": "Nice to meet you!"
+       "answerTranslation": "Nice to meet you!",
+       "personal": true
       }
      ]
     },

@@ -6,6 +6,7 @@ import { canSpeak, speak, stopSpeaking } from '../speech.js';
 import {
   canRecognise, canRecord, finishTake, recognise, record, stopMic,
 } from '../mic.js';
+import { sentenceKey, wordKey } from '../weak.js';
 import { bestVerdict, judgeSentence, judgeWord, speakSession } from '../spoken.js';
 import {
   el, target, button, hero, heading, statement, display, actions, announce, playButtons, posLabel, micIcon,
@@ -106,7 +107,8 @@ export function micControl(onTap, idleText, idleLabel = () => 'Speak') {
 
 /**
  * One thing to say. Kinds: 'word' and 'sentence' are repeated; 'recall' and 'translate' are
- * said from the English. In a test the first take that is heard counts. Calls onMove(right).
+ * said from the English. In a test the first take that is heard counts. Calls onMove(right, tried)
+ * and keeps what was missed as a weak spot.
  */
 export function speakStep({ pack, render }, { card, kind }, { title, onMove, test = false }) {
   const sentence = kind === 'sentence' || kind === 'translate';
@@ -114,6 +116,15 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
   const recall = kind === 'recall' || kind === 'translate';
   let judging = !test; // a test asks for a recording before the learner judges it
   let outcome = null; // 'right', 'close' or 'wrong' from the latest take
+  let peeked = false; // repeating an answer just read is not the same as knowing it
+  const move = (right, tried = true) => {
+    // Hearing it first is easier, so only saying it from the English clears a weak spot.
+    if (tried && (!right || (recall && !peeked))) {
+      store.noteSaid(pack.id, sentence ? sentenceKey(card) : wordKey(card), right);
+      store.save();
+    }
+    onMove(right, tried);
+  };
   let take = 0; // ignores the result of a take that has been replaced
 
   const answer = el('div', { hidden: recall },
@@ -121,6 +132,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
     recall && !sentence && card.romanization ? el('p', { class: 'muted' }, card.romanization) : null,
     recall ? playButtons(pack, text, sentence ? 'sentence' : 'word') : null);
   const reveal = button('Show the answer', () => {
+    peeked = true;
     answer.hidden = false;
     reveal.hidden = true;
   }, { class: 'quiet', hidden: !recall || test });
@@ -138,10 +150,10 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
     if (mode === 'record' && judging) {
       // Nobody else judges a recording, so the learner does.
       bar.replaceChildren(el('div', { class: 'halves' },
-        button('Needs practice', () => onMove(false)),
-        button('Sounded right', () => onMove(true), { class: 'primary' })));
+        button('Needs practice', () => move(false)),
+        button('Sounded right', () => move(true), { class: 'primary' })));
     } else {
-      bar.replaceChildren(button(outcome ? 'Next' : (test ? 'I don’t know' : 'Skip'), () => onMove(outcome === 'right'),
+      bar.replaceChildren(button(outcome ? 'Next' : (test ? 'I don’t know' : 'Skip'), () => move(outcome === 'right', Boolean(outcome) || test),
         { class: outcome ? 'primary' : '' }));
     }
   };
@@ -166,7 +178,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
       if (outcome !== 'right') {
         result.append(
           el('p', { class: 'muted' }, 'A sentence can often be said in more than one way.'),
-          button('Mine is right too', () => onMove(true), { class: 'quiet' }),
+          button('Mine is right too', () => move(true), { class: 'quiet' }),
         );
       }
     }

@@ -85,8 +85,8 @@ const RANK = ['wrong', 'close', 'right'];
 
 /** The best verdict against every sentence in the pack with the same English as this card's. */
 export function bestVerdict(pack, card, judge) {
-  return pack.cards.filter((c) => c.sentence && c.sentenceTranslation === card.sentenceTranslation)
-    .map((c) => judge(c.sentence))
+  const same = pack.cards.filter((c) => c.sentence && c.sentenceTranslation === card.sentenceTranslation);
+  return [card, ...same].map((c) => judge(c.sentence))
     .reduce((best, verdict) => (RANK.indexOf(verdict) > RANK.indexOf(best) ? verdict : best));
 }
 

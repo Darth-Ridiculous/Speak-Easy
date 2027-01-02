@@ -2,6 +2,7 @@
 // It never changes the review schedule, because a sentence can be right in several ways.
 import * as store from '../store.js';
 import { bestVerdict, judgeTranslation, testSession } from '../spoken.js';
+import { sentenceKey } from '../weak.js';
 import { speakStep } from './speak.js';
 import { typedForm } from './question.js';
 import {
@@ -34,7 +35,11 @@ export function testView(ctx) {
   };
   return item.kind === 'translate'
     ? speakStep(ctx, item, { title, onMove, test: true })
-    : writeStep(pack, item, title, onMove);
+    : writeStep(pack, item, title, (right) => {
+      store.noteSaid(pack.id, sentenceKey(item.card), right);
+      store.save();
+      onMove(right);
+    });
 }
 
 function score() {

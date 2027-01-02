@@ -21,6 +21,7 @@ import { gameView, gamesView, leaveGame } from './games.js';
 import { goalView, intakeStep, planView } from './intake.js';
 import { leaveTest, testView } from './test.js';
 import { leaveListen, listenView } from './listen.js';
+import { leaveWeak, weakView } from './weak.js';
 import { leaveTalk, talkView, talksView } from './talk.js';
 import { installed, protectStorage } from '../platform.js';
 import {
@@ -44,7 +45,7 @@ let placement = null; // { langId, band, cards, position, correct }
 const PRACTICE_VIEWS = {
   verbs: verbsView, alphabet: alphabetView, topics: topicsView, tricky: trickyView, progress: progressView,
   stories: storiesView, story: storyView, songs: songsView, song: songView, speak: speakView, test: testView,
-  listen: listenView, talks: talksView, talk: talkView,
+  listen: listenView, talks: talksView, talk: talkView, weak: weakView,
   goal: goalView, plan: planView,
   today: todayView, practice: practiceView, games: gamesView, game: gameView,
   expressions: expressionsView, expression: expressionView, expressionquiz: expressionQuizView,
@@ -125,6 +126,7 @@ export function render() {
   leaveExpressions(name);
   leaveGame(name, routeParts()[1]);
   leaveTalk(name, routeParts()[1]);
+  leaveWeak(name);
 
   if (loadError || packs.length === 0) {
     nav.hidden = true;

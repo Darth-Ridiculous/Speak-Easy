@@ -13,6 +13,7 @@ import { goalOf } from '../goals.js';
 import { SPEAK_SESSION, testSession } from '../spoken.js';
 import { expressionsValue } from './expressions.js';
 import { talksValue } from './talk.js';
+import { weakValue } from './weak.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
 const TYPE_VERBS_FROM_BOX = 3;
@@ -386,6 +387,8 @@ export function practiceView(ctx) {
   const heard = progress.listening.at(-1);
   const remaining = store.newRemaining(pack.id);
 
+  const weak = weakValue(pack);
+
   let newValue = `${remaining} left today`;
   if (!srs.nextNewCard(pack, progress)) newValue = 'All learned';
   else if (store.quotaFor(pack.id) === 0) newValue = 'Off';
@@ -406,6 +409,7 @@ export function practiceView(ctx) {
       'Speak and listen',
       known ? row('Speaking', plural(Math.min(SPEAK_SESSION, known), 'word'), open('speak')) : null,
       ready ? row('Listening test', heard ? `${heard.right} of ${heard.of} last time` : plural(ready, 'sentence'), open('listen')) : null,
+      weak ? row('Weak spots', weak, open('weak')) : null,
       pack.conversations.length ? row('Conversations', talksValue(pack), open('talks')) : null,
       ready ? row('Skill test', test ? `${test.spoken + test.written} of ${test.spokenOf + test.writtenOf} last time`
         : plural(ready, 'sentence'), open('test')) : null,

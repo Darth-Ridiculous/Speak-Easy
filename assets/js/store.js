@@ -14,6 +14,8 @@ const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const SNOOZE_DAYS = 7;
 const BACKUP_MIN_WORDS = 20;
 const AWAY_DAYS = 7;
+const WEAK_DAYS = 2; // days a weak spot must be said correctly before it is gone
+const WEAK_KEPT = 50;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -48,6 +50,7 @@ function emptyProgress() {
     listening: [], // listening tests, oldest first
     talks: {}, // conversation id: date finished
     expressions: {}, // expression id: date first seen
+    weak: {}, // what they could not say: key: { days said correctly, last of those days }, see weak.js
     best: {}, // game id: highest score
     today: { date: null, listened: false, spoke: false, expression: false, easy: false }, // the daily session
     newToday: { date: null, count: 0 },
@@ -110,6 +113,9 @@ function sanitize(raw) {
       .slice(-TESTS_KEPT).map((t) => ({ date: t.date, right: count(t.right), of: count(t.of) }));
     for (const [id, date] of Object.entries(isObject(p.expressions) ? p.expressions : {})) if (isDate(date)) clean.expressions[id] = date;
     for (const [game, score] of Object.entries(isObject(p.best) ? p.best : {})) clean.best[game] = count(score);
+    for (const [key, w] of Object.entries(isObject(p.weak) ? p.weak : {})) {
+      if (isObject(w)) clean.weak[key] = { days: Math.min(WEAK_DAYS - 1, count(w.days)), last: isDate(w.last) ? w.last : null };
+    }
     if (isObject(p.today) && isDate(p.today.date)) {
       clean.today = {
         date: p.today.date,
@@ -399,6 +405,24 @@ export function saveListening(id, result) {
   progress.listening = [...progress.listening, { date: todayStr(), ...result }].slice(-TESTS_KEPT);
   recordActivity();
   save();
+}
+
+/**
+ * Notes an attempt at saying something, see weak.js. A miss makes it a weak spot; saying it
+ * correctly on enough different days clears it. Call save() afterwards.
+ */
+export function noteSaid(id, key, right) {
+  const { weak } = langProgress(id);
+  if (!right) {
+    weak[key] = { days: 0, last: null };
+    Object.keys(weak).slice(0, -WEAK_KEPT).forEach((old) => { delete weak[old]; });
+    return;
+  }
+  const spot = weak[key];
+  if (!spot || spot.last === todayStr()) return;
+  spot.days += 1;
+  spot.last = todayStr();
+  if (spot.days >= WEAK_DAYS) delete weak[key];
 }
 
 /** Call save() afterwards. */

@@ -56,7 +56,8 @@
         "меня зовут"
        ],
        "answer": "Очень приятно.",
-       "answerTranslation": "Nice to meet you."
+       "answerTranslation": "Nice to meet you.",
+       "personal": true
       }
      ]
     },
