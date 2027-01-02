@@ -1,14 +1,18 @@
-// Three short games with a best score to beat.
+// Short games with a best score to beat.
 // Views take ctx: { pack, go, render, id }, where id is the game in the address.
 import * as store from '../store.js';
 import * as srs from '../srs.js';
 import { canSpeak, speak } from '../speech.js';
+import { canRecognise, recognise } from '../mic.js';
 import {
-  GAME_MIN_WORDS, builderPoints, builderRounds, byStrength, dealPairs, earOptions, scramble,
+  GAME_MIN_WORDS, builderPoints, builderRounds, byStrength, chainTiles, chainWords, dealPairs, earOptions, matchChain,
+  scramble,
 } from '../games.js';
 import { optionsView } from './question.js';
+import { micControl } from './speak.js';
 import {
   el, target, button, hero, heading, statement, actions, row, announce, playButtons, display,
+  autoplay,
 } from './dom.js';
 
 const LIVES = 3;
@@ -17,8 +21,16 @@ const MATCH_PENALTY = 2;
 const PAIRS = 5;
 const REFILL_AT = 3; // new pairs arrive together, so a new tile does not show its partner
 const PAUSE_MS = 700;
+const CHAIN_TAKE_MS = 60000;
 
 const GAMES = {
+  chain: {
+    name: 'Chain',
+    about: 'Say a growing list of words',
+    rules: 'You get one new word each round. Say every word so far, in order, from memory. Take your time, because pauses do not count. Three misses end the game.',
+    unit: ['word', 'words'],
+    play: chainRound,
+  },
   match: {
     name: 'Match',
     about: 'Pair words with their meanings',
@@ -344,6 +356,149 @@ function earsRound(ctx) {
       button('Hear it again', () => speak(pack, card.word), { class: 'listen' }),
     ),
     options,
+    bar,
+  ];
+}
+
+/* ---------- Chain ---------- */
+
+let hearing = canRecognise; // false once this browser refuses; words are then tapped after saying them
+
+function chainRound(ctx) {
+  const { pack, render } = ctx;
+  const round = game;
+  const pool = chainWords(learned(pack), pack.id);
+  round.chain ??= [];
+  if (round.chain.length === round.score) {
+    if (!round.queue?.length) round.queue = byStrength(pool, store.langProgress(pack.id).cards);
+    // A word can come back once all have been used, but never twice in a row.
+    if (round.queue[0] === round.chain.at(-1)) round.queue.push(round.queue.shift());
+    round.chain.push(round.queue.shift());
+    round.hidden = false;
+  }
+  const { chain } = round;
+  const status = `${points(GAMES.chain, round.score)}, ${livesText()}`;
+
+  if (!round.hidden) {
+    const card = chain.at(-1);
+    autoplay(pack, card.word);
+    return [
+      hero(heading(status), display(pack, card.stressed || card.word),
+        card.romanization ? el('p', { class: 'reading' }, card.romanization) : null, playButtons(pack, card.word)),
+      el('p', { class: 'answer' }, card.translation),
+      el('p', { class: 'muted' }, chain.length === 1 ? 'This is the first word of your chain.' : `This is word ${chain.length}. It goes at the end.`),
+      actions(button('Hide it and say the chain', () => {
+        round.hidden = true;
+        render();
+      }, { class: 'primary' })),
+    ];
+  }
+
+  const result = el('div', { class: 'stack' });
+  const area = el('div', { class: 'stack' });
+  const bar = el('div', {});
+  let over = false; // the round is decided
+
+  const succeed = () => {
+    over = true;
+    round.score = chain.length;
+    area.replaceChildren();
+    bar.replaceChildren();
+    result.replaceChildren(el('h2', { class: 'is-correct' }, 'Correct'));
+    announce(`Correct. ${points(GAMES.chain, round.score)}`);
+    setTimeout(() => { if (game === round && result.isConnected) render(); }, PAUSE_MS);
+  };
+  const fail = (at, heard) => {
+    over = true;
+    miss(chain[at]);
+    const last = round.misses >= LIVES;
+    announce(`Not quite. Word ${at + 1} was ${chain[at].word}`);
+    area.replaceChildren();
+    result.replaceChildren(
+      el('h2', { class: 'is-wrong' }, `Word ${at + 1} was missing`),
+      heard ? el('p', {}, 'Heard: ', target(pack, 'span', heard)) : '',
+      el('ol', { class: 'chain' }, chain.map((card, i) => target(pack, 'li', card.word, i === at ? { class: 'is-wrong' } : {}))),
+    );
+    const on = button(last ? 'See score' : 'Hide it and try again', () => (last ? endGame(ctx) : render()), { class: 'primary' });
+    bar.replaceChildren(actions(on));
+    on.focus({ preventScroll: true });
+  };
+
+  // The app still keeps the score when it cannot hear: order is checked by tapping.
+  const showTiles = () => {
+    let at = 0;
+    const placed = el('p', { role: 'status' }, 'Tap the words in the order you said them.');
+    area.replaceChildren(placed, el('div', { class: 'tiles' }, chainTiles(chain, pool).map((card) => button(
+      target(pack, 'span', card.word),
+      () => {
+        if (over) return;
+        if (card !== chain[at]) {
+          fail(at);
+          return;
+        }
+        at += 1;
+        placed.textContent = `${at} of ${chain.length}`;
+        if (at === chain.length) succeed();
+      },
+      { class: 'tile' },
+    ))));
+    bar.replaceChildren();
+  };
+  const sayThenTap = (why) => {
+    result.replaceChildren(why ? el('p', {}, why) : '');
+    area.replaceChildren();
+    bar.replaceChildren(actions(button('I said it', () => {
+      result.replaceChildren();
+      showTiles();
+    }, { class: 'primary' })));
+  };
+
+  const mic = micControl(async () => {
+    mic.starting();
+    result.replaceChildren();
+    const said = await recognise(pack.speechLang, mic.live, { pauses: true, maxMs: CHAIN_TAKE_MS });
+    if (!said || over || game !== round || !mic.node.isConnected) return;
+    mic.idle();
+    if (said.blocked) {
+      hearing = false;
+      sayThenTap('This phone or browser cannot check speech right now. Say the chain aloud, then tap the words in order.');
+      return;
+    }
+    if (said.heard.length === 0) {
+      result.replaceChildren(el('p', {}, 'Nothing was heard. That does not count as a miss.'));
+      announce('Nothing was heard. Try again.');
+      return;
+    }
+    const matched = matchChain(said.heard, chain, pack);
+    if (matched === chain.length) {
+      succeed();
+      return;
+    }
+    // A service that mishears should not cost a miss, so tapping can settle it.
+    result.replaceChildren(
+      el('h2', { class: 'is-wrong' }, `Heard ${matched} of ${chain.length} in order`),
+      el('p', {}, 'Heard: ', target(pack, 'span', said.heard[0].trim())),
+    );
+    announce(`Heard ${matched} of ${chain.length} in order`);
+    area.replaceChildren();
+    bar.replaceChildren(
+      button('It misheard me', () => {
+        result.replaceChildren();
+        showTiles();
+      }),
+      actions(button('Count it as a miss', () => fail(matched, said.heard[0].trim()), { class: 'primary' })),
+    );
+  }, () => 'Tap and say the chain');
+
+  if (hearing) {
+    area.append(mic.node, el('p', { class: 'muted' }, 'An approximate check. This app keeps no recording, but Apple or Google may process your voice to recognize the words.'));
+    bar.append(button('Tap the words instead', () => sayThenTap('Say the chain aloud first. Then tap the words in order.'), { class: 'quiet' }));
+  } else sayThenTap('Say the chain aloud. Then tap the words in order.');
+
+  return [
+    hero(heading(status), el('p', { class: 'display display-m' }, chain.length === 1 ? 'Say the word' : `Say all ${chain.length} words`)),
+    area,
+    result,
     bar,
   ];
 }

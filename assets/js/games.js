@@ -1,6 +1,6 @@
 // What the games ask. Only learned words are used, and nothing here touches the schedule.
 import { shuffle } from './util.js';
-import { distance, words } from './spoken.js';
+import { distance, judgeWord, words } from './spoken.js';
 
 export const GAME_MIN_WORDS = 10;
 const MIN_TILES = 3;
@@ -74,4 +74,49 @@ export function earOptions(card, cards, round, lang) {
     others.sort((a, b) => near.get(a.id) - near.get(b.id));
   }
   return shuffle([card, ...dealPairs(others, [card], 3)]);
+}
+
+/* ---------- Chain ---------- */
+
+const MIN_LETTERS = 3; // shorter words are rarely recognized on their own
+
+/** Words a speech service can tell apart in a list. Spoken numbers run together as digits. */
+export function chainWords(cards, lang) {
+  const sounds = new Set();
+  return cards.filter((card) => {
+    const key = soundKey(card.word, lang);
+    if (card.pos === 'num' || words(card.word).at(-1).length < MIN_LETTERS || sounds.has(key)) return false;
+    sounds.add(key);
+    return true;
+  });
+}
+
+/** How many words of the chain were heard in order, before the first one missing. */
+export function matchChain(heard, chain, pack) {
+  const sounds = (text, card) => judgeWord([text], card, pack) !== 'wrong'
+    || soundKey(text, pack.id) === soundKey(card.word, pack.id);
+  return Math.max(0, ...heard.map((text) => {
+    const said = words(text);
+    let from = 0;
+    let matched = 0;
+    for (const card of chain) {
+      const longest = words(card.word).length + 1; // a word may be heard as two
+      let end = 0;
+      for (let to = from + 1; to <= said.length && !end; to += 1) {
+        for (let size = 1; size <= Math.min(longest, to - from) && !end; size += 1) {
+          if (sounds(said.slice(to - size, to).join(' '), card)) end = to;
+        }
+      }
+      if (!end) break;
+      from = end;
+      matched += 1;
+    }
+    return matched;
+  }));
+}
+
+/** The words of a chain among a few that are not in it, to tap in order. */
+export function chainTiles(chain, pool, extra = 3) {
+  const own = [...new Set(chain)];
+  return shuffle([...own, ...shuffle(pool.filter((c) => !own.includes(c))).slice(0, extra)]);
 }

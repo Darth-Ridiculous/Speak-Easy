@@ -22,9 +22,10 @@ export const finishTake = () => active?.stop();
 
 /**
  * Listens for one answer. Resolves to { heard: [texts] } with the likeliest first (empty if
- * nothing was understood), { blocked: reason }, or null if cancelled.
+ * nothing was understood), { blocked: reason }, or null if cancelled. With `pauses` it keeps
+ * listening through silence until it is stopped.
  */
-export function recognise(lang, onLive) {
+export function recognise(lang, onLive, { pauses = false, maxMs = MAX_MS } = {}) {
   stopMic();
   return new Promise((resolve) => {
     const recogniser = new Recognition();
@@ -52,11 +53,12 @@ export function recognise(lang, onLive) {
     active = take;
 
     recogniser.lang = lang;
+    recogniser.continuous = pauses;
     recogniser.interimResults = true;
     recogniser.maxAlternatives = 5;
     recogniser.onstart = () => {
       if (done) return;
-      limit = setTimeout(take.stop, MAX_MS);
+      limit = setTimeout(take.stop, maxMs);
       onLive();
     };
     recogniser.onresult = ({ results }) => {
