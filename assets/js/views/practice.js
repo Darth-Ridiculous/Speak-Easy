@@ -6,7 +6,7 @@ import * as quiz from '../quiz.js';
 import { todayStr } from '../util.js';
 import {
   el, target, button, heading, playButtons, autoplay, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
-  inlineEdit, announce, card, cards, pageTitle, weekStrip,
+  inlineEdit, announce, card, cards, pageTitle,
 } from './dom.js';
 import { abilities, wordsToGo } from '../abilities.js';
 import { goalOf } from '../goals.js';
@@ -17,6 +17,7 @@ import { storiesValue } from './stories.js';
 import { ownValue } from './own.js';
 import { weakValue } from './weak.js';
 import { learnAction } from './lesson.js';
+import { activitySection } from './activity.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
 const TYPE_VERBS_FROM_BOX = 3;
@@ -350,7 +351,7 @@ export function progressView(ctx) {
     statement(learned.length === 1 ? '1 word so far' : `${learned.length} words so far`, el('p', {}, asked
       ? `You remembered ${Math.round((right / asked) * 100)}% of ${asked} scheduled reviews in the last ${RETENTION_DAYS} days.`
       : 'Finish a review to see how much you remember.')),
-    weekStrip(),
+    activitySection(),
     done.length ? el('section', {}, el('h2', {}, 'You can'), el('ul', { class: 'words' }, done.map((x) => el('li', {}, x.text)))) : null,
     open.length ? el('section', { class: 'stack' },
       el('h2', {}, 'Working on'),

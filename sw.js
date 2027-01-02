@@ -1,5 +1,5 @@
 // Bump SHELL_VERSION whenever any app shell file changes (they are served cache-first).
-const SHELL_VERSION = 'v28';
+const SHELL_VERSION = 'v29';
 const SHELL_CACHE = `speakeasy-shell-${SHELL_VERSION}`;
 // Kept across shell updates so downloaded words stay available offline.
 const PACK_CACHE = 'speakeasy-packs-v1';
@@ -40,6 +40,8 @@ const SHELL = [
   './assets/js/spoken.js',
   './assets/js/report.js',
   './assets/js/count.js',
+  './assets/js/timer.js',
+  './assets/js/views/activity.js',
   './assets/js/views/report.js',
   './assets/js/views/app.js',
   './assets/js/views/dom.js',
