@@ -1,36 +1,24 @@
-// Sends mistake reports. The app has no server, so a form service emails them to whoever
-// looks after the words. A report waits on the device until the service has taken it.
+// Sends mistake reports. The app has no server, so a script in the keeper's Google account
+// receives them (scripts/report-inbox.gs). A report waits on the device until it has.
 import * as store from './store.js';
 
-// The access key from web3forms.com. It is meant to be public: it stands in for the
-// email address, which stays with the service. Without one, reports only stay on the device.
-export const REPORT_KEY = '';
-const ENDPOINT = 'https://api.web3forms.com/submit';
+// The script's web app address, ending in /exec. It is public by design and holds no
+// email address. Without it, reports only stay on the device.
+export const REPORT_URL = '';
 const TIMEOUT = 15_000;
 
 let running = null;
 
-async function post(report) {
+async function post({ sent, ...report }) {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), TIMEOUT);
   try {
-    const response = await fetch(ENDPOINT, {
+    // Sent as plain text: Apps Script cannot answer the extra request a JSON type causes.
+    const response = await fetch(REPORT_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       signal: abort.signal,
-      body: JSON.stringify({
-        access_key: REPORT_KEY,
-        subject: `Speak-Easy mistake: ${report.lang} ${report.kind} ${report.id}`,
-        from_name: 'Speak-Easy',
-        message: report.note || 'No note was added.',
-        language: report.lang,
-        type: report.kind,
-        item: report.id,
-        shown: report.text,
-        meaning: report.translation,
-        context: report.context,
-        date: report.date,
-      }),
+      body: JSON.stringify(report),
     });
     return response.ok && (await response.json()).success === true;
   } catch {
@@ -51,7 +39,7 @@ async function run() {
 
 /** Sends whatever is waiting. Safe to call at any time. */
 export function sendReports() {
-  if (!REPORT_KEY || !navigator.onLine) return Promise.resolve();
+  if (!REPORT_URL || !navigator.onLine) return Promise.resolve();
   running ??= run().finally(() => { running = null; });
   return running;
 }
