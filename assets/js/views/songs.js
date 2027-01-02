@@ -9,6 +9,7 @@ import { englishButton } from './stories.js';
 import {
   el, target, button, hero, heading, actions, sizeClass, card, cards, pageTitle,
 } from './dom.js';
+import { reportButton } from './report.js';
 
 const outside = (query, text) => el('a', {
   href: `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, target: '_blank', rel: 'noopener',
@@ -34,7 +35,14 @@ export function songsView({ pack, go }) {
         el('details', {}, el('summary', {}, `${song.words.length} words to listen for`),
           el('ul', { class: 'words' }, song.words.map((word) => el('li', {},
             target(pack, 'strong', word.text), ` ${word.meaning}`)))),
-        el('p', {}, outside(`${song.title} ${song.artist}`, 'Find it on YouTube'))))),
+        el('p', {}, outside(`${song.title} ${song.artist}`, 'Find it on YouTube')),
+        reportButton(pack, () => ({
+          kind: 'song',
+          id: `modern: ${song.title}`,
+          text: song.title,
+          translation: song.artist,
+          context: song.words.map((w) => `${w.text} = ${w.meaning}`).join(' / '),
+        }), `Report a mistake in ${song.title}`)))),
   ];
 }
 
@@ -92,6 +100,13 @@ export function songView({ pack, go, id }) {
     tuned && isIOS ? el('p', { class: 'muted' }, 'No tune? Turn off silent mode.') : null,
     el('p', { class: 'muted' }, `${song.origin} The translation was written for Speak-Easy and has not been checked by a fluent speaker.`),
     el('p', {}, outside(song.title, 'Hear it sung on YouTube')),
+    reportButton(pack, () => ({
+      kind: 'song',
+      id: song.id,
+      text: song.title,
+      translation: song.titleTranslation,
+      context: song.lines.map((line) => line.text).join(' / '),
+    })),
     button('Back to Music', () => go('songs')),
     actions(englishButton(pack, page)),
   ];

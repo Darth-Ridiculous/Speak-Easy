@@ -11,6 +11,7 @@ import { bestVerdict, judgeSentence, judgeWord, speakSession } from '../spoken.j
 import {
   el, target, button, hero, heading, statement, display, actions, announce, playButtons, posLabel, micIcon, soundsLike,
 } from './dom.js';
+import { reportWord } from './report.js';
 
 let session = null; // { langId, items, position, right, again }
 let chosen = canRecognise ? 'check' : 'record'; // falls back to recording when checking is blocked
@@ -277,6 +278,7 @@ export function speakStep({ pack, render }, { card, kind }, { title, onMove, tes
     result,
     recall ? el('div', {}, answer, reveal) : null,
     usable ? about : null,
+    reportWord(pack, card),
     bar,
   ];
 }

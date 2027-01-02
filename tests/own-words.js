@@ -69,7 +69,7 @@ suite(async ({ ROOT, b, btn, c, day, far, five, fs, home, ids, main, nav, ok, on
         await nav(p, '#/review');
         ok(/el abrelatas/.test(await main(p)) && /What does it mean/.test(await main(p)), 'asked in review');
         await btn(p, 'can opener').click();
-        ok(/Correct/.test(await main(p)) && !/Flag a mistake/.test(await main(p)), 'answer accepted');
+        ok(/Correct/.test(await main(p)) && !/Report a mistake/.test(await main(p)), 'answer accepted');
         await nav(p, '#/own');
         await btn(p, /abrelatas/).click();
         await p.waitForTimeout(80);

@@ -44,8 +44,8 @@ suite(async ({ U, all, b, c, day, far, home, main, ok, said, seed, sp, st }) => 
         'reset works and returns',
       );
     }),
-    sp('fflags', fl, '#/settings/flags', async (p) => {
-      ok(/2 flagged cards/.test(await p.locator('main').innerText()), 'flags page');
+    sp('fflags', fl, '#/settings/reports', async (p) => {
+      ok(/2 reports/.test(await p.locator('main').innerText()), 'earlier flags are listed');
     }),
     sp('gsettings', fl, '#/settings', async (p) => {
       await c(p, /^french/i);

@@ -8,6 +8,7 @@ import {
   el, target, button, hero, heading, statement, actions, row, sizeClass,
   pageTitle,
 } from './dom.js';
+import { reportButton } from './report.js';
 
 function shelf(pack) {
   const progress = store.langProgress(pack.id);
@@ -152,6 +153,14 @@ export function storyView({ pack, go, id }) {
     ),
     page,
     credit(story),
+    reportButton(pack, () => ({
+      kind: 'story',
+      id: story.id,
+      text: story.title,
+      translation: story.titleTranslation,
+      // The line last tapped is the likeliest one to be wrong.
+      context: chosenLine ? `Last line tapped: ${chosenLine.text} = ${chosenLine.translation}` : '',
+    })),
     button(item.read ? 'Back to stories' : 'Finish story', () => {
       store.finishStory(pack.id, story.id);
       go('stories');

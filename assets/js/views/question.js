@@ -4,6 +4,7 @@ import {
   el, target, button, announce, posLabel, sentenceBlock, trapCallout, verbTable, display, playButtons, autoplay,
   actions, gapSlot,
 } from './dom.js';
+import { reportWord } from './report.js';
 
 /** Answer buttons. options: [{ label, correct }]. Calls onAnswer(correct) exactly once. */
 export function optionsView(options, onAnswer) {
@@ -135,18 +136,6 @@ export function verdictView({
     actions(next));
 }
 
-/** Lets the learner collect cards that look wrong; Settings lists them. */
-export function flagButton(card) {
-  if (card.own) return null; // they can edit it themselves
-  const label = () => (store.isFlagged(card.id) ? 'Remove flag' : 'Flag a mistake in this card');
-  const node = button(label(), () => {
-    store.toggleFlag(card.id);
-    node.textContent = label();
-    announce(store.isFlagged(card.id) ? 'Flagged. See Settings for the list.' : 'Flag removed');
-  }, { class: 'quiet' });
-  return node;
-}
-
 export function feedbackView(pack, card, result, nextLabel, onNext) {
   const { hook } = store.langProgress(pack.id).cards[card.id] || {};
   autoplay(pack, card.word);
@@ -163,7 +152,7 @@ export function feedbackView(pack, card, result, nextLabel, onNext) {
       trapCallout(card),
       verbTable(pack, card),
     ],
-    extra: flagButton(card),
+    extra: reportWord(pack, card),
     nextLabel,
     onNext,
   });

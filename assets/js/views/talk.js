@@ -13,6 +13,7 @@ import {
   el, target, button, hero, heading, statement, actions, row, display, announce, playButtons,
   pageTitle, soundsLike,
 } from './dom.js';
+import { reportButton } from './report.js';
 
 let session = null; // { id, turn, before, unaided, said: [{ reply, turn }], feedback }
 let refused = false; // this browser has turned speech checking down
@@ -219,6 +220,13 @@ function turnView({ pack, render }, talk) {
     result,
     help,
     replies,
+    reportButton(pack, () => ({
+      kind: 'conversation',
+      id: talk.id,
+      text,
+      translation: lines.map((line) => line.translation).join(' '),
+      context: `Replies: ${turn.replies.map((r) => `${r.text} = ${r.translation}`).join(' / ')}`,
+    })),
   ];
 }
 
@@ -256,6 +264,13 @@ function endView({ pack, go, render }, talk) {
       line('You', reply),
       reply.answer ? line(talk.partner, { text: reply.answer, translation: reply.answerTranslation }) : null,
     ])),
+    reportButton(pack, () => ({
+      kind: 'conversation',
+      id: talk.id,
+      text: talk.title,
+      translation: talk.titleTranslation,
+      context: said.map((s) => `${s.turn.text} > ${s.reply.text}`).join(' / '),
+    })),
     button('Have it again', () => { session = null; render(); }, counts ? {} : { class: 'primary' }),
     actions(button('Go to Home', () => go('home'), counts ? { class: 'primary' } : {})),
   ];
