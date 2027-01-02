@@ -79,6 +79,16 @@ suite(async ({ btn, day, five, home, main, nav, ok }) => {
       await p.waitForTimeout(300);
       ok(box.got.length === 1 && box.got[0].note === 'kept' && (await stored(p))[0].sent === true, 'sent when back online');
     }),
+    home('flags-elsewhere', { ...five('es', 60), flags: { 'fr-0001': day(0) } }, async (p) => {
+      const asked = [];
+      p.on('request', (r) => asked.push(r.url()));
+      await nav(p, '#/settings');
+      ok(/Your reports\s*1/.test(await main(p)), 'a card marked in a language not loaded is counted');
+      ok(!asked.some((url) => url.includes('/packs/fr/')), 'without loading that language');
+      await nav(p, '#/settings/reports');
+      await btn(p, 'Send report').waitFor();
+      ok(/1 report/.test(await main(p)), 'and listed once its words are loaded');
+    }),
     home('flags', { ...five('es', 60), flags: { 'es-0001': day(0) } }, async (p) => {
       const box = await inbox(p);
       await nav(p, '#/settings/reports');

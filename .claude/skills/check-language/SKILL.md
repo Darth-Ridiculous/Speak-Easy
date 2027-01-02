@@ -14,7 +14,7 @@ node scripts/validate-packs.mjs
 node scripts/check-labels.mjs
 ```
 
-The second checks that conversation replies kept their ids, after a correction too. The first finds missing fields, duplicates, unknown ids, gaps that do not fit, and words in stories without a meaning. It cannot tell whether the language is right.
+The second checks that conversation replies kept their ids, after a correction too. The first finds missing fields, duplicates, card ids that do not begin with the language's id, unknown ids, gaps that do not fit, and words in stories without a meaning. It cannot tell whether the language is right.
 
 ## 2. The app
 
@@ -24,7 +24,7 @@ The browser tests need Playwright once: `cd tests && npm install && npx playwrig
 node tests/run.mjs language:xx
 ```
 
-It starts as a beginner, opens every screen at the narrowest width, asks, types and says every card, opens every story and song, and speaks its way through every conversation. Then run everything, because a new language can change the others:
+It starts as a beginner, opens every screen at the narrowest width, asks, types and says every card, opens every story and song, and speaks its way through every conversation. Then run everything, because a new language can change the others (`offline` checks that it costs them only its `pack.json`; add its id to `LANGUAGES` in `tests/offline.js`):
 
 ```
 node tests/run.mjs

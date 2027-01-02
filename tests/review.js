@@ -319,9 +319,10 @@ const day = (n) => {
   await p.screenshot({ path: 'n-rucloze.png', fullPage: true });
   // engine sweep over all packs
   const r = await p.evaluate(async () => {
-    const { loadPacks } = await import('./assets/js/packs.js');
+    const { listPacks, loadPack } = await import('./assets/js/packs.js');
     const q = await import('./assets/js/quiz.js');
-    const { packs, failed } = await loadPacks();
+    const { packs: listed, failed } = await listPacks();
+    const packs = await Promise.all(listed.map(loadPack));
     const o = { failed, bad: [] };
     for (const k of packs)
       for (const c of k.cards) {

@@ -34,7 +34,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 
 Serve the folder over HTTP(S) and open `index.html`. It is hosted with GitHub Pages. `.github/workflows/publish.yml` tests every push and publishes `main` only if everything passes, which needs the repository's Pages source set to **GitHub Actions**.
 
-The app opens from the copy saved on the device and fetches newer words meanwhile, so corrected words show at the next opening. Progress lives in the browser under the site's address: moving the site to another address would leave it behind.
+The app opens from the copy saved on the device and fetches newer words meanwhile, so corrected words show at the next opening. Only the language being learned is loaded. Of the others an opening reads just `pack.json`, for the name and colour; their words are downloaded the first time a learner opens them, which needs internet, and work offline from then on. New words for a language that is saved but not in use wait until it is opened. Progress lives in the browser under the site's address: moving the site to another address would leave it behind.
 
 ## Adding a language
 
@@ -43,7 +43,7 @@ The engine is language-agnostic. A language is a folder under `packs/`:
 ```
 packs/
   index.json          list of packs
-  <id>/pack.json      name, text direction, accent colour, band size, deck list
+  <id>/pack.json      name, text direction, accent colour, band size, deck list; read for every language at each opening, so keep it small
   <id>/deck-NN.json   cards, in teaching order
 ```
 
@@ -69,6 +69,7 @@ A card
 ```
 
 - Card order across the listed decks is the teaching order; the placement quiz works in bands of `bandSize` cards.
+- Every card `id` begins with the language's id and a dash, and never changes: progress is saved under it.
 - Nouns carry their article inside `word`. `gender` is `m`, `f`, `n` or `pl` (plural only), and `null` for other parts of speech.
 - `trap` is an optional short warning (a false friend, a gender that differs from a related language).
 - `avoid` is an optional list of card ids that must never appear as wrong answers for this card (near-synonyms). Declaring it on one card of a pair is enough.

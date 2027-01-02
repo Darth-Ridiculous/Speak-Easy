@@ -37,7 +37,7 @@ suite(
         async (p) => {
           ok(/What do you want to speak/.test(await main(p)), 'starts with the language');
           await p.getByRole('button', { name: /Spanish/ }).click();
-          await p.waitForTimeout(100);
+          await p.getByRole('heading', { name: /Why Spanish/ }).waitFor(); // its words load first
           ok(/Why Spanish/.test(await main(p)), 'asks why');
           await p.screenshot({ path: 's-pq1.png', fullPage: true });
           await btn(p, /^Travel/).click();
@@ -131,10 +131,9 @@ suite(
           );
           await p.screenshot({ path: 's-pskip.png' });
           const r = await p.evaluate(async () => {
-            const { loadPacks } = await import('./assets/js/packs.js');
+            const { listPacks, loadPack } = await import('./assets/js/packs.js');
             const s = await import('./assets/js/srs.js');
-            const { packs } = await loadPacks();
-            const k = packs.find((x) => x.id === 'fr');
+            const k = await loadPack((await listPacks()).packs.find((x) => x.id === 'fr'));
             const P = JSON.parse(localStorage.getItem('speakeasy.v1')).progress.fr;
             const w = k.topics.find((t) => t.id === 'work').cards;
             return s.newCards(k, P, 5).map((c) => [c.word, w.includes(c.id)]);
@@ -158,17 +157,17 @@ suite(
           ok(/Learn 4 new/.test(await main(p)), 'and goes there');
           await nav(p, '#/home');
           await p.getByRole('button', { name: 'French' }).click();
-          await p.waitForTimeout(100);
+          await p.getByRole('heading', { name: /Why French/ }).waitFor(); // its words load first
           ok(/Why French/.test(await main(p)), 'a second language asks too');
         },
         { w: 320, h: 568, dark: 1 },
       ),
       home('porder', five('es', 0), async (p) => {
         const r = await p.evaluate(async () => {
-          const { loadPacks } = await import('./assets/js/packs.js');
+          const { listPacks, loadPack } = await import('./assets/js/packs.js');
           const s = await import('./assets/js/srs.js');
           const g = await import('./assets/js/goals.js');
-          const { packs } = await loadPacks();
+          const packs = await Promise.all((await listPacks()).packs.map(loadPack));
           const bad = [];
           for (const k of packs)
             for (const goal of g.GOALS) {

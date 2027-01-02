@@ -41,9 +41,9 @@ suite(async ({ btn, day, five, home, ids, main, nav, ok, prog, rec, run }) => {
       // A topic picked by hand can show a later word to a beginner; the rule follows the word.
       const shown = await p.evaluate(async () => {
         const { newWordStep } = await import('./assets/js/views/lesson.js');
-        const { loadPacks } = await import('./assets/js/packs.js');
+        const { listPacks, loadPack } = await import('./assets/js/packs.js');
         const out = [];
-        for (const pack of (await loadPacks()).packs) {
+        for (const pack of await Promise.all((await listPacks()).packs.map(loadPack))) {
           const offered = pack.cards.map((card) => newWordStep(pack, card, { title: '', onAdded() {}, onKnown() {} })
             .some((n) => n?.textContent.includes('I already know this')));
           out.push([pack.id, offered.indexOf(true), offered.filter(Boolean).length === pack.cards.length - 50]);

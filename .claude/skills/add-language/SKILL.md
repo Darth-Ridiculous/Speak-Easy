@@ -5,7 +5,7 @@ description: Write a new language for Speak-Easy, or extend one that exists with
 
 # Add a language
 
-A language is a folder in `packs/`. The file formats are in `README.md` under "Adding a language"; read that first, then look at `packs/ru/`, the smallest complete language, before writing anything.
+A language is a folder in `packs/`. The app reads every language's `pack.json` at each opening but loads the other files only for the language in use, so put nothing large in `pack.json`. The file formats are in `README.md` under "Adding a language"; read that first, then look at `packs/ru/`, the smallest complete language, before writing anything.
 
 ## 1. Settle these before writing
 
@@ -33,6 +33,7 @@ Write in this order, because each part uses the one before: words, verbs, topics
 - The first `bandSize` words (50) are the basics nobody may skip: greetings, please and thank you, yes and no, I and you, to be, to have, to want, where, how much, numbers.
 - Order by usefulness. Never teach a long run of one kind, and keep words that are easily confused apart.
 - Every sentence is short, natural, and uses mostly words already taught.
+- Every card `id` begins with the language's id and a dash, such as `xx-0001`.
 - Every word and every translation is unique in the pack. Tell similar ones apart in the translation: "to know (a fact)".
 - List near-synonyms in `avoid`, or a right answer will be marked wrong.
 - Use `trap` for false friends, unexpected genders, and words that are rude in some countries. Leave it `null` otherwise.

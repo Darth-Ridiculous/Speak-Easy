@@ -3,12 +3,12 @@ import { meanings, readingOf } from './stories.js';
 const requested = new Set();
 const TIMEOUT = 30_000; // a connection that stalls must end in a Retry button, not an endless wait
 
-async function fetchJson(url) {
+async function fetchJson(url, options) {
   requested.add(url.href);
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), TIMEOUT);
   try {
-    const response = await fetch(url, { signal: abort.signal });
+    const response = await fetch(url, { ...options, signal: abort.signal });
     if (!response.ok) throw new Error(`Request failed (${response.status}): ${url.href}`);
     return await response.json();
   } finally {
@@ -38,9 +38,24 @@ const labelled = (talk) => ({
   turns: talk.turns.map((turn, i) => ({ ...turn, replies: turn.replies.map((r, j) => ({ id: `${i}:${j}`, ...r })) })),
 });
 
-async function loadPack(entry) {
+/** What screens need to know about a language whose words are not loaded. */
+const factsOf = (entry, meta) => ({
+  id: entry.id,
+  path: entry.path,
+  name: meta.name || entry.id,
+  nativeName: meta.nativeName || meta.name || entry.id,
+  variant: meta.variant || '',
+  dir: meta.dir === 'rtl' ? 'rtl' : 'ltr',
+  accent: meta.accent || '',
+});
+
+/**
+ * Loads all of a language. Its pack.json is asked for again, because a newer one may have been
+ * saved since it was listed. The header tells the service worker that the language is in use.
+ */
+export async function loadPack(entry) {
   const packUrl = new URL(entry.path, document.baseURI);
-  const meta = await fetchJson(packUrl);
+  const meta = await fetchJson(packUrl, { headers: { 'X-Language': 'open' } });
   const [decks, cloze, verbs, topics, alphabet, reading, talks, spoken, skills, music, sounds, sayings] = await Promise.all([
     Promise.all(meta.decks.map((path) => fetchJson(new URL(path, packUrl)))),
     optional(meta.cloze, packUrl),
@@ -65,12 +80,7 @@ async function loadPack(entry) {
 
   const byId = new Map(cards.map((card) => [card.id, card]));
   return {
-    id: entry.id,
-    name: meta.name || entry.id,
-    nativeName: meta.nativeName || meta.name || entry.id,
-    variant: meta.variant || '',
-    dir: meta.dir === 'rtl' ? 'rtl' : 'ltr',
-    accent: meta.accent || '',
+    ...factsOf(entry, meta),
     bandSize: Number.isInteger(meta.bandSize) && meta.bandSize > 0 ? meta.bandSize : 50,
     hasArticles: meta.hasArticles !== false,
     speechLang: meta.speechLang || entry.id,
@@ -110,12 +120,14 @@ async function loadPack(entry) {
 }
 
 /**
- * Loads every pack listed in the index. Throws if the index itself cannot be
- * loaded; individual pack failures are reported in `failed`.
+ * Lists every pack in the index with facts from its pack.json, without its words. Throws if
+ * the index itself cannot be loaded; individual failures are reported in `failed`.
  */
-export async function loadPacks() {
+export async function listPacks() {
   const index = await fetchJson(new URL('./packs/index.json', document.baseURI));
-  const results = await Promise.allSettled(index.packs.map(loadPack));
+  const results = await Promise.allSettled(index.packs.map(
+    async (entry) => factsOf(entry, await fetchJson(new URL(entry.path, document.baseURI))),
+  ));
   const packs = [];
   const failed = [];
   results.forEach((result, i) => {
