@@ -6,6 +6,7 @@ import * as quiz from '../quiz.js';
 import { todayStr } from '../util.js';
 import {
   el, target, button, heading, playButtons, autoplay, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
+  inlineEdit, announce,
 } from './dom.js';
 import { storiesValue } from './stories.js';
 import { optionsView, typedForm, verdictView } from './question.js';
@@ -280,25 +281,20 @@ export function trickyView(ctx) {
     statement(tricky.length === 1 ? '1 tricky word' : `${tricky.length} tricky words`,
       el('p', {}, 'Give each one a memory hook: a picture, a rhyme, a word it sounds like.')),
     button('Practice these words', () => ctx.startReview(tricky), { class: 'primary' }),
-    ...tricky.map((card) => {
-      const input = el('input', { type: 'text', maxlength: '200', autocomplete: 'off' });
-      input.value = cards[card.id].hook || '';
-      const status = el('p', { class: 'muted', role: 'status' });
-      return el('form', {
-        class: 'entry',
-        onsubmit: (event) => {
-          event.preventDefault();
-          store.setHook(pack.id, card.id, input.value);
-          status.textContent = 'Saved.';
-        },
-      },
+    el('ul', { class: 'words entries' }, tricky.map((card) => el('li', {},
       el('div', {},
         target(pack, 'p', card.word, { class: 'answer' }),
         el('p', { class: 'muted' }, `${card.translation}. Missed ${cards[card.id].lapses} times.`)),
-      el('label', {}, 'Your memory hook', input),
-      el('button', { type: 'submit' }, 'Save hook'),
-      status);
-    }),
+      inlineEdit({
+        value: cards[card.id].hook || '',
+        placeholder: 'Add a memory hook',
+        label: `Memory hook for ${card.word}`,
+        maxlength: '200',
+        onSave: (text) => {
+          store.setHook(pack.id, card.id, text);
+          announce('Saved');
+        },
+      })))),
   ];
 }
 

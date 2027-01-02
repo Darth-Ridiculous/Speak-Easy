@@ -2,42 +2,64 @@ import * as store from '../store.js';
 import { canSpeak, speak } from '../speech.js';
 import { exportProgress } from './backup.js';
 import {
-  el, target, button, statement, announce,
+  el, target, button, statement, announce, actions, row, confirmAction,
 } from './dom.js';
 
+/** Settings is a short index; each language and the flagged cards have their own page. */
+export function settingsView(ctx) {
+  const pack = ctx.packs.find((p) => p.id === ctx.id);
+  if (pack) return languageView(pack, ctx);
+  if (ctx.id === 'flags') return flagsView(ctx);
+  return indexView(ctx);
+}
+
+const flaggedCards = (packs) => packs.flatMap((pack) => pack.cards
+  .filter((card) => store.isFlagged(card.id))
+  .map((card) => ({ pack, card })));
+
+const back = (go) => actions(button('Back to Settings', () => go('settings')));
+
 /** Cards the learner marked as wrong, ready to paste into a message. */
-function flaggedSection(packs, rerender) {
-  const flagged = packs.flatMap((pack) => pack.cards
-    .filter((card) => store.isFlagged(card.id))
-    .map((card) => ({ pack, card })));
+function flagsView({ packs, go, render }) {
+  const flagged = flaggedCards(packs);
+  if (flagged.length === 0) {
+    return [
+      statement('No flagged cards', el('p', {}, 'If a card looks wrong, flag it after answering and it is listed here.')),
+      back(go),
+    ];
+  }
+  const count = `${flagged.length} flagged ${flagged.length === 1 ? 'card' : 'cards'}`;
   const status = el('p', { role: 'status' });
   const text = flagged
     .map(({ card }) => `${card.id}: ${card.word} = ${card.translation} | ${card.sentence}`).join('\n');
-  return el('section', { class: 'section stack' },
-    el('h2', {}, 'Flagged cards'),
-    flagged.length === 0
-      ? el('p', { class: 'muted' }, 'Nothing flagged. If a card looks wrong, flag it after answering and it is listed here.')
-      : [
-        el('ul', { class: 'words' }, flagged.map(({ pack, card }) => el('li', {},
-          target(pack, 'strong', card.word), el('span', {}, card.translation)))),
-        button('Copy list', async () => {
-          try {
-            await navigator.clipboard.writeText(text);
-            status.textContent = 'Copied.';
-          } catch {
-            status.textContent = 'Copying is blocked in this browser. Select the list and copy it by hand.';
-          }
-        }),
-        button('Clear flags', () => {
-          if (!window.confirm(`Clear all ${flagged.length} flags?`)) return;
-          store.clearFlags();
-          rerender();
-        }),
-        status,
-      ]);
+  return [
+    statement(count, el('p', {}, 'Copy the list and send it to whoever corrects the cards.')),
+    button('Copy list', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        status.textContent = 'Copying is blocked in this browser. Select the list and copy it by hand.';
+      }
+    }, { class: 'primary' }),
+    status,
+    el('ul', { class: 'words' }, flagged.map(({ pack, card }) => el('li', {},
+      target(pack, 'strong', card.word), el('span', {}, card.translation)))),
+    button('Clear flags', async () => {
+      if (!await confirmAction({
+        title: `Clear ${count}?`,
+        text: 'The list is emptied. The cards and your progress stay as they are.',
+        action: 'Clear flags',
+      })) return;
+      store.clearFlags();
+      announce('Flags cleared');
+      render();
+    }, { class: 'danger-text' }),
+    back(go),
+  ];
 }
 
-function languageSettings(pack, rerender) {
+function languageView(pack, { go }) {
   const quota = el('input', {
     type: 'number', min: '0', max: '20', step: '1', inputmode: 'numeric',
   });
@@ -60,38 +82,33 @@ function languageSettings(pack, rerender) {
     announce('Saved');
   });
 
-  return el('fieldset', { class: 'section' },
-    el('legend', {}, pack.name),
+  const { cards } = store.langProgress(pack.id);
+  const learned = Object.keys(cards).length;
+  return [
+    statement(pack.name),
     el('label', {}, 'New words per day (0 to 20)', quota),
     el('label', {}, 'Typed answers', typed),
     pack.alphabet
       ? el('p', { class: 'muted' }, `Typing needs a ${pack.name} keyboard. Add one in your phone’s keyboard settings first.`)
       : null,
-    button(`Reset ${pack.name} progress`, () => {
-      if (!window.confirm(`Reset all ${pack.name} progress? This cannot be undone.`)) return;
+    canSpeak(pack)
+      ? button('Test the voice', () => speak(pack, pack.cards[0].word))
+      : el('p', {}, `This device has no ${pack.name} voice. Add one in its text-to-speech or spoken content settings.`),
+    button(`Reset ${pack.name} progress`, async () => {
+      if (!await confirmAction({
+        title: `Reset ${pack.name} progress?`,
+        text: `This removes ${learned} learned ${learned === 1 ? 'word' : 'words'}, with reviews, memory hooks and finished stories. It cannot be undone.`,
+        action: 'Reset progress',
+      })) return;
       store.resetLanguage(pack.id);
       announce(`${pack.name} progress reset`);
-      rerender();
-    }));
+      go('settings');
+    }, { class: 'danger-text' }),
+    back(go),
+  ];
 }
 
-function soundSection(packs) {
-  const auto = el('input', { type: 'checkbox' });
-  auto.checked = store.getState().settings.autoplay;
-  auto.addEventListener('change', () => {
-    store.setAutoplay(auto.checked);
-    announce('Saved');
-  });
-  return el('section', { class: 'section stack' },
-    el('h2', {}, 'Sound'),
-    el('label', { class: 'check' }, auto, 'Say words automatically'),
-    packs.map((pack) => (canSpeak(pack)
-      ? button(`Test ${pack.name}`, () => speak(pack, pack.cards[0].word))
-      : el('p', {}, `This device has no ${pack.name} voice. Add one in its text-to-speech or spoken content settings.`))),
-    el('p', { class: 'muted' }, 'Hear nothing? Turn the volume up and check that an iPhone is not in silent mode.'));
-}
-
-export function settingsView(packs, rerender) {
+function indexView({ packs, go, render }) {
   const { settings } = store.getState();
 
   const primary = el('select', {},
@@ -100,7 +117,14 @@ export function settingsView(packs, rerender) {
   primary.addEventListener('change', () => {
     store.getState().settings.primary = primary.value;
     store.save();
-    rerender();
+    render();
+  });
+
+  const auto = el('input', { type: 'checkbox' });
+  auto.checked = settings.autoplay;
+  auto.addEventListener('change', () => {
+    store.setAutoplay(auto.checked);
+    announce('Saved');
   });
 
   const status = el('p', { role: 'status' });
@@ -108,7 +132,12 @@ export function settingsView(packs, rerender) {
   file.addEventListener('change', async () => {
     const chosen = file.files[0];
     if (!chosen) return;
-    if (window.confirm('Replace the progress on this device with the file?')) {
+    status.textContent = '';
+    if (await confirmAction({
+      title: `Replace your progress with “${chosen.name}”?`,
+      text: 'Everything saved on this device is replaced by the file. It cannot be undone.',
+      action: 'Replace progress',
+    })) {
       let imported = false;
       try {
         imported = store.importData(await chosen.text());
@@ -117,7 +146,7 @@ export function settingsView(packs, rerender) {
       }
       if (imported) {
         announce('Progress imported');
-        rerender();
+        render();
         return;
       }
       status.textContent = 'That file could not be read as Speak-Easy progress. Nothing changed. Choose a file you exported from this app.';
@@ -125,12 +154,19 @@ export function settingsView(packs, rerender) {
     file.value = '';
   });
 
+  const quotaText = (pack) => {
+    const quota = store.quotaFor(pack.id);
+    return quota === 0 ? 'No new words' : `${quota} new a day`;
+  };
   return [
     statement('Settings'),
-    el('label', {}, 'Primary language', primary),
-    ...packs.map((pack) => languageSettings(pack, rerender)),
-    soundSection(packs),
-    flaggedSection(packs, rerender),
+    el('ul', { class: 'rows' },
+      packs.map((pack) => row(pack.name, quotaText(pack), () => go(`settings/${pack.id}`))),
+      row('Flagged cards', String(flaggedCards(packs).length), () => go('settings/flags'))),
+    el('label', {}, 'Main language', primary),
+    el('div', {},
+      el('label', { class: 'check' }, auto, 'Say words automatically'),
+      el('p', { class: 'muted' }, 'Hear nothing? Turn the volume up and check that an iPhone is not in silent mode.')),
     el('section', { class: 'section stack' },
       el('h2', {}, 'Your data'),
       el('p', { class: 'muted' }, 'Progress is stored only on this device. Export it now and then to keep a backup.'),

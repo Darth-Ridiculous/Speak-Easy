@@ -56,7 +56,11 @@ export function storyView({ pack, go, id }) {
 
   const meaning = el('p', { class: 'meaning', role: 'status' }, 'Tap a word for its meaning.');
   let chosen = null;
-  const choose = (node, text) => {
+  const lineButton = button('Hear the line', () => speak(pack, chosenLine.text), { class: 'quiet', hidden: true });
+  let chosenLine = null;
+  const choose = (node, text, line) => {
+    chosenLine = line;
+    lineButton.hidden = !sound;
     chosen?.removeAttribute('aria-pressed');
     chosen = node;
     node.setAttribute('aria-pressed', 'true');
@@ -64,9 +68,9 @@ export function storyView({ pack, go, id }) {
     meaning.replaceChildren(target(pack, 'strong', plain), ` ${pack.meaningOf(story, text)}`);
     if (sound) speak(pack, plain);
   };
-  const wordNode = ({ text, isWord }) => {
+  const wordNode = ({ text, isWord }, line) => {
     if (!isWord) return text;
-    const node = button(text, () => choose(node, text), { class: 'tap' });
+    const node = button(text, () => choose(node, text, line), { class: 'tap' });
     return node;
   };
 
@@ -101,11 +105,10 @@ export function storyView({ pack, go, id }) {
     ),
     toggle,
     el('div', { class: 'stack' }, story.lines.map((line, i) => el('div', {},
-      target(pack, 'p', splitLine(line.text).map(wordNode), { class: 'lead story-line' }),
-      english[i],
-      sound ? button('Listen', () => speak(pack, line.text), { class: 'quiet', 'aria-label': `Listen to line ${i + 1}` }) : null))),
+      target(pack, 'p', splitLine(line.text).map((part) => wordNode(part, line)), { class: 'lead story-line' }),
+      english[i]))),
     credit(story),
-    actions(meaning, button(item.read ? 'Back to stories' : 'Finish story', () => {
+    actions(el('div', { class: 'gloss' }, meaning, lineButton), button(item.read ? 'Back to stories' : 'Finish story', () => {
       store.finishStory(pack.id, story.id);
       go('stories');
     }, { class: 'primary' })),

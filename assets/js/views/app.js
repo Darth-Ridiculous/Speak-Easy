@@ -83,7 +83,7 @@ function show(nodes) {
 }
 
 function go(name) {
-  if (routeName() === name) render();
+  if (routeParts().join('/') === name) render();
   else location.hash = `#/${name}`;
 }
 
@@ -139,7 +139,7 @@ export function render() {
 
   if (name === 'settings') {
     // Settings must stay reachable to change the primary language.
-    show(settingsView(packs, render));
+    show(settingsView({ packs, go, render, id: routeParts()[1] }));
   } else if (!pack) {
     show(missingPackView());
   } else if (!store.langProgress(pack.id).placementDone) {

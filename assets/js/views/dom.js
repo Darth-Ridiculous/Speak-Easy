@@ -97,6 +97,70 @@ export function row(label, value, onclick) {
   return el('li', {}, button([el('span', {}, label), el('span', { class: 'value' }, value)], onclick, { class: 'row' }));
 }
 
+/**
+ * Asks before something that cannot be undone. The title names what is affected and the
+ * safe choice has the focus. Resolves to true only if the confirm button was pressed.
+ */
+export function confirmAction({ title, text, action }) {
+  return new Promise((resolve) => {
+    const cancel = button('Cancel', () => dialog.close());
+    const dialog = el('dialog', {
+      role: 'alertdialog',
+      'aria-labelledby': 'dialog-title',
+      'aria-describedby': 'dialog-text',
+      onclose: () => {
+        dialog.remove();
+        resolve(dialog.returnValue === 'confirm');
+      },
+      // A tap on the backdrop reaches the dialog itself, never its content.
+      onclick: (event) => { if (event.target === dialog) dialog.close(); },
+    }, el('div', { class: 'dialog-body' },
+      el('h2', { id: 'dialog-title' }, title),
+      el('p', { id: 'dialog-text' }, text),
+      el('div', { class: 'dialog-actions' }, cancel,
+        button(action, () => dialog.close('confirm'), { class: 'danger' }))));
+    document.body.append(dialog);
+    dialog.showModal();
+    cancel.focus();
+  });
+}
+
+/** One line of text edited where it stands. Enter or leaving saves, Escape cancels. */
+export function inlineEdit({ value, placeholder, label, maxlength, onSave }) {
+  let saved = value;
+  const shown = el('span', {});
+  const input = el('input', { type: 'text', maxlength, autocomplete: 'off', enterkeyhint: 'done', 'aria-label': label });
+  const show = button(shown, () => {
+    input.value = saved;
+    show.hidden = true;
+    input.hidden = false;
+    input.focus();
+  }, { class: 'edit-show' });
+  const refresh = () => {
+    shown.textContent = saved || placeholder;
+    show.classList.toggle('is-empty', !saved);
+    show.setAttribute('aria-label', saved ? `${label}: ${saved}. Edit` : label);
+  };
+  const finish = (keep, refocus) => {
+    if (input.hidden) return;
+    const changed = keep && input.value.trim() !== saved;
+    if (changed) saved = input.value.trim();
+    input.hidden = true;
+    show.hidden = false;
+    refresh();
+    if (refocus) show.focus();
+    if (changed) onSave(saved);
+  };
+  input.hidden = true;
+  input.addEventListener('blur', () => finish(true, false));
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.isComposing) finish(true, true);
+    if (event.key === 'Escape') finish(false, true);
+  });
+  refresh();
+  return el('div', { class: 'edit' }, show, input);
+}
+
 export function announce(text) {
   const region = document.getElementById('announce');
   region.textContent = '';
