@@ -601,6 +601,10 @@ label > * {
   width: 100%;
 }
 
+.actions > p {
+  margin-bottom: var(--space-3);
+}
+
 .pair {
   display: flex;
   flex-wrap: wrap;
