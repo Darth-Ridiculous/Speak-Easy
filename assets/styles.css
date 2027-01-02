@@ -1241,7 +1241,7 @@ span.tile {
 dialog {
   width: min(calc(100% - 2 * var(--space-5)), 26rem);
   padding: 0;
-  border: 0;
+  border: var(--line) solid var(--color-control);
   border-radius: var(--radius);
   background: var(--color-page);
   color: var(--color-text);

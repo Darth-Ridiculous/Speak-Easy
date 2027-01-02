@@ -254,7 +254,12 @@ function builderRound(ctx) {
   const { pack, render } = ctx;
   const round = game;
   if (!round.rounds?.length) round.rounds = builderRounds(learned(pack));
-  if (round.rounds.length === 0) return [statement('No sentences yet', el('p', {}, 'Learn a few more words first.'))];
+  if (round.rounds.length === 0) {
+    return [
+      statement('No sentences yet', el('p', {}, 'Learn a few more words first.')),
+      actions(button('Go to Games', () => ctx.go('games'), { class: 'primary' })),
+    ];
+  }
   const { card, tiles } = round.rounds[0];
   let tries = 0;
 

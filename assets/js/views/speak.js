@@ -11,6 +11,7 @@ import { bestVerdict, judgeSentence, judgeWord, speakSession } from '../spoken.j
 import {
   el, target, button, hero, heading, statement, display, actions, announce, playButtons, posLabel, micIcon, soundsLike,
 } from './dom.js';
+import { learnAction } from './lesson.js';
 import { reportWord } from './report.js';
 
 let session = null; // { langId, items, position, right, again }
@@ -46,7 +47,7 @@ export function speakView(ctx) {
   if (learned.length === 0) {
     return [
       statement('Nothing to say yet', el('p', {}, 'Learn a few words and you can practice saying them here.')),
-      actions(button('Go to Home', () => go('home'), { class: 'primary' })),
+      learnAction(ctx),
     ];
   }
   if (!session || session.langId !== pack.id) {
