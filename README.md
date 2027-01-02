@@ -92,7 +92,15 @@ Stories with a `source` come from the [African Storybook](https://www.africansto
 
 ## Checking changes
 
-`node scripts/validate-packs.mjs` checks every pack; GitHub runs it on each push. After changing any file the service worker precaches, raise `SHELL_VERSION` in `sw.js`.
+`node scripts/validate-packs.mjs` checks every pack; GitHub runs it on each push.
+
+`node tests/run.mjs` runs the browser tests, and `node tests/run.mjs language:es` walks one language through the whole app. They need Playwright: `cd tests && npm install && npx playwright install chromium`. Screenshots land in `tests/output`.
+
+`node scripts/review-sheet.mjs es es-review.html` makes a page for a fluent speaker to check a language.
+
+`.claude/skills` holds instructions that Claude Code follows for adding a language (`add-language`) and checking one (`check-language`).
+
+After changing any file the service worker precaches, raise `SHELL_VERSION` in `sw.js`.
 
 ## License and monogram
 
