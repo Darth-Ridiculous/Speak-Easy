@@ -6,6 +6,7 @@ import { splitLine } from '../stories.js';
 import { canSpeak, speak, stopSpeaking } from '../speech.js';
 import {
   el, target, button, hero, heading, statement, actions, row, sizeClass,
+  pageTitle,
 } from './dom.js';
 
 function shelf(pack) {
@@ -35,7 +36,7 @@ export function storiesView({ pack, go }) {
     el('span', { class: 'sub' }, story.titleTranslation),
   ];
   return [
-    statement('Stories', el('p', {}, 'A new one opens as you learn more words. Tap any word in a story for its meaning.')),
+    pageTitle('Stories', el('p', {}, 'A new one opens as you learn more words. Tap any word in a story for its meaning.')),
     el('ul', { class: 'rows' }, items.map(({ story, open, read }) => (open
       ? row(label(story), read ? 'Read' : 'New', () => go(`story/${story.id}`))
       : el('li', { class: 'row' }, el('span', { class: 'muted' }, label(story)),

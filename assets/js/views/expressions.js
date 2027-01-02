@@ -5,6 +5,7 @@ import { shuffle } from '../util.js';
 import { optionsView } from './question.js';
 import {
   el, target, button, hero, heading, display, statement, actions, row, playButtons, autoplay, announce,
+  pageTitle,
 } from './dom.js';
 
 const QUIZ_MIN = 4;
@@ -33,7 +34,7 @@ export const expressionsValue = (pack) => `${met(pack).length} of ${pack.express
 export function expressionsView({ pack, go }) {
   if (!pack.expressions.length) return null;
   return [
-    statement('Expressions', el('p', {}, 'What people say day to day, where they say it, and who you can say it to.')),
+    pageTitle('Expressions', el('p', {}, 'What people say day to day, where they say it, and who you can say it to.')),
     Object.entries(KINDS).map(([kind, title]) => {
       const items = pack.expressions.filter((x) => x.kind === kind);
       if (!items.length) return null;

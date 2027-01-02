@@ -9,6 +9,7 @@ import { todayStr } from '../util.js';
 import {
   el, target, button, heading, announce, hero, statement, actions,
 } from './dom.js';
+import { tabIcon } from './art.js';
 import { questionView } from './question.js';
 import { bringControl, importControl, installView } from './backup.js';
 import { reminderView } from './reminder.js';
@@ -51,6 +52,18 @@ const PRACTICE_VIEWS = {
   expressions: expressionsView, expression: expressionView, expressionquiz: expressionQuizView,
 };
 
+// Pages to browse show the tabs. Everything else is one task at a time, with a way out.
+const TABS = {
+  home: 'Home', practice: 'Practice', games: 'Games', songs: 'Music', progress: 'Progress',
+};
+const BROWSE = [...Object.keys(TABS), 'stories', 'talks', 'expressions', 'topics', 'settings'];
+// Where a page belongs: the tab it lights up, and for tasks where Close leads.
+const PARENT = {
+  stories: 'practice', talks: 'practice', expressions: 'practice', topics: 'practice', learn: 'practice', speak: 'practice',
+  test: 'practice', listen: 'practice', weak: 'practice', tricky: 'practice', verbs: 'practice', alphabet: 'practice',
+  story: 'stories', talk: 'talks', expression: 'expressions', expressionquiz: 'expressions', game: 'games', song: 'songs',
+};
+
 const packById = (id) => packs.find((p) => p.id === id);
 const activePack = () => packById(store.getState().settings.active);
 // Routes look like #/name or #/name/id.
@@ -87,6 +100,26 @@ function applyAccent(pack) {
   }
 }
 
+function showNav(name, pack) {
+  const tabs = document.getElementById('tabs');
+  const settingsLink = document.getElementById('settings-link');
+  const close = document.getElementById('close');
+  const ready = Boolean(pack) && store.langProgress(pack.id).placementDone;
+  const browsing = ready && BROWSE.includes(name);
+  document.getElementById('nav').hidden = false;
+  tabs.hidden = !browsing;
+  settingsLink.hidden = ready && !browsing;
+  if (name === 'settings') settingsLink.setAttribute('aria-current', 'page');
+  else settingsLink.removeAttribute('aria-current');
+  close.hidden = browsing || (!ready && name !== 'settings');
+  close.href = `#/${PARENT[name] || 'home'}`;
+  if (!browsing) return;
+  const active = PARENT[name] || name;
+  tabs.replaceChildren(...Object.entries(TABS).filter(([route]) => route !== 'songs' || pack.songs.length)
+    .map(([route, label]) => el('a', { href: `#/${route}`, 'aria-current': route === active ? 'page' : null },
+      tabIcon(route), el('span', {}, label))));
+}
+
 function show(nodes) {
   const view = document.getElementById('view');
   view.replaceChildren(...[nodes].flat(Infinity).filter(Boolean));
@@ -110,6 +143,7 @@ const context = (pack) => ({
 
 export function render() {
   const nav = document.getElementById('nav');
+  const tabs = document.getElementById('tabs');
   const { settings } = store.getState();
   const name = routeName();
 
@@ -130,6 +164,7 @@ export function render() {
 
   if (loadError || packs.length === 0) {
     nav.hidden = true;
+    tabs.hidden = true;
     applyAccent(null);
     show(loadErrorView());
     showNotice();
@@ -138,16 +173,11 @@ export function render() {
 
   if (!settings.primary) {
     nav.hidden = true;
+    tabs.hidden = true;
     applyAccent(null);
     show(onboardingView());
     showNotice();
     return;
-  }
-
-  nav.hidden = false;
-  for (const link of nav.querySelectorAll('a')) {
-    if (link.dataset.route === name) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
   }
 
   // A pack that has been removed from the index should not strand the user.
@@ -157,6 +187,7 @@ export function render() {
   }
   const pack = activePack();
   applyAccent(pack);
+  showNav(name, pack);
 
   if (name === 'settings') {
     // Settings must stay reachable to change the primary language.

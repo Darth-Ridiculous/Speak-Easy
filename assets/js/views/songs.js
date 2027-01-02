@@ -7,7 +7,7 @@ import {
 } from '../tune.js';
 import { englishButton } from './stories.js';
 import {
-  el, target, button, hero, heading, statement, actions, row, sizeClass,
+  el, target, button, hero, heading, actions, sizeClass, card, cards, pageTitle,
 } from './dom.js';
 
 const outside = (query, text) => el('a', {
@@ -16,20 +16,24 @@ const outside = (query, text) => el('a', {
 
 export function songsView({ pack, go }) {
   return [
-    statement('Songs', el('p', {}, 'Melody helps words stick. Sing along, even quietly.')),
+    pageTitle('Music', el('p', {}, 'Melody helps words stick. Sing along, even quietly.')),
     el('section', {},
       el('h2', {}, 'Sing here'),
-      el('ul', { class: 'rows' }, pack.songs.map((song) => row([
-        target(pack, 'span', song.title), el('span', { class: 'sub' }, song.titleTranslation),
-      ], canPlay && hasTune(song) ? 'With tune' : 'Words', () => go(`song/${song.id}`))))),
+      cards(pack.songs.map((song) => {
+        const tuned = canPlay && hasTune(song);
+        return card(tuned ? 'tune' : 'words', [
+          target(pack, 'span', song.title), el('span', { class: 'sub' }, song.titleTranslation),
+        ], tuned ? 'With tune' : 'Words', () => go(`song/${song.id}`), { wide: true });
+      }))),
     el('section', { class: 'stack' },
       el('h2', {}, 'Modern songs'),
       el('p', {}, 'Learn these words, then listen for them. The links open a YouTube search and need internet.'),
       pack.modernSongs.map((song) => el('div', { class: 'modern' },
         el('p', {}, target(pack, 'strong', song.title), `, ${song.artist}`),
         el('p', { class: 'muted' }, song.about),
-        el('ul', { class: 'words' }, song.words.map((word) => el('li', {},
-          target(pack, 'strong', word.text), ` ${word.meaning}`))),
+        el('details', {}, el('summary', {}, `${song.words.length} words to listen for`),
+          el('ul', { class: 'words' }, song.words.map((word) => el('li', {},
+            target(pack, 'strong', word.text), ` ${word.meaning}`)))),
         el('p', {}, outside(`${song.title} ${song.artist}`, 'Find it on YouTube'))))),
   ];
 }
@@ -88,7 +92,7 @@ export function songView({ pack, go, id }) {
     tuned && isIOS ? el('p', { class: 'muted' }, 'No tune? Turn off silent mode.') : null,
     el('p', { class: 'muted' }, `${song.origin} The translation was written for Speak-Easy and has not been checked by a fluent speaker.`),
     el('p', {}, outside(song.title, 'Hear it sung on YouTube')),
-    button('Back to songs', () => go('songs')),
+    button('Back to Music', () => go('songs')),
     actions(englishButton(pack, page)),
   ];
 }

@@ -11,6 +11,7 @@ import { words } from '../spoken.js';
 import { micControl } from './speak.js';
 import {
   el, target, button, hero, heading, statement, actions, row, display, announce, playButtons,
+  pageTitle,
 } from './dom.js';
 
 let session = null; // { id, turn, before, unaided, said: [{ reply, turn }], feedback }
@@ -57,7 +58,7 @@ export function talksView({ pack, go }) {
     el('span', { class: 'sub' }, talk.titleTranslation),
   ];
   return [
-    statement('Conversations', el('p', {}, `Listen, then answer aloud in your own words. ${levelFor(pack).full ? 'You know enough to use full phrases now.' : 'One key word is enough to be understood.'} Each one opens once you have learned its words.`)),
+    pageTitle('Conversations', el('p', {}, `Listen, then answer aloud in your own words. ${levelFor(pack).full ? 'You know enough to use full phrases now.' : 'One key word is enough to be understood.'} Each one opens once you have learned its words.`)),
     el('ul', { class: 'rows' }, pack.conversations.map((talk) => (toGo(pack, talk) === 0
       ? row(label(talk), isDone(pack, talk) ? 'Done' : 'To do', () => go(`talk/${talk.id}`))
       : el('li', { class: 'row' }, el('span', { class: 'muted' }, label(talk)),

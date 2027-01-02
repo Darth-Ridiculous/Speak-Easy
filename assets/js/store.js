@@ -274,6 +274,18 @@ export function comeback() {
   return days >= AWAY_DAYS ? days : 0;
 }
 
+/** The last n days, oldest first: { date, active }. Uses the streak and the review log. */
+export function recentDays(n) {
+  const today = todayStr();
+  const { lastDate, count: length } = state.streak;
+  const logs = Object.values(state.progress).map((p) => p.log);
+  return Array.from({ length: n }, (_, i) => {
+    const date = addDays(today, i - n + 1);
+    const inStreak = Boolean(lastDate) && date <= lastDate && daysBetween(date, lastDate) < length;
+    return { date, active: inStreak || logs.some((log) => Object.hasOwn(log, date)) };
+  });
+}
+
 /** Counts today towards the streak. Call save() afterwards. */
 export function recordActivity() {
   const today = todayStr();

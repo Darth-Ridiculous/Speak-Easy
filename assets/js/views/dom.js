@@ -1,5 +1,6 @@
 import { canSpeak, speak } from '../speech.js';
 import * as store from '../store.js';
+import { art } from './art.js';
 
 // Tiny DOM helpers. Strings are always added as text nodes, never parsed as HTML.
 export function el(tag, attrs = {}, ...children) {
@@ -82,6 +83,9 @@ export function hero(...children) {
 /** A hero led by a large statement. */
 export const statement = (text, ...rest) => hero(heading(text, { class: sizeClass(text) }), rest);
 
+/** The hero of a page to browse: smaller, so the choices start higher up. */
+export const pageTitle = (text, ...rest) => hero(heading(text, { class: 'display display-s' }), rest);
+
 /** Large type steps down for long words and phrases, so nothing breaks mid-word. */
 export function sizeClass(text) {
   const longest = Math.max(...text.split(/[\s-]+/).map((w) => w.length));
@@ -112,6 +116,32 @@ export const actions = (...children) => el('div', { class: 'actions' }, children
 /** A list row that opens something: label on the left, current value on the right. */
 export function row(label, value, onclick) {
   return el('li', {}, button([el('span', {}, label), el('span', { class: 'value' }, value)], onclick, { class: 'row' }));
+}
+
+/** A tile that opens something. Wide ones take a whole line, with the drawing at the side. */
+export function card(drawing, label, value, onclick, { wide = false } = {}) {
+  return el('li', { class: wide ? 'is-wide' : '' }, button([
+    art(drawing),
+    el('span', { class: 'card-text' }, el('span', { class: 'card-label' }, label), value ? el('span', { class: 'value' }, value) : null),
+  ], onclick, { class: 'card' }));
+}
+
+export const cards = (...items) => el('ul', { class: 'cards' }, items);
+
+/** The last seven days, with the ones that had some practice filled in. Null before the first. */
+export function weekStrip() {
+  const days = store.recentDays(7);
+  if (!days.some((d) => d.active)) return null;
+  const streak = store.currentStreak();
+  let title = 'Your last seven days';
+  if (streak > 0) title = streak === 1 ? 'Day 1 of a new streak' : `${streak} days in a row`;
+  return el('section', { class: 'week' }, el('h2', {}, title),
+    el('ol', {}, days.map(({ date, active }, i) => {
+      const day = new Date(`${date}T12:00`);
+      return el('li', { class: active ? 'is-active' : '', 'aria-current': i === 6 ? 'date' : null },
+        el('span', { 'aria-hidden': 'true' }, day.toLocaleDateString('en', { weekday: 'short' }).slice(0, 2)),
+        el('span', { class: 'sr-only' }, `${day.toLocaleDateString('en', { weekday: 'long' })}: ${active ? 'practiced' : 'no practice'}`));
+    })));
 }
 
 /**

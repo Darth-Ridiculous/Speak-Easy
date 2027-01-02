@@ -11,8 +11,8 @@ import {
 import { optionsView } from './question.js';
 import { micControl } from './speak.js';
 import {
-  el, target, button, hero, heading, statement, actions, row, announce, playButtons, display,
-  autoplay,
+  el, target, button, hero, heading, statement, actions, announce, playButtons, display,
+  autoplay, card, cards, pageTitle,
 } from './dom.js';
 
 const LIVES = 3;
@@ -66,17 +66,24 @@ const bestOf = (pack, id) => store.langProgress(pack.id).best[id] || 0;
 const points = ({ unit }, n) => `${n} ${unit[n === 1 ? 0 : 1]}`;
 
 export function gamesView({ pack, go }) {
-  if (learned(pack).length < GAME_MIN_WORDS) return null;
+  const known = learned(pack).length;
+  if (known < GAME_MIN_WORDS) {
+    const left = GAME_MIN_WORDS - known;
+    return [
+      pageTitle('Games', el('p', {}, `They use the words you know, so they open at ${GAME_MIN_WORDS}. You have ${left} to go.`)),
+      button('Go to Home', () => go('home'), { class: 'primary' }),
+    ];
+  }
   return [
-    statement('Games', el('p', {}, 'They use the words you have learned. Scores do not change your reviews.')),
-    el('ul', { class: 'rows' }, Object.entries(GAMES).map(([id, { name, about, sound }]) => {
+    pageTitle('Games', el('p', {}, 'They use the words you have learned. Scores do not change your reviews.')),
+    el('div', { class: 'big-cards' }, cards(Object.entries(GAMES).map(([id, { name, about, sound }]) => {
       const label = [el('span', {}, name), el('span', { class: 'sub' }, about)];
-      if (sound && !canSpeak(pack)) {
-        return el('li', { class: 'row' }, el('span', { class: 'muted' }, label), el('span', { class: 'value' }, `No ${pack.name} voice`));
-      }
-      return row(label, bestOf(pack, id) ? `Best ${bestOf(pack, id)}` : 'New', () => go(`game/${id}`));
-    })),
-    actions(button('Go to Home', () => go('home'), { class: 'primary' })),
+      const silent = sound && !canSpeak(pack);
+      const best = bestOf(pack, id);
+      const item = card(id, label, silent ? `No ${pack.name} voice` : (best ? `Best ${best}` : 'New'), () => go(`game/${id}`));
+      if (silent) item.querySelector('button').disabled = true;
+      return item;
+    }))),
   ];
 }
 

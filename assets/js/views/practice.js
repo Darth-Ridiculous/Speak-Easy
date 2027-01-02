@@ -6,13 +6,14 @@ import * as quiz from '../quiz.js';
 import { todayStr } from '../util.js';
 import {
   el, target, button, heading, playButtons, autoplay, verbTable, hero, statement, display, actions, row, gapSlot, sizeClass,
-  inlineEdit, announce,
+  inlineEdit, announce, card, cards, pageTitle, weekStrip,
 } from './dom.js';
 import { abilities, wordsToGo } from '../abilities.js';
 import { goalOf } from '../goals.js';
 import { SPEAK_SESSION, testSession } from '../spoken.js';
 import { expressionsValue } from './expressions.js';
 import { talksValue } from './talk.js';
+import { storiesValue } from './stories.js';
 import { weakValue } from './weak.js';
 import { optionsView, typedForm, verdictView } from './question.js';
 
@@ -347,6 +348,7 @@ export function progressView(ctx) {
     statement(learned.length === 1 ? '1 word so far' : `${learned.length} words so far`, el('p', {}, asked
       ? `You remembered ${Math.round((right / asked) * 100)}% of ${asked} scheduled reviews in the last ${RETENTION_DAYS} days.`
       : 'Finish a review to see how much you remember.')),
+    weekStrip(),
     done.length ? el('section', {}, el('h2', {}, 'You can'), el('ul', { class: 'words' }, done.map((x) => el('li', {}, x.text)))) : null,
     open.length ? el('section', { class: 'stack' },
       el('h2', {}, 'Working on'),
@@ -397,32 +399,35 @@ export function practiceView(ctx) {
   let alphabet = null;
   if (pack.alphabet) {
     const due = quiz.dueLetters(pack, progress.letters, todayStr()).length;
-    alphabet = row('Alphabet', due ? `${due} to review`
+    alphabet = card('alphabet', 'Alphabet', due ? `${due} to review`
       : `${Object.keys(progress.letters).length} of ${pack.alphabet.letters.length}`, open('alphabet'));
   }
-  const group = (title, ...rows) => (rows.some(Boolean)
-    ? el('section', {}, el('h2', {}, title), el('ul', { class: 'rows' }, rows)) : null);
+  const group = (title, ...items) => (items.some(Boolean)
+    ? el('section', {}, el('h2', {}, title), cards(items)) : null);
 
   return [
-    statement('Practice', el('p', {}, 'Extra work on one skill. Today’s session already covers the basics.')),
+    pageTitle('Practice', el('p', {}, 'Extra work on one skill. Today’s session already covers the basics.')),
+    weak ? cards(card('weak', 'Weak spots', weak, open('weak'), { wide: true })) : null,
     group(
-      'Speak and listen',
-      known ? row('Speaking', plural(Math.min(SPEAK_SESSION, known), 'word'), open('speak')) : null,
-      ready ? row('Listening test', heard ? `${heard.right} of ${heard.of} last time` : plural(ready, 'sentence'), open('listen')) : null,
-      weak ? row('Weak spots', weak, open('weak')) : null,
-      pack.conversations.length ? row('Conversations', talksValue(pack), open('talks')) : null,
-      ready ? row('Skill test', test ? `${test.spoken + test.written} of ${test.spokenOf + test.writtenOf} last time`
+      'Speak',
+      pack.conversations.length ? card('talks', 'Conversations', talksValue(pack), open('talks')) : null,
+      known ? card('speak', 'Speaking', plural(Math.min(SPEAK_SESSION, known), 'word'), open('speak')) : null,
+      ready ? card('test', 'Skill test', test ? `${test.spoken + test.written} of ${test.spokenOf + test.writtenOf} last time`
         : plural(ready, 'sentence'), open('test')) : null,
     ),
     group(
-      'Words and letters',
-      row('New words', newValue, open('learn')),
-      pack.expressions.length ? row('Expressions', expressionsValue(pack), open('expressions')) : null,
-      tricky ? row('Tricky words', String(tricky), open('tricky')) : null,
-      verbCount ? row('Verb forms', plural(verbCount, 'verb'), open('verbs')) : null,
-      alphabet,
-      pack.topics.length ? row('Topic', topic ? topic.name : (goalOf(progress)?.label || 'Usual order'), open('topics')) : null,
+      'Listen and read',
+      pack.stories.length ? card('stories', 'Stories', storiesValue(pack), open('stories')) : null,
+      ready ? card('listen', 'Listening test', heard ? `${heard.right} of ${heard.of} last time` : plural(ready, 'sentence'), open('listen')) : null,
     ),
-    homeAction(ctx),
+    group(
+      'Words and letters',
+      card('learn', 'New words', newValue, open('learn')),
+      pack.expressions.length ? card('expressions', 'Expressions', expressionsValue(pack), open('expressions')) : null,
+      tricky ? card('tricky', 'Tricky words', String(tricky), open('tricky')) : null,
+      verbCount ? card('verbs', 'Verb forms', plural(verbCount, 'verb'), open('verbs')) : null,
+      alphabet,
+      pack.topics.length ? card('topics', 'Topic', topic ? topic.name : (goalOf(progress)?.label || 'Usual order'), open('topics')) : null,
+    ),
   ];
 }

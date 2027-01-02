@@ -22,9 +22,9 @@
   <div class="app">
     <header class="top">
       <span class="brand">Speak-Easy</span>
-      <nav id="nav" class="nav" aria-label="Main" hidden>
-        <a href="#/home" data-route="home">Home</a>
-        <a href="#/settings" data-route="settings">Settings</a>
+      <nav id="nav" class="nav" aria-label="Page" hidden>
+        <a id="settings-link" href="#/settings">Settings</a>
+        <a id="close" href="#/home" hidden>Close</a>
       </nav>
     </header>
     <p id="notice" class="notice" role="status" hidden></p>
@@ -33,6 +33,7 @@
       <noscript><p>Speak-Easy needs JavaScript. Turn it on, then reload this page.</p></noscript>
     </main>
     <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+    <nav id="tabs" class="tabs" aria-label="Main" hidden></nav>
   </div>
 </body>
 </html>

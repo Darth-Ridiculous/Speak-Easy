@@ -11,15 +11,17 @@ import { GAME_MIN_WORDS } from '../games.js';
 import { abilities, nextAbility } from '../abilities.js';
 import { todayStr } from '../util.js';
 import {
-  el, target, button, hero, heading, statement, actions, row,
+  el, target, button, hero, heading, statement, actions, card, cards, weekStrip,
 } from './dom.js';
 import { gradedQuestion, newWordStep } from './lesson.js';
 import { listenStep } from './listen.js';
 import { speakStep } from './speak.js';
 import { homeNote, installNote } from './backup.js';
-import { storiesValue, unreadStory } from './stories.js';
+import { unreadStory } from './stories.js';
 import { expressionStep, newExpression } from './expressions.js';
 import { freshTalk } from './talk.js';
+import { weakValue } from './weak.js';
+import { weakDue } from '../weak.js';
 
 const PARTS = { listen: 'listened', speak: 'spoke', expression: 'expression' }; // as saved for today
 
@@ -113,11 +115,22 @@ function nextStep(pack) {
   };
 }
 
+/** Things waiting outside the daily session. */
+function extras(pack) {
+  const weak = weakDue(pack, store.langProgress(pack.id)).length > 0 && weakValue(pack);
+  const story = unreadStory(pack);
+  const talk = freshTalk(pack);
+  return [
+    weak && { art: 'weak', label: 'Weak spots', value: weak, route: 'weak' },
+    talk && { art: 'talks', label: talk.titleTranslation, value: 'Conversation', route: `talk/${talk.id}` },
+    story && { art: 'stories', label: story.titleTranslation, value: 'Story', route: `story/${story.id}` },
+  ].filter(Boolean);
+}
+
 export function homeView(ctx, { switcher, notice }) {
   const { pack, go } = ctx;
   const progress = store.langProgress(pack.id);
   const learned = srs.learnedCards(pack, progress.cards).length;
-  const streak = store.currentStreak();
   const step = nextStep(pack);
   const latest = abilities(pack, progress).filter((a) => a.done).at(-1);
   const upcoming = nextAbility(pack, progress);
@@ -130,17 +143,14 @@ export function homeView(ctx, { switcher, notice }) {
       heading(step.title, { class: 'display' }),
       step.text ? el('p', {}, step.text) : null,
       step.route ? button(step.label, () => go(step.route), { class: 'primary' }) : null,
-      streak > 0 ? el('p', {}, streak === 1 ? 'Day 1 of a new streak' : `${streak} days in a row`) : null,
     ),
     homeNote(ctx),
-    el('ul', { class: 'rows' },
-      row('Practice', 'Pick one skill', () => go('practice')),
-      learned >= GAME_MIN_WORDS
-        ? row('Games', 'Beat your score', () => go('games'))
-        : el('li', { class: 'row' }, el('span', { class: 'muted' }, 'Games'), el('span', { class: 'value' }, `At ${GAME_MIN_WORDS} words`)),
-      pack.stories.length ? row('Stories', storiesValue(pack), () => go('stories')) : null,
-      pack.songs.length ? row('Songs', 'Sing along', () => go('songs')) : null,
-      row([el('span', {}, 'Your progress'), ability ? el('span', { class: 'sub' }, ability) : null], count(learned, 'word'), () => go('progress'))),
+    weekStrip(),
+    el('section', {}, el('h2', {}, 'Also for you'), cards(
+      extras(pack).filter((x) => x.route !== step.route)
+        .map((x) => card(x.art, [x.label, x.sub ? el('span', { class: 'sub' }, x.sub) : null], x.value, () => go(x.route), { wide: true })),
+      card('progress', ability || 'See what you have learned', `${count(learned, 'word')} so far`, () => go('progress'), { wide: true }),
+    )),
     notice,
   ];
 }
