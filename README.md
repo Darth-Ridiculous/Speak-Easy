@@ -23,7 +23,7 @@ An offline, installable vocabulary trainer. Text only, no accounts, no build ste
 - Short stories that open as the word count grows, with a meaning for every word
 - Traditional songs with lyrics, translations and tunes played by the browser, and links to modern songs with words to listen for
 - Pronunciation through the device's own voices, at normal and slow speed
-- A placement quiz so known words are skipped
+- A placement quiz so known words are skipped, and “I already know this” on new words after the basics
 - One language per session; progress is stored on the device
 
 ## Running it

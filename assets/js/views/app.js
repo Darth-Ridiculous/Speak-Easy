@@ -442,7 +442,7 @@ function learnView(pack) {
 
   const remaining = store.newRemaining(pack.id);
   return newWordStep(pack, card, {
-    title: remaining === 1 ? 'Last new word today' : `New word, ${remaining} left today`, onAdded: render,
+    title: remaining === 1 ? 'Last new word today' : `New word, ${remaining} left today`, onAdded: render, onKnown: render,
   });
 }
 

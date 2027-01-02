@@ -11,9 +11,9 @@ export function newEntry(today) {
   return { box: 1, due: today, learnedOn: today, lapses: 0 };
 }
 
-/** A card the placement quiz showed is already known. */
-export function placedEntry(today) {
-  const spread = 7 + Math.floor(Math.random() * 24); // 7 to 30 days
+/** A card already known, by the placement quiz or the learner's word. Checked after 7 to `longest` days. */
+export function placedEntry(today, longest = 30) {
+  const spread = 7 + Math.floor(Math.random() * (longest - 6));
   return { box: 5, due: addDays(today, spread), learnedOn: today, lapses: 0 };
 }
 
