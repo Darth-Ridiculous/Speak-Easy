@@ -13,7 +13,7 @@ import { todayStr } from '../util.js';
 import {
   el, target, button, hero, heading, statement, actions, card, cards, weekStrip,
 } from './dom.js';
-import { gradedQuestion, newPaused, newWordStep } from './lesson.js';
+import { gradedQuestion, moreWords, newPaused, newWordStep } from './lesson.js';
 import { listenStep } from './listen.js';
 import { speakStep } from './speak.js';
 import { homeNote, installNote } from './backup.js';
@@ -26,7 +26,7 @@ import { quoteOfDay } from '../quotes.js';
 
 const PARTS = { listen: 'listened', speak: 'spoke', expression: 'expression' }; // as saved for today
 
-let session = null; // { langId, steps, position, asked, right, missed }
+let session = null; // { langId, steps, position, added, asked, right, missed }
 
 export function leaveToday(route) {
   if (route !== 'today') session = null;
@@ -68,6 +68,24 @@ function plan(pack) {
   });
 }
 
+const SOON = 10; // words; anything further off is no encouragement
+
+/** What a few more words will open, or ''. */
+function opensNext(pack) {
+  const known = srs.learnedCourse(pack, store.langProgress(pack.id).cards).length;
+  const all = srs.learnedCards(pack, store.langProgress(pack.id).cards).length;
+  const nth = (i, word) => (i === 0 ? `Your first ${word} opens` : `A new ${word} opens`);
+  const [next] = [
+    { text: 'Games open', left: GAME_MIN_WORDS - all },
+    ...pack.conversations.map((t, i) => ({ text: nth(i, 'conversation'), left: t.after - known })),
+    ...pack.stories.map((s, i) => ({ text: nth(i, 'story'), left: s.after - known })),
+  ].filter(({ left }) => left > 0 && left <= SOON).sort((a, b) => a.left - b.left);
+  return next ? `${next.text} after ${count(next.left, 'more word')}.` : '';
+}
+
+/** More new words, unless letters still come first. They make a short session of their own. */
+const extraWords = (pack, then) => (lettersLeft(pack, store.langProgress(pack.id)) > 0 ? null : moreWords(pack, then));
+
 /** What to offer once the session is done: { text, label, route }. */
 function afterToday(pack) {
   const story = unreadStory(pack);
@@ -80,8 +98,8 @@ function afterToday(pack) {
   return { text: 'Come back tomorrow for more.' };
 }
 
-/** The one thing worth doing next: { title, text, label, route }. */
-function nextStep(pack) {
+/** The one thing worth doing next: { title, text, label, route }, or start() in place of a route. */
+function nextStep(pack, go) {
   const progress = store.langProgress(pack.id);
   const steps = plan(pack);
   const letters = lettersLeft(pack, progress);
@@ -105,7 +123,16 @@ function nextStep(pack) {
       route: 'alphabet',
     };
   }
-  if (steps.length === 0) return { title: 'Done for today', ...afterToday(pack) };
+  if (steps.length === 0) {
+    const after = afterToday(pack);
+    const more = after.route ? null : extraWords(pack, () => go('today'));
+    return {
+      title: 'Done for today',
+      ...after,
+      ...(after.route ? {} : { text: `${opensNext(pack)} ${after.text}`.trim() }),
+      ...(more && { label: more.label, start: more.start }),
+    };
+  }
   const fresh = countSteps(steps, 'learn');
   const reviews = countSteps(steps, 'review') - fresh; // each new word is also asked once
   const parts = [
@@ -139,7 +166,7 @@ export function homeView(ctx, { switcher, notice }) {
   const { pack, go } = ctx;
   const progress = store.langProgress(pack.id);
   const learned = srs.learnedCards(pack, progress.cards).length;
-  const step = nextStep(pack);
+  const step = nextStep(pack, go);
   const latest = abilities(pack, progress).filter((a) => a.done).at(-1);
   const upcoming = nextAbility(pack, progress);
   const quote = quoteOfDay(pack, store.getState().quotes.off);
@@ -151,7 +178,7 @@ export function homeView(ctx, { switcher, notice }) {
       switcher,
       heading(step.title, { class: step.title.length <= 16 ? 'display display-l' : 'display' }),
       step.text ? el('p', {}, step.text) : null,
-      step.route ? button(step.label, () => go(step.route), { class: 'primary' }) : null,
+      step.label ? button(step.label, step.start || (() => go(step.route)), { class: 'primary' }) : null,
     ),
     homeNote(ctx),
     weekStrip(),
@@ -177,7 +204,7 @@ export function todayView(ctx) {
     store.startToday(pack.id);
     if (paused && !easy) store.finishTodayPart(pack.id, 'paused');
     session = {
-      langId: pack.id, steps, position: 0, asked: 0, right: 0, missed: [], easy, spread: null, before: canDo(pack),
+      langId: pack.id, steps, position: 0, added: 0, asked: 0, right: 0, missed: [], easy, spread: null, before: canDo(pack),
     };
   }
   if (session.position >= session.steps.length) return endView(ctx);
@@ -194,6 +221,10 @@ export function todayView(ctx) {
       store.finishTodayPart(pack.id, 'easy');
     }
     if (!more && PARTS[type]) store.finishTodayPart(pack.id, PARTS[type]);
+    // Parts the day's first words have only now made possible wait for tomorrow, so finished means finished.
+    if (!session.easy && session.position === session.steps.length) {
+      for (const part of Object.values(PARTS)) store.finishTodayPart(pack.id, part);
+    }
     render();
   };
   // Some places are wrong for sound; the rest of the session goes on without it.
@@ -219,7 +250,7 @@ export function todayView(ctx) {
     return () => { session.steps = before; render(); };
   };
 
-  if (step.type === 'learn') return newWordStep(pack, step.card, { title: `${title}: new word`, onAdded: next, onKnown: swap });
+  if (step.type === 'learn') return newWordStep(pack, step.card, { title: `${title}: new word`, onAdded: () => { session.added += 1; next(); }, onKnown: swap });
 
   if (step.type === 'expression') {
     return expressionStep(pack, step.expression, { title: `${title}: expression`, label: last ? 'Finish' : 'Next', onNext: next });
@@ -255,10 +286,12 @@ export function todayView(ctx) {
 function endView(ctx) {
   const { pack, go, render } = ctx;
   const {
-    asked, right, missed, easy, spread, before,
+    added, asked, right, missed, easy, spread, before,
   } = session;
   const gained = canDo(pack).filter((text) => !before.includes(text));
-  let text = missed.length ? 'These were the hard ones. They come back sooner.' : 'That is today’s session done.';
+  const streak = store.currentStreak();
+  const total = srs.learnedCards(pack, store.langProgress(pack.id).cards).length;
+  let text = `${streak > 1 ? `${streak} days in a row and ` : ''}${count(total, 'word')} so far.`;
   if (easy) {
     text = spread.moved
       ? `Good to have you back. The other ${count(spread.moved, 'review')} ${spread.moved === 1 ? 'is' : 'are'} spread over the next ${spread.days === 1 ? 'day' : `${spread.days} days`}.`
@@ -267,17 +300,24 @@ function endView(ctx) {
   const more = plan(pack);
   const due = countSteps(more, 'review');
   const after = due ? null : afterToday(pack);
+  // After a hard session, rest serves better than more words.
+  const extra = due || right * 2 < asked ? null : extraWords(pack, () => { session = null; render(); });
+  const opens = due ? '' : opensNext(pack);
   return [
-    statement(asked ? `${right} of ${asked} right` : 'Done for today', el('p', {}, text)),
+    // What was gained comes first, and a score only when it is good news.
+    statement(added ? count(added, 'new word') : 'Well done', el('p', {}, text),
+      asked && right * 2 >= asked ? el('p', {}, `You got ${right} of ${asked} right.`) : null),
     gained.length ? el('p', { class: 'answer' }, `Now you can ${sentence(gained)}`) : null,
+    missed.length ? el('p', {}, 'These come back soon, so they get a little more practice.') : null,
     missed.length
       ? el('ul', { class: 'words' }, missed.map((card) => el('li', {},
         target(pack, 'strong', card.word), el('span', {}, card.translation))))
       : null,
     due ? el('p', {}, `${count(due, 'more review')} ${due === 1 ? 'is' : 'are'} due. You can do them now or leave them for later.`) : null,
     due ? button('Keep going', () => { session = null; render(); }) : null,
-    after ? el('p', {}, after.text) : null,
+    after ? el('p', {}, `${opens} ${after.text}`.trim()) : null,
     after?.route ? button(after.label, () => go(after.route)) : null,
+    extra ? button(extra.label, extra.start) : null,
     installNote(ctx),
     actions(button('Go to Home', () => go('home'), { class: 'primary' })),
   ];

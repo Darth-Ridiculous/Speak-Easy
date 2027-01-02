@@ -73,7 +73,7 @@ suite(async ({ btn, day, five, home, ids, main, nav, ok, prog, rec, run }) => {
       const g = await prog(p, 'es');
       ok(later(g.cards[E[60].id]), 'the known word was not asked again in the session');
       ok(g.newToday.count === 5, 'five counted as new');
-      ok(!/new word/.test(await main(p)), 'the session ends');
+      ok(!/^Today,/.test(await p.locator('h1').innerText()), 'the session ends');
     }, { init: rec }),
     home('answered', five('es', E.length - 2), async (p) => {
       await btn(p, /Start today/).click();

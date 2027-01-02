@@ -13,7 +13,7 @@ import { tabIcon } from './art.js';
 import { questionView } from './question.js';
 import { bringControl, importControl, installView } from './backup.js';
 import { reminderView } from './reminder.js';
-import { gradedQuestion, newPaused, newWordStep, showNotice } from './lesson.js';
+import { gradedQuestion, moreWords, newPaused, newWordStep, showNotice } from './lesson.js';
 import { homeView, leaveToday, todayView } from './today.js';
 import {
   expressionQuizView, expressionsView, expressionView, leaveExpressions,
@@ -455,8 +455,11 @@ function learnView(pack) {
     let text = 'Today’s new words are done. Review what is due or come back tomorrow.';
     if (!card) text = 'You have added every word in this list. Keep reviewing.';
     else if (store.quotaFor(pack.id) === 0) text = 'New words are turned off. Raise the daily number in Settings.';
+    const more = moreWords(pack, render);
+    if (more) text = 'Today’s new words are done. Want a few more?';
     return [
-      statement('No new words now', el('p', {}, text)),
+      statement(more ? 'Well done' : 'No new words now', el('p', {}, text)),
+      more ? button(more.label, more.start) : null,
       actions(button('Go to Home', () => go('home'), { class: 'primary' })),
     ];
   }

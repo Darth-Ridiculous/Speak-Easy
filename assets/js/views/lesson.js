@@ -82,6 +82,22 @@ export function newWordStep(pack, card, { title, onAdded, onKnown }) {
   ];
 }
 
+const MORE_WORDS = 3;
+
+/** A button for more new words once today's are learned, or null while there is no room for them. */
+export function moreWords(pack, then) {
+  const progress = store.langProgress(pack.id);
+  const { today } = progress;
+  const resting = today.date === todayStr() && (today.paused || today.easy);
+  const n = srs.newCards(pack, progress, MORE_WORDS).length;
+  if (resting || n === 0 || store.quotaFor(pack.id) === 0 || store.newRemaining(pack.id) > 0
+    || !srs.roomForMore(pack, progress.cards, todayStr(), n)) return null;
+  return {
+    label: n === 1 ? 'Learn 1 more word' : `Learn ${n} more words`,
+    start: () => { store.addExtraWords(pack.id, n); then(); },
+  };
+}
+
 /** The way out of a screen that stays empty until more words are learned. */
 export function learnAction({ pack, go }) {
   const ready = store.newRemaining(pack.id) > 0 && !newPaused(pack) && srs.nextNewCard(pack, store.langProgress(pack.id));

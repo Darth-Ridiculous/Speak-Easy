@@ -77,7 +77,7 @@ function emptyProgress() {
     weak: {}, // what they could not say: key: { days said correctly, last of those days }, see weak.js
     best: {}, // game id: highest score
     today: { date: null, listened: false, spoke: false, expression: false, easy: false, paused: false }, // the daily session
-    newToday: { date: null, count: 0 },
+    newToday: { date: null, count: 0, extra: 0 }, // extra: asked for on top of the daily number
   };
 }
 
@@ -134,7 +134,7 @@ function sanitize(raw) {
     if (typeof p.topic === 'string') clean.topic = p.topic;
     if (typeof p.goal === 'string') clean.goal = p.goal;
     if (isObject(p.newToday) && isDate(p.newToday.date)) {
-      clean.newToday = { date: p.newToday.date, count: count(p.newToday.count) };
+      clean.newToday = { date: p.newToday.date, count: count(p.newToday.count), extra: count(p.newToday.extra) };
     }
     clean.cards = sanitizeEntries(p.cards);
     clean.verbs = sanitizeEntries(p.verbs);
@@ -394,8 +394,17 @@ export function finishStory(id, storyId) {
 
 export function newRemaining(id) {
   const { newToday } = langProgress(id);
-  const used = newToday.date === todayStr() ? newToday.count : 0;
-  return Math.max(0, quotaFor(id) - used);
+  const { count: used, extra = 0 } = newToday.date === todayStr() ? newToday : { count: 0 };
+  return Math.max(0, quotaFor(id) + extra - used);
+}
+
+/** Makes room for more new words today, for a learner who asks for them. */
+export function addExtraWords(id, n) {
+  const progress = langProgress(id);
+  const today = todayStr();
+  if (progress.newToday.date !== today) progress.newToday = { date: today, count: 0, extra: 0 };
+  progress.newToday.extra = (progress.newToday.extra || 0) + n;
+  save();
 }
 
 function activityToday() {
@@ -427,7 +436,7 @@ export function countNewWord(id) {
   activityToday().words += 1;
   const progress = langProgress(id);
   const today = todayStr();
-  if (progress.newToday.date !== today) progress.newToday = { date: today, count: 0 };
+  if (progress.newToday.date !== today) progress.newToday = { date: today, count: 0, extra: 0 };
   progress.newToday.count += 1;
 }
 

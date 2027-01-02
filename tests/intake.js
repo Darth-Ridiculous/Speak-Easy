@@ -276,7 +276,8 @@ suite(
         } else await p.locator('.options button').first().click();
         await nav(p, '#/home');
         await p.reload();
-        await p.waitForTimeout(300);
+        await p.locator('main h1').waitFor();
+        await p.waitForTimeout(150);
         ok(/Welcome back/.test(await main(p)), 'still easy after answering one and reloading');
       }),
       home(

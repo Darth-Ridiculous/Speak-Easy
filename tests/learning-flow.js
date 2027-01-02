@@ -91,6 +91,8 @@ suite(async ({ btn, day, five, home, ids, main, mixed, nav, ok, prog, rec, run, 
       await press('.verdict .primary');
       ok((await p.locator('.verdict').count()) === 0, 'a later tap moves on');
     }),
+  ]);
+  await Promise.all([
     ...sizes.map(([w, h]) => home(`short-${w}x${h}`, mixed('es', 30, 8), async (p) => {
       await nav(p, '#/review');
       let shown = 0;

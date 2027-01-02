@@ -50,6 +50,12 @@ const REVIEWS_FULL = 20;
 export const reviewsFull = (pack, entries, today) => dueCards(pack, entries, today)
   .filter((card) => entries[card.id].learnedOn < today).length >= REVIEWS_FULL;
 
+/** True when nothing is due and tomorrow's reviews leave room for `n` more words. */
+export function roomForMore(pack, entries, today, n) {
+  return dueCards(pack, entries, addDays(today, 1)).length + n <= REVIEWS_FULL
+    && dueCards(pack, entries, today).length === 0;
+}
+
 export function latestLearned(pack, entries) {
   let best = null;
   let bestDate = '';
